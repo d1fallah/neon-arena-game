@@ -1,0 +1,14 @@
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\bin\Debug\net8.0\cscheck.exe
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\bin\Debug\net8.0\cscheck.deps.json
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\bin\Debug\net8.0\cscheck.runtimeconfig.json
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\bin\Debug\net8.0\cscheck.dll
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\bin\Debug\net8.0\cscheck.pdb
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\obj\Debug\net8.0\cscheck.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\obj\Debug\net8.0\cscheck.AssemblyInfoInputs.cache
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\obj\Debug\net8.0\cscheck.AssemblyInfo.cs
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\obj\Debug\net8.0\cscheck.csproj.CoreCompileInputs.cache
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\obj\Debug\net8.0\cscheck.dll
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\obj\Debug\net8.0\refint\cscheck.dll
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\obj\Debug\net8.0\cscheck.pdb
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\obj\Debug\net8.0\cscheck.genruntimeconfig.cache
+C:\Users\user\Downloads\neon-arena-starter\neon-arena\tools\cscheck\obj\Debug\net8.0\ref\cscheck.dll

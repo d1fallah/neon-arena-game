@@ -65,8 +65,8 @@ static class Program
             Check(Bits(s.Self.X) == se.GetProperty("XBits").GetUInt32() && Bits(s.Self.Y) == se.GetProperty("YBits").GetUInt32(), tag + " self position bits");
             Check(s.Self.Hp == se.GetProperty("Hp").GetByte() && s.Self.Ammo == se.GetProperty("Ammo").GetByte() && s.Self.Flags == se.GetProperty("Flags").GetByte(), tag + " self vitals");
             var ps = e.GetProperty("Players");
-            Check(s.Players.Length == ps.GetArrayLength(), tag + " player count");
-            for (int i = 0; i < ps.GetArrayLength() && i < s.Players.Length; i++)
+            Check(s.Players.Length == ps.Len(), tag + " player count");
+            for (int i = 0; i < ps.Len() && i < s.Players.Length; i++)
             {
                 var p = ps[i];
                 var q = s.Players[i];
@@ -75,7 +75,7 @@ static class Program
                       && q.Score == p.GetProperty("Score").GetByte(), tag + " player " + i);
             }
             Check(s.Pickups == e.GetProperty("Pickups").GetUInt32() && s.StormR == e.GetProperty("StormR").GetUInt16(), tag + " pickups/storm");
-            Check(s.Mines.Length == e.GetProperty("Mines").GetArrayLength(), tag + " mines");
+            Check(s.Mines.Length == e.GetProperty("Mines").Len(), tag + " mines");
         }
         Check(n > 0, "golden file has snapshots");
 
@@ -85,8 +85,8 @@ static class Program
             Check(BinaryCodec.DecodeEvents(Hex(c.GetProperty("Hex").GetString()), out tick, out ev), "events decode");
             if (ev == null) continue;
             var ex = c.GetProperty("Expect");
-            Check(tick == c.GetProperty("Tick").GetUInt32() && ev.Length == ex.GetArrayLength(), "events tick/count");
-            for (int i = 0; i < ev.Length && i < ex.GetArrayLength(); i++)
+            Check(tick == c.GetProperty("Tick").GetUInt32() && ev.Length == ex.Len(), "events tick/count");
+            for (int i = 0; i < ev.Length && i < ex.Len(); i++)
             {
                 var x = ex[i];
                 Check(ev[i].Kind == x.GetProperty("Kind").GetByte() && ev[i].Pid == x.GetProperty("Pid").GetByte() && ev[i].Target == x.GetProperty("Target").GetByte()
@@ -213,4 +213,11 @@ static class Program
         Check(!NameRules.IsValid("ab", out clean) && NameRules.IsValid("  Nova  ", out clean) && clean == "Nova", "name rules trim and enforce 3..16");
         Check(!NameRules.IsValid(new string('x', 17), out clean) && NameRules.IsValid(new string('x', 16), out clean), "name max 16");
     }
+}
+
+static class JsonExt
+{
+    // Go marshals nil slices as null; treat that as an empty array.
+    public static int Len(this System.Text.Json.JsonElement e)
+        => e.ValueKind == System.Text.Json.JsonValueKind.Array ? e.GetArrayLength() : 0;
 }

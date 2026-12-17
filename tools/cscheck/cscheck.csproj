@@ -5,7 +5,6 @@
       * SharedSim replays the Go movement trace bit for bit (server/internal/game/testdata/sim_trace.json)
       * Predictor, InterpolationBuffer, ClockSync, LagSimulator, NetStats, Utils behave as designed
     The MonoBehaviour scripts (NetClient, MatchView, UI, Audio) need Unity and are NOT compiled here.
-    Run:  dotnet run --project tools/cscheck
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
