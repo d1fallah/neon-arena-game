@@ -118,7 +118,11 @@ func (s *Session) Kick(reason string) {
 // queued, so delay injected on the way out (Lag Roulette) is already included; the
 // inbound half of the injected delay is added here.
 func (s *Session) onPong(t uint32) {
-	rtt := float64(uint32(s.hub.nowMs())-t) + float64(s.Lag().Milliseconds())
+	s.addRTT(float64(uint32(s.hub.nowMs())-t) + float64(s.Lag().Milliseconds()))
+}
+
+// addRTT folds one round-trip sample (ms) into the smoothed RTT and the jitter estimate.
+func (s *Session) addRTT(rtt float64) {
 	if rtt < 0 || rtt > 60000 {
 		return
 	}

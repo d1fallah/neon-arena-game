@@ -14,9 +14,11 @@ import (
 )
 
 type tc struct {
-	t    *testing.T
-	conn *websocket.Conn
-	seen map[string]int // message types skipped or returned so far
+	t       *testing.T
+	conn    *websocket.Conn
+	seen    map[string]int // message types skipped or returned so far
+	welcome map[string]any
+	noPong  bool // stop answering server pings (simulates a frozen client)
 }
 
 func newTestServer(t *testing.T, cfg Config) (*Hub, string) {
@@ -40,8 +42,8 @@ func dial(t *testing.T, base string) *tc {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { conn.CloseNow() })
-	c := &tc{t, conn, map[string]int{}}
-	c.expect("welcome")
+	c := &tc{t: t, conn: conn, seen: map[string]int{}}
+	c.welcome = c.expect("welcome")
 	return c
 }
 
@@ -73,6 +75,9 @@ func (c *tc) expect(typ string) map[string]any {
 		if s, ok := m["type"].(string); ok {
 			c.seen[s]++
 		}
+		if m["type"] == "ping" && !c.noPong { // answer the server heartbeat like a real client
+			c.send(map[string]any{"type": "pong", "t": m["t"]})
+		}
 		if m["type"] == typ {
 			return m
 		}
@@ -87,6 +92,10 @@ func (c *tc) expectError(code string) {
 	if m["code"] != code {
 		c.t.Fatalf("error code %v want %s (%v)", m["code"], code, m["message"])
 	}
+}
+
+func contextWithTimeout(d time.Duration) (context.Context, context.CancelFunc) {
+	return context.WithTimeout(context.Background(), d)
 }
 
 func baseCfg() Config {
