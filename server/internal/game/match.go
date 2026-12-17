@@ -6,6 +6,7 @@ import (
 	"sort"
 	"time"
 
+	"neonarena/server/internal/cpu"
 	"neonarena/server/proto"
 )
 
@@ -356,7 +357,7 @@ func (r *Room) tickMatch(now time.Time) {
 	if m == nil {
 		return
 	}
-	t0 := time.Now()
+	t0 := cpu.Nanotime()
 	m.tick++
 	m.ms = int64(m.tick) * 1000 / int64(r.cfg.TickRate)
 	switch r.phase {
@@ -372,13 +373,13 @@ func (r *Room) tickMatch(now time.Time) {
 	case proto.PhaseEnded:
 		if m.ms >= m.endAt {
 			r.endMatch(false)
-			recordTick(time.Since(t0))
+			recordTick(time.Duration(cpu.Nanotime() - t0))
 			return
 		}
 	}
 	m.lastNow = now
 	m.sendSnapshots()
-	recordTick(time.Since(t0))
+	recordTick(time.Duration(cpu.Nanotime() - t0))
 }
 
 func (m *match) play(now time.Time) {

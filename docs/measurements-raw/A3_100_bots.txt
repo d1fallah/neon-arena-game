@@ -1,0 +1,15 @@
+﻿=== 100 bots in 13 rooms | binary + delta | 30 Hz | window 30s ===
+playing at start of window: 100/100 (setup took 3.4s)
+server CPU:      27.1% of one core  (3.4% of 8 logical cores)
+tick time:       avg 64 us, max 1243 us  (budget 33333 us at 30 Hz), 11701 ticks
+per client down: 2.62 KB/s payload, 2.73 KB/s with WebSocket headers, 55.8 msgs/s
+per client up:   0.58 KB/s payload, 0.94 KB/s with WebSocket headers, 62.0 msgs/s
+snapshots:       30.0/s per client, 56 bytes average
+bots measured:   2.62 KB/s down (cross-check)
+ping RTT:        p50 0.1 ms, p95 0.3 ms, p99 143.7 ms (3000 samples; bots share the machine)
+server memory:   heap 4.7 MB, 219 goroutines
+health:          decode errors 0, ack regressions 0, bad positions 0, dropped connections 0, matches ended 0
+RESULT: ok
+
+| A3 100 bots | 100 | 30 Hz | 27.1% | 64 / 1243 | 2.62 | 0.58 | 56 | 0.1 / 0.3 / 143.7 |
+
