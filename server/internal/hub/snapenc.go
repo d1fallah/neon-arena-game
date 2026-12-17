@@ -6,10 +6,16 @@ import (
 	"neonarena/server/proto"
 )
 
-// snapEncoder holds per-client snapshot encoding state (the delta baseline).
-// Phase 1/2: JSON only. Phase 4 adds the binary delta encoder.
-type snapEncoder struct{}
+// snapEncoder holds per-client snapshot encoding state: the delta baseline, which is the
+// last snapshot this client's write loop produced. Only the write loop touches it.
+type snapEncoder struct{ e proto.SnapEncoder }
 
 func (c *Client) encodeSnapshot(s *proto.Snapshot) ([]byte, websocket.MessageType) {
-	return proto.EncodeSnapshotJSON(s), websocket.MessageText
+	if !c.binary {
+		return proto.EncodeSnapshotJSON(s), websocket.MessageText
+	}
+	if sess := c.sess.Load(); sess != nil && sess.rebase.Swap(false) {
+		c.enc.e.Reset() // match start or reconnect: send a keyframe
+	}
+	return c.enc.e.Encode(s, c.delta), websocket.MessageBinary
 }

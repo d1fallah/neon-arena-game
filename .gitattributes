@@ -4,3 +4,4 @@
 *.cs text eol=lf
 *.jslib text eol=lf
 *.md text eol=lf
+server/proto/testdata/* -text

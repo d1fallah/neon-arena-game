@@ -52,3 +52,12 @@ Choices made while working autonomously. Each line: what, and why.
 - **Joining a running match is refused (`in_match`)**: rejoining uses the session token. Keeps the snapshot protocol simple.
 - **`/stats` has no IPs or names** (aggregate only), so it is safe to leave on when the server is public.
 - **WebSocket compression is disabled**: per-message deflate would distort the bandwidth measurements and cost CPU.
+
+## Bandwidth (Phase 4)
+- **Delta baseline = last snapshot written to that socket**, kept in the write loop (`proto.SnapEncoder`). Snapshots dropped
+  by the latest-wins queue never reach the encoder, so they never become a baseline the client does not have.
+- **Keyframes** are forced on first snapshot, `ResetBaseline()` (match start, reconnect) and when `delta=false`.
+- **Golden vectors in one file** (`server/proto/testdata/golden.json`, frames as hex + expected decoded values with float
+  bit patterns) rather than many `.bin` files: one artifact the C# conformance check can read. Regenerate with
+  `UPDATE_GOLDEN=1 go test ./proto`.
+- **Event batches carry both encodings** (`proto.Frame{JSON, Bin}`) built once and shared by every recipient.
