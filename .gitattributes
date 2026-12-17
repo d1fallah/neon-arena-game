@@ -1,0 +1,6 @@
+* text=auto
+*.bin binary
+*.go text eol=lf
+*.cs text eol=lf
+*.jslib text eol=lf
+*.md text eol=lf
