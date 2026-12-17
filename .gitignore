@@ -1,0 +1,17 @@
+# Go
+server/*.exe
+server/neon-arena-server
+# Unity
+client/[Ll]ibrary/
+client/[Tt]emp/
+client/[Oo]bj/
+client/[Bb]uild/
+client/[Bb]uilds/
+client/[Ll]ogs/
+client/[Uu]serSettings/
+client/*.csproj
+client/*.sln
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

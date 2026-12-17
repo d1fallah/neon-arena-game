@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neon Arena join popup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#22d3ee}a:hover{color:#67e8f9}
+.grid{background-color:#07080f;background-image:linear-gradient(rgba(90,120,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(90,120,255,.08) 1px,transparent 1px);background-size:40px 40px}
+input:focus{outline:2px solid #22d3ee;outline-offset:2px}
+</style>
+</helmet>
+<div class="grid" style="position: relative; width: 1280px; height: 720px; overflow: hidden; font-family: 'Space Grotesk', system-ui, sans-serif; color: #e6e9f5">
+
+<!-- arena behind the popup -->
+<div style="position: absolute; left: 300px; top: 130px; width: 140px; height: 40px; border: 2px solid rgba(167,139,250,.6); border-radius: 6px; box-shadow: 0 0 16px rgba(167,139,250,.35)"></div>
+<div style="position: absolute; left: 900px; top: 500px; width: 40px; height: 150px; border: 2px solid rgba(167,139,250,.6); border-radius: 6px; box-shadow: 0 0 16px rgba(167,139,250,.35)"></div>
+<div style="position: absolute; left: 140px; top: 520px; width: 80px; height: 80px; border: 2px solid rgba(167,139,250,.6); border-radius: 50%; box-shadow: 0 0 16px rgba(167,139,250,.35)"></div>
+<div style="position: absolute; left: 1010px; top: 160px; transform: rotate(-120deg); filter: drop-shadow(0 0 8px #f472b6)"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="rgba(244,114,182,.15)" stroke="#f472b6" stroke-width="2.5" stroke-linejoin="round"></polygon></svg></div>
+<div style="position: absolute; left: 180px; top: 330px; transform: rotate(40deg); filter: drop-shadow(0 0 8px #fb923c)"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="rgba(251,146,60,.15)" stroke="#fb923c" stroke-width="2.5" stroke-linejoin="round"></polygon></svg></div>
+<div style="position: absolute; left: 1060px; top: 420px; transform: rotate(-60deg); filter: drop-shadow(0 0 8px #a3e635)"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="rgba(163,230,53,.15)" stroke="#a3e635" stroke-width="2.5" stroke-linejoin="round"></polygon></svg></div>
+<!-- dim layer -->
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(4,5,12,.78)"></div>
+
+<!-- popup -->
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; display: flex; align-items: center; justify-content: center">
+<div style="width: 640px; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; gap: 20px; background: rgba(12,14,28,.97); border: 1px solid rgba(34,211,238,.4); border-radius: 18px; box-shadow: 0 0 60px rgba(34,211,238,.18), 0 30px 80px rgba(0,0,0,.6)">
+
+<sc-if value="{{isStep1}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #22d3ee">YOU'RE INVITED · ROOM K7QX · 6 / 8 PLAYERS</div>
+<h1 style="margin: 0; font-size: 30px; line-height: 38px; font-weight: 700; text-shadow: 0 0 18px rgba(34,211,238,.4)">Welcome to Neon Arena</h1>
+<div style="font-size: 15px; line-height: 22px; color: #aab2d6">A live arena shooter. Fly a glowing ship, outgun up to 7 other players and be the first to 20 eliminations. Everything happens in real time over WebSockets, against real people in your room.</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<label for="nameInput" style="font-size: 12px; letter-spacing: 2px; color: #8b93b8">CHOOSE YOUR NAME</label>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8b93b8">{{nameLen}}/16</span>
+</div>
+<div style="display: flex; gap: 10px">
+<input id="nameInput" type="text" maxlength="16" autocomplete="off" value="{{name}}" onInput="{{onName}}" style="flex-grow: 1; min-width: 0; box-sizing: border-box; height: 52px; padding: 0 16px; font-family: inherit; font-size: 20px; font-weight: 700; color: #22d3ee; background: rgba(255,255,255,.04); border: 1px solid rgba(34,211,238,.5); border-radius: 10px">
+<button onClick="{{onRandom}}" style="height: 52px; padding: 0 18px; font-family: inherit; font-size: 14px; color: #aab2d6; background: transparent; border: 1px solid rgba(120,140,255,.35); border-radius: 10px">Random</button>
+</div>
+<sc-if value="{{showError}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; line-height: 16px; color: #fda4af">Pick a name with at least 3 characters.</div>
+</sc-if>
+<sc-if value="{{showHint}}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 13px; line-height: 16px; color: #8b93b8">Other players see this name in the lobby, the leaderboard and the kill feed.</div>
+</sc-if>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; gap: 6px; align-items: center"><span style="width: 24px; height: 6px; border-radius: 3px; background: {{dot1}}"></span><span style="width: 24px; height: 6px; border-radius: 3px; background: {{dot2}}"></span></div>
+<button onClick="{{onNext}}" disabled="{{disabledNext}}" style="height: 48px; padding: 0 28px; font-family: inherit; font-size: 16px; font-weight: 700; color: #041014; background: #22d3ee; border: none; border-radius: 10px; box-shadow: 0 0 24px rgba(34,211,238,.45); opacity: {{nextOpacity}}">Next: how to play</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStep2}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #22d3ee">JOINING AS <b>{{nameShown}}</b></div>
+<h1 style="margin: 0; font-size: 30px; line-height: 38px; font-weight: 700; text-shadow: 0 0 18px rgba(34,211,238,.4)">How to play</h1>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.04)">
+<span style="display: flex; gap: 4px"><span style="min-width: 28px; height: 28px; box-sizing: border-box; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(120,140,255,.5); border-bottom-width: 3px; border-radius: 6px">W</span><span style="min-width: 28px; height: 28px; box-sizing: border-box; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(120,140,255,.5); border-bottom-width: 3px; border-radius: 6px">A</span><span style="min-width: 28px; height: 28px; box-sizing: border-box; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(120,140,255,.5); border-bottom-width: 3px; border-radius: 6px">S</span><span style="min-width: 28px; height: 28px; box-sizing: border-box; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(120,140,255,.5); border-bottom-width: 3px; border-radius: 6px">D</span></span>
+<span style="min-width: 0; font-size: 14px; line-height: 18px"><b>Move</b><br><span style="color: #8b93b8">or arrow keys</span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.04)">
+<span style="display: flex; gap: 4px"><span style="min-width: 28px; height: 28px; box-sizing: border-box; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(120,140,255,.5); border-bottom-width: 3px; border-radius: 6px">MOUSE</span></span>
+<span style="min-width: 0; font-size: 14px; line-height: 18px"><b>Aim</b><br><span style="color: #8b93b8">your ship follows it</span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.04)">
+<span style="display: flex; gap: 4px"><span style="min-width: 28px; height: 28px; box-sizing: border-box; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(120,140,255,.5); border-bottom-width: 3px; border-radius: 6px">CLICK</span><span style="min-width: 28px; height: 28px; box-sizing: border-box; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(120,140,255,.5); border-bottom-width: 3px; border-radius: 6px">SPACE</span></span>
+<span style="min-width: 0; font-size: 14px; line-height: 18px"><b>Fire</b><br><span style="color: #8b93b8">hold for rapid fire</span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.04)">
+<span style="display: flex; gap: 4px"><span style="min-width: 28px; height: 28px; box-sizing: border-box; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(120,140,255,.5); border-bottom-width: 3px; border-radius: 6px">SHIFT</span></span>
+<span style="min-width: 0; font-size: 14px; line-height: 18px"><b>Dash</b><br><span style="color: #8b93b8">3 s cooldown</span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.04)">
+<span style="display: flex; gap: 4px"><span style="min-width: 28px; height: 28px; box-sizing: border-box; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(120,140,255,.5); border-bottom-width: 3px; border-radius: 6px">TAB</span></span>
+<span style="min-width: 0; font-size: 14px; line-height: 18px"><b>Scoreboard</b><br><span style="color: #8b93b8">hold for names and ping</span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.04)">
+<span style="display: flex; gap: 4px"><span style="min-width: 28px; height: 28px; box-sizing: border-box; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(120,140,255,.5); border-bottom-width: 3px; border-radius: 6px">F3</span></span>
+<span style="min-width: 0; font-size: 14px; line-height: 18px"><b>Network panel</b><br><span style="color: #8b93b8">ping, jitter, lag sim</span></span>
+</div>
+</div>
+
+<div style="padding: 16px 18px; border-radius: 12px; background: rgba(34,211,238,.06); border: 1px solid rgba(34,211,238,.25); display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 20px">
+<div style="font-size: 12px; letter-spacing: 2px; color: #22d3ee">THE GOAL</div>
+<div>Eliminate other ships. First to 20 wins the match.</div>
+<div>Grab glowing pickups: Shield, Overdrive and Mine.</div>
+<div>Stay out of the red storm, it keeps shrinking.</div>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center">
+<button onClick="{{onBack}}" style="height: 48px; padding: 0 20px; font-family: inherit; font-size: 15px; color: #aab2d6; background: transparent; border: 1px solid rgba(120,140,255,.35); border-radius: 10px">Back</button>
+<div style="display: flex; gap: 6px; align-items: center"><span style="width: 24px; height: 6px; border-radius: 3px; background: {{dot1}}"></span><span style="width: 24px; height: 6px; border-radius: 3px; background: {{dot2}}"></span></div>
+<a href="Lobby.dc.html" style="display: inline-flex; align-items: center; height: 48px; box-sizing: border-box; padding: 0 28px; font-size: 16px; font-weight: 700; color: #041014; text-decoration: none; background: #22d3ee; border-radius: 10px; box-shadow: 0 0 24px rgba(34,211,238,.45)">Join room K7QX</a>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startStep":{"editor":"int","default":1,"min":1,"max":2},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: (props && props.startStep === 2) ? 2 : 1, name: 'Pilot_4821' };
+  }
+  renderVals() {
+    const name = this.state.name;
+    const ok = name.trim().length >= 3;
+    const names = ['Comet', 'Pulse', 'Zenith', 'Echo', 'Nova', 'Static', 'Flux', 'Ion', 'Vector', 'Photon'];
+    return {
+      name: name,
+      nameShown: name.trim(),
+      nameLen: name.length,
+      isStep1: this.state.step === 1,
+      isStep2: this.state.step === 2,
+      showError: !ok,
+      showHint: ok,
+      disabledNext: !ok,
+      nextOpacity: ok ? '1' : '.4',
+      dot1: this.state.step === 1 ? '#22d3ee' : 'rgba(120,140,255,.3)',
+      dot2: this.state.step === 2 ? '#22d3ee' : 'rgba(120,140,255,.3)',
+      onName: (e) => this.setState({ name: e.target.value.slice(0, 16) }),
+      onRandom: () => this.setState({ name: names[Math.floor(Math.random() * names.length)] + Math.floor(10 + Math.random() * 90) }),
+      onNext: () => { if (ok) this.setState({ step: 2 }); },
+      onBack: () => this.setState({ step: 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>

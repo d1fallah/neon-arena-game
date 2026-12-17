@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neon Arena lobby</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#22d3ee}a:hover{color:#67e8f9}
+.grid{background-color:#07080f;background-image:linear-gradient(rgba(90,120,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(90,120,255,.07) 1px,transparent 1px);background-size:40px 40px}
+</style>
+</helmet>
+<div class="grid" style="width: 1280px; height: 720px; box-sizing: border-box; padding: 40px 56px; display: flex; flex-direction: column; gap: 28px; font-family: 'Space Grotesk', system-ui, sans-serif; color: #e6e9f5">
+
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" style="filter: drop-shadow(0 0 8px #22d3ee)"><polygon points="20,3 36,36 20,27 4,36" fill="rgba(34,211,238,.15)" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round"></polygon></svg>
+<h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: 6px; text-shadow: 0 0 18px rgba(34,211,238,.55)">NEON ARENA</h1>
+</div>
+<div style="display: flex; align-items: center; gap: 24px">
+<div style="display: flex; gap: 8px">
+<button onClick="{{toggleMusic}}" aria-label="Toggle music" aria-pressed="{{musicOn}}" title="{{musicTitle}}" style="position: relative; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: {{musicBg}}; border: 1px solid {{musicBorder}}; color: {{musicColor}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>
+<sc-if value="{{musicMuted}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 7px; top: 7px"><path d="M3 3 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></sc-if>
+</button>
+<button onClick="{{toggleSfx}}" aria-label="Toggle sound effects" aria-pressed="{{sfxOn}}" title="{{sfxTitle}}" style="position: relative; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: {{sfxBg}}; border: 1px solid {{sfxBorder}}; color: {{sfxColor}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a9 9 0 0 1 0 14"></path></svg>
+<sc-if value="{{sfxMuted}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 7px; top: 7px"><path d="M3 3 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></sc-if>
+</button>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #aab2d6">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #a3e635; box-shadow: 0 0 8px #a3e635"></span>
+Connected · ws://192.168.1.23:8080/ws · 42 ms · 30 Hz
+</div>
+</div>
+</div>
+
+<div style="display: flex; gap: 28px; flex-grow: 1; min-height: 0">
+
+<!-- left: room + settings -->
+<div style="width: 380px; display: flex; flex-direction: column; gap: 20px">
+<div style="padding: 24px; background: rgba(12,14,28,.82); border: 1px solid rgba(34,211,238,.35); border-radius: 14px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 0 30px rgba(34,211,238,.08)">
+<div style="font-size: 12px; letter-spacing: 2px; color: #8b93b8">ROOM CODE</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 56px; font-weight: 600; letter-spacing: 14px; color: #22d3ee; text-shadow: 0 0 20px rgba(34,211,238,.6)">K7QX</div>
+<div style="display: flex; gap: 10px">
+<button style="flex-grow: 1; font-family: inherit; font-size: 14px; font-weight: 500; padding: 12px; border-radius: 8px; border: 1px solid rgba(34,211,238,.6); background: rgba(34,211,238,.1); color: #a5f3fc">Copy invite link</button>
+<button style="font-family: inherit; font-size: 14px; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(120,140,255,.3); background: transparent; color: #aab2d6">Show QR</button>
+</div>
+</div>
+
+<div style="padding: 20px 24px; background: rgba(12,14,28,.82); border: 1px solid rgba(120,140,255,.2); border-radius: 14px; display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<div style="font-size: 12px; letter-spacing: 2px; color: #8b93b8">MATCH SETTINGS</div>
+<div style="display: flex; justify-content: space-between"><span style="color: #aab2d6">Map</span><span>Grid Core</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #aab2d6">Win at</span><span>20 eliminations</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #aab2d6">Extras</span><span>Power-ups · Shrinking storm</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button style="font-family: inherit; font-size: 13px; padding: 9px 10px; border-radius: 8px; border: 1px solid #22d3ee; background: rgba(34,211,238,.14); color: #a5f3fc; font-weight: 700">Free-for-all</button>
+<button style="font-family: inherit; font-size: 13px; padding: 9px 10px; border-radius: 8px; border: 1px solid rgba(120,140,255,.3); background: transparent; color: #aab2d6">Teams</button>
+<button style="font-family: inherit; font-size: 13px; padding: 9px 10px; border-radius: 8px; border: 1px solid rgba(120,140,255,.3); background: transparent; color: #aab2d6">King of the Hill</button>
+<button style="font-family: inherit; font-size: 13px; padding: 9px 10px; border-radius: 8px; border: 1px solid rgba(251,146,60,.6); background: rgba(251,146,60,.08); color: #fdba74">Lag Roulette</button>
+</div>
+</div>
+</div>
+
+<!-- right: players -->
+<div style="flex-grow: 1; padding: 24px; background: rgba(12,14,28,.82); border: 1px solid rgba(120,140,255,.2); border-radius: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-size: 12px; letter-spacing: 2px; color: #8b93b8">PLAYERS</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #aab2d6">6 / 8 · 4 ready</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 11px; letter-spacing: 1px; color: #8b93b8">
+<span style="width: 22px"></span>
+<span style="flex-grow: 1">NAME</span>
+<span style="width: 150px">IP ADDRESS</span>
+<span style="width: 84px; text-align: right">PING</span>
+<span style="width: 92px; text-align: right">STATUS</span>
+</div>
+
+<div style="display: flex; align-items: center; gap: 14px; padding: 9px 14px; border-radius: 10px; background: rgba(34,211,238,.08); border: 1px solid rgba(34,211,238,.3)">
+<svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linejoin="round"></polygon></svg>
+<span style="flex-grow: 1; font-weight: 700; color: #22d3ee">You <span style="font-weight: 400; font-size: 12px; color: #8b93b8">· host</span></span>
+<span style="width: 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #aab2d6">{{ip1}}</span>
+<span style="width: 84px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #a3e635">42 ms</span>
+<span style="width: 92px; text-align: right; font-size: 13px; font-weight: 700; color: #a3e635">READY</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 9px 14px; border-radius: 10px; background: rgba(255,255,255,.03)">
+<svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="none" stroke="#f472b6" stroke-width="3" stroke-linejoin="round"></polygon></svg>
+<span style="flex-grow: 1; font-weight: 700; color: #f9a8d4">Kestrel</span>
+<span style="width: 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #aab2d6">{{ip2}}</span>
+<span style="width: 84px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #a3e635">38 ms</span>
+<span style="width: 92px; text-align: right; font-size: 13px; font-weight: 700; color: #a3e635">READY</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 9px 14px; border-radius: 10px; background: rgba(255,255,255,.03)">
+<svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="none" stroke="#a3e635" stroke-width="3" stroke-linejoin="round"></polygon></svg>
+<span style="flex-grow: 1; font-weight: 700; color: #bef264">Lumen</span>
+<span style="width: 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #aab2d6">{{ip3}}</span>
+<span style="width: 84px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #fde047">96 ms</span>
+<span style="width: 92px; text-align: right; font-size: 13px; font-weight: 700; color: #a3e635">READY</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 9px 14px; border-radius: 10px; background: rgba(255,255,255,.03)">
+<svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="none" stroke="#fb923c" stroke-width="3" stroke-linejoin="round"></polygon></svg>
+<span style="flex-grow: 1; font-weight: 700; color: #fdba74">Vex</span>
+<span style="width: 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #aab2d6">{{ip4}}</span>
+<span style="width: 84px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #a3e635">51 ms</span>
+<span style="width: 92px; text-align: right; font-size: 13px; font-weight: 700; color: #a3e635">READY</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 9px 14px; border-radius: 10px; background: rgba(255,255,255,.03)">
+<svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linejoin="round"></polygon></svg>
+<span style="flex-grow: 1; font-weight: 700; color: #c4b5fd">Nyx</span>
+<span style="width: 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #aab2d6">{{ip5}}</span>
+<span style="width: 84px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #fca5a5">184 ms</span>
+<span style="width: 92px; text-align: right; font-size: 13px; color: #8b93b8">Not ready</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 9px 14px; border-radius: 10px; background: rgba(255,255,255,.03)">
+<svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="none" stroke="#e6e9f5" stroke-width="3" stroke-linejoin="round"></polygon></svg>
+<span style="flex-grow: 1; font-weight: 700">Orbit</span>
+<span style="width: 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #aab2d6">{{ip6}}</span>
+<span style="width: 84px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8b93b8">rejoining…</span>
+<span style="width: 92px; text-align: right; font-size: 13px; color: #8b93b8">Not ready</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 10px; border: 1px dashed rgba(120,140,255,.25); color: #8b93b8; font-size: 14px">Waiting for players · 2 open slots</div>
+<div style="font-size: 12px; line-height: 16px; color: #8b93b8">The server reads each IP when the WebSocket opens. On a LAN they show in full; online they are masked.</div>
+</div>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center">
+<a href="#" style="font-size: 14px; color: #aab2d6; text-decoration: none; padding: 12px 4px">Leave room</a>
+<div style="display: flex; align-items: center; gap: 18px">
+<span style="font-size: 14px; color: #aab2d6">Match starts when everyone is ready</span>
+<button style="font-family: inherit; font-size: 18px; font-weight: 700; letter-spacing: 3px; padding: 16px 48px; border-radius: 10px; border: none; background: #22d3ee; color: #041014; box-shadow: 0 0 28px rgba(34,211,238,.55)">START MATCH</button>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"maskIps":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { music: true, sfx: true };
+  }
+  audioVals() {
+    const on = { bg: 'rgba(34,211,238,.12)', bd: 'rgba(34,211,238,.6)', fg: '#22d3ee' };
+    const off = { bg: 'rgba(12,14,28,.8)', bd: 'rgba(120,140,255,.25)', fg: '#8b93b8' };
+    const m = this.state.music ? on : off;
+    const s = this.state.sfx ? on : off;
+    return {
+      musicOn: this.state.music,
+      sfxOn: this.state.sfx,
+      musicMuted: !this.state.music,
+      sfxMuted: !this.state.sfx,
+      musicBg: m.bg, musicBorder: m.bd, musicColor: m.fg,
+      sfxBg: s.bg, sfxBorder: s.bd, sfxColor: s.fg,
+      musicTitle: this.state.music ? 'Music on' : 'Music muted',
+      sfxTitle: this.state.sfx ? 'Sound effects on' : 'Sound effects muted',
+      toggleMusic: () => this.setState({ music: !this.state.music }),
+      toggleSfx: () => this.setState({ sfx: !this.state.sfx })
+    };
+  }
+  renderVals() {
+    const mask = (s) => this.props.maskIps ? s.replace(/^(\d+\.\d+)\.\d+\.\d+.*$/, '$1.•••.•••') : s;
+    return {
+      ip1: mask('192.168.1.41:52814'),
+      ip2: mask('192.168.1.57:49821'),
+      ip3: mask('192.168.1.62:51377'),
+      ip4: mask('192.168.1.88:60214'),
+      ip5: mask('192.168.1.73:55102'),
+      ip6: mask('192.168.1.95'),
+      ...this.audioVals()
+    };
+  }
+}
+</script>
+</body>
+</html>

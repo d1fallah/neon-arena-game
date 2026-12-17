@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neon Arena match</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#22d3ee}a:hover{color:#67e8f9}
+.grid{background-color:#07080f;background-image:linear-gradient(rgba(90,120,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(90,120,255,.08) 1px,transparent 1px);background-size:40px 40px}
+</style>
+</helmet>
+<div class="grid" style="position: relative; width: 1280px; height: 720px; overflow: hidden; font-family: 'Space Grotesk', system-ui, sans-serif; color: #e6e9f5">
+
+<!-- obstacles -->
+<div style="position: absolute; left: 300px; top: 230px; width: 140px; height: 40px; border: 2px solid rgba(167,139,250,.6); border-radius: 6px; box-shadow: 0 0 16px rgba(167,139,250,.35), inset 0 0 12px rgba(167,139,250,.2)"></div>
+<div style="position: absolute; left: 780px; top: 430px; width: 40px; height: 150px; border: 2px solid rgba(167,139,250,.6); border-radius: 6px; box-shadow: 0 0 16px rgba(167,139,250,.35), inset 0 0 12px rgba(167,139,250,.2)"></div>
+<div style="position: absolute; left: 560px; top: 150px; width: 70px; height: 70px; border: 2px solid rgba(167,139,250,.6); border-radius: 50%; box-shadow: 0 0 16px rgba(167,139,250,.35), inset 0 0 12px rgba(167,139,250,.2)"></div>
+
+<!-- you: trail, ghost, ship -->
+<div style="position: absolute; left: 470px; top: 404px; width: 120px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, rgba(34,211,238,0), rgba(34,211,238,.7)); transform: rotate(-18deg); transform-origin: right center"></div>
+<sc-if value="{{showGhosts}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 600px; top: 362px; opacity: .55; transform: rotate(72deg)">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="none" stroke="#e6e9f5" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round"></polygon></svg>
+</div>
+<div style="position: absolute; left: 640px; top: 350px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #aab2d6">server pos · +38 ms</div>
+</sc-if>
+<div style="position: absolute; left: 588px; top: 372px; transform: rotate(72deg); filter: drop-shadow(0 0 8px #22d3ee)">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="rgba(34,211,238,.15)" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round"></polygon></svg>
+</div>
+<div style="position: absolute; left: 584px; top: 420px; font-size: 13px; font-weight: 700; color: #22d3ee">You</div>
+<div style="position: absolute; left: 582px; top: 440px; width: 52px; height: 4px; background: rgba(255,255,255,.12); border-radius: 2px"><div style="width: 72%; height: 4px; background: #22d3ee; border-radius: 2px"></div></div>
+
+<!-- your bullets -->
+<div style="position: absolute; left: 670px; top: 360px; width: 16px; height: 3px; border-radius: 2px; background: #a5f3fc; box-shadow: 0 0 8px #22d3ee; transform: rotate(-18deg)"></div>
+<div style="position: absolute; left: 730px; top: 340px; width: 16px; height: 3px; border-radius: 2px; background: #a5f3fc; box-shadow: 0 0 8px #22d3ee; transform: rotate(-18deg)"></div>
+<div style="position: absolute; left: 792px; top: 320px; width: 16px; height: 3px; border-radius: 2px; background: #a5f3fc; box-shadow: 0 0 8px #22d3ee; transform: rotate(-18deg)"></div>
+
+<!-- enemy: Kestrel (pink) -->
+<div style="position: absolute; left: 880px; top: 270px; transform: rotate(-120deg); filter: drop-shadow(0 0 8px #f472b6)">
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="rgba(244,114,182,.15)" stroke="#f472b6" stroke-width="2.5" stroke-linejoin="round"></polygon></svg>
+</div>
+<div style="position: absolute; left: 872px; top: 314px; font-size: 13px; font-weight: 700; color: #f9a8d4">Kestrel</div>
+<div style="position: absolute; left: 860px; top: 248px; width: 16px; height: 3px; border-radius: 2px; background: #fbcfe8; box-shadow: 0 0 8px #f472b6; transform: rotate(150deg)"></div>
+
+<!-- enemy: Vex (orange) -->
+<div style="position: absolute; left: 230px; top: 520px; transform: rotate(40deg); filter: drop-shadow(0 0 8px #fb923c)">
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="rgba(251,146,60,.15)" stroke="#fb923c" stroke-width="2.5" stroke-linejoin="round"></polygon></svg>
+</div>
+<div style="position: absolute; left: 232px; top: 564px; font-size: 13px; font-weight: 700; color: #fdba74">Vex</div>
+
+<!-- enemy: Lumen (lime) -->
+<div style="position: absolute; left: 1020px; top: 400px; transform: rotate(-60deg); filter: drop-shadow(0 0 8px #a3e635)">
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 36,36 20,27 4,36" fill="rgba(163,230,53,.15)" stroke="#a3e635" stroke-width="2.5" stroke-linejoin="round"></polygon></svg>
+</div>
+<div style="position: absolute; left: 1016px; top: 444px; font-size: 13px; font-weight: 700; color: #bef264">Lumen</div>
+
+<!-- explosion -->
+<div style="position: absolute; left: 380px; top: 110px; width: 70px; height: 70px; border-radius: 50%; border: 2px solid rgba(167,139,250,.8); box-shadow: 0 0 24px #a78bfa"></div>
+<div style="position: absolute; left: 410px; top: 140px; width: 10px; height: 10px; border-radius: 50%; background: #ede9fe; box-shadow: 0 0 18px 6px #a78bfa"></div>
+<div style="position: absolute; left: 368px; top: 120px; width: 5px; height: 5px; border-radius: 50%; background: #c4b5fd; box-shadow: 0 0 8px #a78bfa"></div>
+<div style="position: absolute; left: 458px; top: 132px; width: 4px; height: 4px; border-radius: 50%; background: #c4b5fd; box-shadow: 0 0 8px #a78bfa"></div>
+<div style="position: absolute; left: 440px; top: 186px; width: 5px; height: 5px; border-radius: 50%; background: #c4b5fd; box-shadow: 0 0 8px #a78bfa"></div>
+<div style="position: absolute; left: 372px; top: 178px; width: 4px; height: 4px; border-radius: 50%; background: #c4b5fd; box-shadow: 0 0 8px #a78bfa"></div>
+
+<!-- power-up pickups -->
+<div style="position: absolute; left: 900px; top: 140px; width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; border: 2px solid #22d3ee; box-shadow: 0 0 16px rgba(34,211,238,.6), inset 0 0 10px rgba(34,211,238,.3); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,1 18,5.5 18,14.5 10,19 2,14.5 2,5.5" fill="none" stroke="#22d3ee" stroke-width="2"></polygon></svg></div>
+<div style="position: absolute; left: 888px; top: 182px; width: 60px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #67e8f9">SHIELD</div>
+<div style="position: absolute; left: 470px; top: 520px; width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; border: 2px solid #fb923c; box-shadow: 0 0 16px rgba(251,146,60,.6), inset 0 0 10px rgba(251,146,60,.3); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><polygon points="11,1 4,11 9,11 8,19 16,8 11,8" fill="none" stroke="#fb923c" stroke-width="2" stroke-linejoin="round"></polygon></svg></div>
+<div style="position: absolute; left: 456px; top: 562px; width: 64px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #fdba74">OVERDRIVE</div>
+<div style="position: absolute; left: 150px; top: 330px; width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; border: 2px solid #f472b6; box-shadow: 0 0 16px rgba(244,114,182,.6), inset 0 0 10px rgba(244,114,182,.3); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3" fill="#f472b6"></circle><circle cx="10" cy="10" r="7" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="3 3"></circle></svg></div>
+<div style="position: absolute; left: 138px; top: 372px; width: 60px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #f9a8d4">MINE</div>
+
+<!-- shield ring and bounty on you -->
+<div style="position: absolute; left: 578px; top: 362px; width: 60px; height: 60px; box-sizing: border-box; border-radius: 50%; border: 2px solid rgba(34,211,238,.7); box-shadow: 0 0 18px rgba(34,211,238,.55), inset 0 0 14px rgba(34,211,238,.25)"></div>
+<div style="position: absolute; left: 566px; top: 330px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fde047; text-shadow: 0 0 10px rgba(253,224,71,.7)">BOUNTY +3</div>
+
+<!-- storm edge glow -->
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; box-shadow: inset 0 0 110px rgba(244,63,94,.3); pointer-events: none"></div>
+
+<!-- kill streak banner -->
+<div style="position: absolute; left: 440px; top: 92px; width: 400px; display: flex; flex-direction: column; align-items: center; gap: 2px">
+<div style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: 6px; color: #fde047; text-shadow: 0 0 18px rgba(253,224,71,.7)">TRIPLE KILL</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #fcd34d">+3 · streak ×3 · bounty claimed</div>
+</div>
+
+<!-- top-left: room -->
+<div style="position: absolute; left: 24px; top: 20px; display: flex; gap: 10px; align-items: center; padding: 10px 14px; background: rgba(12,14,28,.8); border: 1px solid rgba(120,140,255,.2); border-radius: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8b93b8">ROOM</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; letter-spacing: 2px; color: #e6e9f5">K7QX</span>
+<span style="width: 1px; height: 16px; background: rgba(120,140,255,.25)"></span>
+<span style="font-size: 13px; color: #aab2d6">6 / 8 players</span>
+</div>
+
+<!-- audio buttons -->
+<div style="position: absolute; left: 24px; top: 74px; display: flex; gap: 8px">
+<button onClick="{{toggleMusic}}" aria-label="Toggle music" aria-pressed="{{musicOn}}" title="{{musicTitle}}" style="position: relative; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: {{musicBg}}; border: 1px solid {{musicBorder}}; color: {{musicColor}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>
+<sc-if value="{{musicMuted}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 7px; top: 7px"><path d="M3 3 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></sc-if>
+</button>
+<button onClick="{{toggleSfx}}" aria-label="Toggle sound effects" aria-pressed="{{sfxOn}}" title="{{sfxTitle}}" style="position: relative; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: {{sfxBg}}; border: 1px solid {{sfxBorder}}; color: {{sfxColor}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a9 9 0 0 1 0 14"></path></svg>
+<sc-if value="{{sfxMuted}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 7px; top: 7px"><path d="M3 3 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></sc-if>
+</button>
+</div>
+
+<!-- top-center: timer -->
+<div style="position: absolute; left: 540px; top: 16px; width: 200px; display: flex; flex-direction: column; align-items: center; gap: 2px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 600; color: #e6e9f5; text-shadow: 0 0 14px rgba(34,211,238,.6)">02:47</div>
+<div style="font-size: 12px; letter-spacing: 2px; color: #8b93b8">FREE-FOR-ALL · FIRST TO 20</div>
+</div>
+
+<!-- top-right: kill feed -->
+<div style="position: absolute; right: 24px; top: 20px; width: 280px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end">
+<div style="display: flex; gap: 8px; align-items: center; padding: 6px 10px; background: rgba(12,14,28,.8); border-radius: 8px; font-size: 13px"><span style="color: #22d3ee; font-weight: 700">You</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#aab2d6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 2v5M12 17v5M2 12h5M17 12h5"></path></svg><span style="color: #c4b5fd; font-weight: 700">Nyx</span></div>
+<div style="display: flex; gap: 8px; align-items: center; padding: 6px 10px; background: rgba(12,14,28,.8); border-radius: 8px; font-size: 13px"><span style="color: #f9a8d4; font-weight: 700">Kestrel</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#aab2d6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 2v5M12 17v5M2 12h5M17 12h5"></path></svg><span style="color: #fdba74; font-weight: 700">Vex</span></div>
+<div style="display: flex; gap: 8px; align-items: center; padding: 6px 10px; background: rgba(12,14,28,.6); border-radius: 8px; font-size: 13px; opacity: .7"><span style="color: #bef264; font-weight: 700">Lumen</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#aab2d6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 2v5M12 17v5M2 12h5M17 12h5"></path></svg><span style="color: #e6e9f5; font-weight: 700">Orbit</span></div>
+</div>
+
+<!-- right: scoreboard -->
+<div style="position: absolute; right: 24px; top: 150px; width: 200px; padding: 12px 14px; background: rgba(12,14,28,.8); border: 1px solid rgba(120,140,255,.2); border-radius: 10px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; letter-spacing: 2px; color: #8b93b8">LEADERBOARD</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #22d3ee; font-weight: 700">1  You</span><span style="font-family: 'JetBrains Mono', monospace">12</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #f9a8d4">2  Kestrel</span><span style="font-family: 'JetBrains Mono', monospace">10</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #bef264">3  Lumen</span><span style="font-family: 'JetBrains Mono', monospace">7</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #fdba74">4  Vex</span><span style="font-family: 'JetBrains Mono', monospace">5</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #c4b5fd">5  Nyx</span><span style="font-family: 'JetBrains Mono', monospace">3</span></div>
+</div>
+
+<!-- bottom-left: player status -->
+<div style="position: absolute; left: 24px; bottom: 20px; width: 300px; padding: 14px 16px; background: rgba(12,14,28,.8); border: 1px solid rgba(120,140,255,.2); border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #8b93b8">HULL</span><span style="font-family: 'JetBrains Mono', monospace">72 / 100</span></div>
+<div style="height: 8px; background: rgba(255,255,255,.08); border-radius: 4px"><div style="width: 72%; height: 8px; background: #22d3ee; border-radius: 4px; box-shadow: 0 0 10px #22d3ee"></div></div>
+<div style="display: flex; gap: 16px; font-size: 13px">
+<span style="color: #8b93b8">PULSE <span style="font-family: 'JetBrains Mono', monospace; color: #e6e9f5">18 / 24</span></span>
+<span style="color: #8b93b8">DASH <span style="font-family: 'JetBrains Mono', monospace; color: #a3e635">READY</span></span>
+</div>
+</div>
+
+<!-- bottom-center: active power-up and storm -->
+<div style="position: absolute; left: 360px; bottom: 20px; width: 560px; display: flex; gap: 12px; justify-content: center; align-items: center">
+<div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: rgba(12,14,28,.8); border: 1px solid rgba(34,211,238,.6); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a5f3fc"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,1 18,5.5 18,14.5 10,19 2,14.5 2,5.5" fill="none" stroke="#22d3ee" stroke-width="2"></polygon></svg><span>SHIELD 4.2s</span></div>
+<div style="display: flex; align-items: center; padding: 8px 12px; border-radius: 8px; background: rgba(12,14,28,.8); border: 1px solid rgba(244,63,94,.7); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #fda4af"><span>STORM closes in 0:42</span></div>
+</div>
+
+<!-- bottom-right: network panel -->
+<sc-if value="{{showNetPanel}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; right: 24px; bottom: 20px; width: 330px; padding: 14px 16px; background: rgba(12,14,28,.88); border: 1px solid rgba(34,211,238,.35); border-radius: 10px; display: flex; flex-direction: column; gap: 10px; font-family: 'JetBrains Mono', monospace">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; letter-spacing: 2px; color: #22d3ee">NETWORK</span><span style="font-size: 11px; color: #8b93b8">ws · LAN · F3</span></div>
+<div style="display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: #8b93b8"><span>server <span style="color: #e6e9f5">ws://192.168.1.23:8080/ws</span></span><span>you <span style="color: #e6e9f5">192.168.1.41:52814</span></span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 10px; color: #8b93b8">PING</span><span style="font-size: 16px; color: #a3e635">42ms</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 10px; color: #8b93b8">JITTER</span><span style="font-size: 16px">3ms</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 10px; color: #8b93b8">TICK</span><span style="font-size: 16px">30Hz</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 10px; color: #8b93b8">DOWN</span><span style="font-size: 16px">18KB/s</span></div>
+</div>
+<svg width="298" height="34" viewBox="0 0 298 34" role="img" aria-label="Ping over the last 30 seconds, steady around 40 ms"><polyline points="0,22 20,20 40,21 60,18 80,22 100,19 120,14 140,20 160,21 180,19 200,22 220,20 240,17 260,21 280,19 298,20" fill="none" stroke="#22d3ee" stroke-width="1.5"></polyline><line x1="0" y1="33" x2="298" y2="33" stroke="rgba(120,140,255,.2)"></line></svg>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<button style="font-family: inherit; font-size: 11px; padding: 5px 8px; border-radius: 6px; border: 1px solid #22d3ee; background: rgba(34,211,238,.12); color: #a5f3fc">Prediction ON</button>
+<button style="font-family: inherit; font-size: 11px; padding: 5px 8px; border-radius: 6px; border: 1px solid #22d3ee; background: rgba(34,211,238,.12); color: #a5f3fc">Interp 100ms</button>
+<button style="font-family: inherit; font-size: 11px; padding: 5px 8px; border-radius: 6px; border: 1px solid rgba(251,146,60,.7); background: rgba(251,146,60,.1); color: #fdba74">Lag sim +0ms</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showNetPanel":{"editor":"boolean","default":true},"showGhosts":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { music: true, sfx: true };
+  }
+  audioVals() {
+    const on = { bg: 'rgba(34,211,238,.12)', bd: 'rgba(34,211,238,.6)', fg: '#22d3ee' };
+    const off = { bg: 'rgba(12,14,28,.8)', bd: 'rgba(120,140,255,.25)', fg: '#8b93b8' };
+    const m = this.state.music ? on : off;
+    const s = this.state.sfx ? on : off;
+    return {
+      musicOn: this.state.music,
+      sfxOn: this.state.sfx,
+      musicMuted: !this.state.music,
+      sfxMuted: !this.state.sfx,
+      musicBg: m.bg, musicBorder: m.bd, musicColor: m.fg,
+      sfxBg: s.bg, sfxBorder: s.bd, sfxColor: s.fg,
+      musicTitle: this.state.music ? 'Music on' : 'Music muted',
+      sfxTitle: this.state.sfx ? 'Sound effects on' : 'Sound effects muted',
+      toggleMusic: () => this.setState({ music: !this.state.music }),
+      toggleSfx: () => this.setState({ sfx: !this.state.sfx })
+    };
+  }
+  renderVals() {
+    return {
+      showNetPanel: this.props.showNetPanel ?? true,
+      showGhosts: this.props.showGhosts ?? true,
+      ...this.audioVals()
+    };
+  }
+}
+</script>
+</body>
+</html>

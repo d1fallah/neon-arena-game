@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neon Arena architecture</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#22d3ee}a:hover{color:#67e8f9}
+.grid{background-color:#07080f;background-image:linear-gradient(rgba(90,120,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(90,120,255,.07) 1px,transparent 1px);background-size:40px 40px}
+</style>
+</helmet>
+<div class="grid" style="position: relative; width: 1280px; height: 720px; overflow: hidden; font-family: 'Space Grotesk', system-ui, sans-serif; color: #e6e9f5">
+
+<!-- server band -->
+<div style="position: absolute; left: 560px; top: 144px; width: 656px; height: 496px; box-sizing: border-box; background: rgba(34,211,238,.04); border: 1px solid rgba(34,211,238,.3); border-radius: 18px"></div>
+
+<!-- plain lines: each client to the bus -->
+<svg aria-hidden="true" width="96" height="8" viewBox="0 0 96 8" preserveAspectRatio="none" style="position: absolute; left: 344px; top: 184px; width: 96px; height: 8px; overflow: visible; fill: none; stroke: rgba(34,211,238,.6); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 96 4"></path></svg>
+<svg aria-hidden="true" width="96" height="8" viewBox="0 0 96 8" preserveAspectRatio="none" style="position: absolute; left: 344px; top: 320px; width: 96px; height: 8px; overflow: visible; fill: none; stroke: rgba(34,211,238,.6); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 96 4"></path></svg>
+<svg aria-hidden="true" width="96" height="8" viewBox="0 0 96 8" preserveAspectRatio="none" style="position: absolute; left: 344px; top: 456px; width: 96px; height: 8px; overflow: visible; fill: none; stroke: rgba(34,211,238,.6); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 96 4"></path></svg>
+<svg aria-hidden="true" width="96" height="8" viewBox="0 0 96 8" preserveAspectRatio="none" style="position: absolute; left: 344px; top: 592px; width: 96px; height: 8px; overflow: visible; fill: none; stroke: rgba(34,211,238,.6); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 96 4"></path></svg>
+<!-- the bus -->
+<svg aria-hidden="true" width="8" height="408" viewBox="0 0 8 408" preserveAspectRatio="none" style="position: absolute; left: 436px; top: 188px; width: 8px; height: 408px; overflow: visible; fill: none; stroke: rgba(34,211,238,.6); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 408"></path></svg>
+
+<!-- arrows over the WebSocket -->
+<svg role="img" aria-label="From the players to the /ws upgrade: inputs" width="151" height="8" viewBox="0 0 151 8" preserveAspectRatio="none" style="position: absolute; left: 440px; top: 233px; width: 151px; height: 8px; overflow: visible; fill: none; stroke: #22d3ee; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22d3ee" stroke="none" style="stroke: none; fill: #22d3ee; fill: context-stroke"/></marker></defs><path d="M 0 4 L 147 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg role="img" aria-label="From the /ws upgrade back to the players: snapshots" width="151" height="8" viewBox="0 0 151 8" preserveAspectRatio="none" style="position: absolute; left: 441px; top: 263px; width: 151px; height: 8px; overflow: visible; fill: none; stroke: #a3e635; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#a3e635" stroke="none" style="stroke: none; fill: #a3e635; fill: context-stroke"/></marker></defs><path d="M 151 4 L 4 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+
+<!-- arrows inside the server -->
+<svg role="img" aria-label="From /ws upgrade down to the Hub: register the player and their IP" width="8" height="47" viewBox="0 0 8 47" preserveAspectRatio="none" style="position: absolute; left: 724px; top: 296px; width: 8px; height: 47px; overflow: visible; fill: none; stroke: #22d3ee; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22d3ee" stroke="none" style="stroke: none; fill: #22d3ee; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 43" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg role="img" aria-label="From the Hub to the room goroutine: put the player in the room" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 864px; top: 384px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #22d3ee; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22d3ee" stroke="none" style="stroke: none; fill: #22d3ee; fill: context-stroke"/></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg role="img" aria-label="From the room goroutine up to the snapshot encoder: 30 Hz state" width="8" height="47" viewBox="0 0 8 47" preserveAspectRatio="none" style="position: absolute; left: 1044px; top: 297px; width: 8px; height: 47px; overflow: visible; fill: none; stroke: #a3e635; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#a3e635" stroke="none" style="stroke: none; fill: #a3e635; fill: context-stroke"/></marker></defs><path d="M 4 47 L 4 4" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+<svg role="img" aria-label="From the snapshot encoder to the /ws upgrade: send to each socket" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 865px; top: 248px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #a3e635; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#a3e635" stroke="none" style="stroke: none; fill: #a3e635; fill: context-stroke"/></marker></defs><path d="M 47 4 L 4 4" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+<svg role="img" aria-label="From the room goroutine down to the game rules: apply inputs each tick" width="8" height="47" viewBox="0 0 8 47" preserveAspectRatio="none" style="position: absolute; left: 1044px; top: 432px; width: 8px; height: 47px; overflow: visible; fill: none; stroke: #22d3ee; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22d3ee" stroke="none" style="stroke: none; fill: #22d3ee; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 43" marker-end="url(#dc-arrow-head-filled-7)"></path></svg>
+
+<!-- client cards -->
+<div style="position: absolute; left: 64px; top: 144px; width: 280px; height: 88px; box-sizing: border-box; padding: 8px 14px; display: flex; align-items: center; background: rgba(12,14,28,.92); border: 1px solid #22d3ee; border-radius: 12px; font-size: 14px; line-height: 20px; box-shadow: 0 0 18px rgba(34,211,238,.25)"><span><b style="color: #22d3ee">Player 1 · You</b><br>Unity WebGL · 192.168.1.41</span></div>
+<div style="position: absolute; left: 64px; top: 280px; width: 280px; height: 88px; box-sizing: border-box; padding: 8px 14px; display: flex; align-items: center; background: rgba(12,14,28,.92); border: 1px solid #f472b6; border-radius: 12px; font-size: 14px; line-height: 20px; box-shadow: 0 0 18px rgba(244,114,182,.2)"><span><b style="color: #f9a8d4">Player 2 · Kestrel</b><br>Unity WebGL · 192.168.1.57</span></div>
+<div style="position: absolute; left: 64px; top: 416px; width: 280px; height: 88px; box-sizing: border-box; padding: 8px 14px; display: flex; align-items: center; background: rgba(12,14,28,.92); border: 1px solid #a3e635; border-radius: 12px; font-size: 14px; line-height: 20px; box-shadow: 0 0 18px rgba(163,230,53,.2)"><span><b style="color: #bef264">Player 3 · Lumen</b><br>Unity WebGL · 192.168.1.62</span></div>
+<div style="position: absolute; left: 64px; top: 552px; width: 280px; height: 88px; box-sizing: border-box; padding: 8px 14px; display: flex; align-items: center; background: rgba(12,14,28,.92); border: 1px solid #fb923c; border-radius: 12px; font-size: 14px; line-height: 20px; box-shadow: 0 0 18px rgba(251,146,60,.2)"><span><b style="color: #fdba74">Player 4 · Vex</b><br>Unity WebGL · 192.168.1.88</span></div>
+
+<!-- server cards: left column -->
+<div style="position: absolute; left: 592px; top: 208px; width: 272px; height: 88px; box-sizing: border-box; padding: 8px 14px; display: flex; align-items: center; background: rgba(12,14,28,.92); border: 1px solid rgba(120,140,255,.45); border-radius: 12px; font-size: 14px; line-height: 20px"><span><b>/ws upgrade</b><br>reads each client's IP and port</span></div>
+<div style="position: absolute; left: 592px; top: 344px; width: 272px; height: 88px; box-sizing: border-box; padding: 8px 14px; display: flex; align-items: center; background: rgba(12,14,28,.92); border: 1px solid rgba(120,140,255,.45); border-radius: 12px; font-size: 14px; line-height: 20px"><span><b>Hub: player registry</b><br>id → name, IP, ping, socket</span></div>
+<div style="position: absolute; left: 592px; top: 480px; width: 272px; height: 88px; box-sizing: border-box; padding: 8px 14px; display: flex; align-items: center; background: rgba(12,14,28,.92); border: 1px solid rgba(120,140,255,.3); border-radius: 12px; font-size: 14px; line-height: 20px"><span><b>HTTP file server</b><br>serves the Unity web build</span></div>
+
+<!-- server cards: right column -->
+<div style="position: absolute; left: 912px; top: 208px; width: 272px; height: 88px; box-sizing: border-box; padding: 8px 14px; display: flex; align-items: center; background: rgba(12,14,28,.92); border: 1px solid rgba(163,230,53,.5); border-radius: 12px; font-size: 14px; line-height: 20px"><span><b>Snapshot encoder</b><br>binary delta, sent to every client</span></div>
+<div style="position: absolute; left: 912px; top: 344px; width: 272px; height: 88px; box-sizing: border-box; padding: 8px 14px; display: flex; align-items: center; background: rgba(12,14,28,.92); border: 1px solid #22d3ee; border-radius: 12px; font-size: 14px; line-height: 20px; box-shadow: 0 0 18px rgba(34,211,238,.2)"><span><b>Room K7QX · goroutine</b><br>fixed 30 Hz game loop</span></div>
+<div style="position: absolute; left: 912px; top: 480px; width: 272px; height: 88px; box-sizing: border-box; padding: 8px 14px; display: flex; align-items: center; background: rgba(12,14,28,.92); border: 1px solid rgba(120,140,255,.45); border-radius: 12px; font-size: 14px; line-height: 20px"><span><b>Game rules</b><br>moves, hits, power-ups, storm</span></div>
+
+<!-- text -->
+<h1 style="position: absolute; left: 64px; top: 64px; margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: 1px; text-shadow: 0 0 16px rgba(34,211,238,.45)">Client-server over WebSockets</h1>
+<div style="position: absolute; left: 64px; top: 104px; font-size: 14px; line-height: 20px; color: #aab2d6">Every player is a browser client with its own socket. One Go server owns the game and sees each player's IP when the socket opens.</div>
+<div style="position: absolute; left: 592px; top: 162px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #22d3ee">GO SERVER · 192.168.1.23:8080</div>
+<div style="position: absolute; left: 488px; top: 209px; width: 56px; text-align: center; font-size: 13px; line-height: 16px; color: #67e8f9">inputs</div>
+<div style="position: absolute; left: 480px; top: 279px; width: 72px; text-align: center; font-size: 13px; line-height: 16px; color: #bef264">snapshots</div>
+<div style="position: absolute; left: 740px; top: 312px; width: 104px; font-size: 13px; line-height: 16px; color: #aab2d6">register + IP</div>
+<div style="position: absolute; left: 1060px; top: 312px; width: 96px; font-size: 13px; line-height: 16px; color: #bef264">30 Hz state</div>
+<div style="position: absolute; left: 362px; top: 612px; width: 176px; text-align: center; font-size: 13px; line-height: 16px; color: #aab2d6">one WebSocket per player</div>
+<div style="position: absolute; left: 592px; top: 592px; font-size: 13px; line-height: 18px; color: #aab2d6">One port: GET / serves the game, /ws is the WebSocket.</div>
+<div style="position: absolute; left: 592px; top: 612px; font-size: 13px; line-height: 18px; color: #aab2d6">The server is the referee: clients send inputs, never positions.</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
