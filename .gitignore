@@ -15,3 +15,7 @@ client/*.sln
 .vscode/
 .idea/
 .DS_Store
+
+# .NET build output
+bin/
+obj/

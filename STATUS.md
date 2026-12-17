@@ -13,17 +13,16 @@ Branch `dev` holds all work (`main` has only the initial import). Merge when you
 | 3 | Heartbeat, RTT and jitter, session-token reconnect, grace period, room cleanup | `go test` |
 | 4 | Binary snapshots with delta encoding (JSON selectable), per-client byte counters | `go test`, golden vectors, `docs/measurements.md` |
 | 5 | `tools/bots` load tester; 10 / 50 / 100 / 200 bots, JSON vs binary vs delta, 20 / 30 / 60 Hz | `docs/measurements.md` (raw output in `docs/measurements-raw/`) |
-| 6 | Unity C# scripts, `Clipboard.jslib`, `docs/UNITY_SETUP.md`, `tools/cscheck` | **written, not compiled or run** (see below) |
+| 6 | Unity C# scripts, `Clipboard.jslib`, `docs/UNITY_SETUP.md`, `tools/cscheck` | engine-free part **verified: `dotnet run --project tools/cscheck` passes 2303 checks** (Go golden frames, bit-exact movement trace); Unity-dependent scripts not compiled |
 
 Headline numbers (i3-12100F, bots on the same machine): 100 players cost 27% of one core; a snapshot is 56 bytes with
 delta binary vs 847 bytes JSON (15x less downstream); 2.6 KB/s down and 0.6 KB/s up per player. Details in `docs/measurements.md`.
 
 ## Not done / known gaps
 
-* **The Unity side has never run.** No Unity install and no .NET SDK on this machine, so none of the C# was compiled:
-  expect a few compile errors on first import. `tools/cscheck` (engine-free files vs the Go golden data and movement trace) is
-  written but **has not been run**, because installing an SDK was not allowed here. Run it once you have an SDK:
-  `dotnet run --project tools/cscheck`. Its own expectations may also need fixing.
+* **The Unity-dependent scripts have never been compiled** (no Unity install here), so expect a few compile errors on first
+  import. The engine-free core (BinaryCodec, SharedSim, Predictor, InterpolationBuffer, ClockSync, LagSimulator, NetStats,
+  Utils) is checked by `dotnet run --project tools/cscheck`: 2303 checks pass against the Go golden frames and the movement trace.
 * Modes **Teams** and **King of the Hill**, optional **Lag Bomb**, emotes, trail cosmetics, spectating: not built.
 * Scenes, prefabs, art, bloom/particles, sound effects, music, DOTween animation: yours (the scripts expose the fields).
 * Not tested with real browsers over a real network: all measurements are loopback. Use the lag simulator for the latency demo.
@@ -59,7 +58,7 @@ LAN: allow the port in the OS firewall; on macOS accept the incoming-connection 
 ## What you must do by hand
 
 1. Install the Unity editor and follow `docs/UNITY_SETUP.md` (packages, mixer, scene, prefabs, wiring, WebGL build, copy to `client-build/`).
-2. Fix whatever the first compile reports; run `dotnet run --project tools/cscheck` if you install an SDK.
+2. Fix whatever the first compile reports (MonoBehaviour scripts only; the core is already verified by cscheck).
 3. Make or find sounds and music (check licences, credit them in the report).
 4. Test with two browser tabs, then two machines on the LAN, then through the tunnel.
 5. For the report: use `docs/measurements.md`, `docs/protocol.md` and `docs/DECISIONS.md`; repeat the measurement runs on the final build if you change the protocol.
