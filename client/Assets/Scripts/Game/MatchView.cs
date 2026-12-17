@@ -54,10 +54,18 @@ namespace NeonArena.Game
             return new Vector3((x - w / 2f) * worldScale, (y - h / 2f) * worldScale, 0);
         }
 
-        void OnEnable()
+        NetClient subscribedTo;
+
+        void OnEnable() { Subscribe(); }
+
+        // Retry in case NetClient woke up after us (cheap no-op once subscribed).
+        void LateUpdate() { if (subscribedTo == null) Subscribe(); }
+
+        void Subscribe()
         {
             var n = NetClient.Instance;
-            if (n == null) return;
+            if (n == null || subscribedTo == n) return;
+            subscribedTo = n;
             n.OnMatchStart += HandleMatchStart;
             n.OnMatchEnd += HandleMatchEnd;
             n.OnSnapshot += HandleSnapshot;
@@ -67,8 +75,9 @@ namespace NeonArena.Game
 
         void OnDisable()
         {
-            var n = NetClient.Instance;
+            var n = subscribedTo;
             if (n == null) return;
+            subscribedTo = null;
             n.OnMatchStart -= HandleMatchStart;
             n.OnMatchEnd -= HandleMatchEnd;
             n.OnSnapshot -= HandleSnapshot;
@@ -83,6 +92,7 @@ namespace NeonArena.Game
             placed = false;
             InMatch = true;
             ClearWorld();
+            BuildMap(m);
             if (MatchStarted != null) MatchStarted(m);
         }
 
@@ -90,6 +100,152 @@ namespace NeonArena.Game
         {
             InMatch = false;
             if (MatchEnded != null) MatchEnded(e);
+        }
+
+        // ---- arena outline, obstacles and storm circle, drawn with LineRenderers (no prefabs needed) ----
+        Transform mapRoot;
+        LineRenderer stormLine;
+        Material lineMat;
+
+        LineRenderer NewLine(string name, Color c, float width, bool loop, int points)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(mapRoot, false);
+            var lr = go.AddComponent<LineRenderer>();
+            if (lineMat == null) lineMat = new Material(Shader.Find("Sprites/Default"));
+            lr.sharedMaterial = lineMat;
+            lr.useWorldSpace = true;
+            lr.loop = loop;
+            lr.positionCount = points;
+            lr.startWidth = lr.endWidth = width;
+            lr.startColor = lr.endColor = c;
+            lr.numCornerVertices = 3;
+            lr.sortingOrder = -5;
+            return lr;
+        }
+
+        void SetCircle(LineRenderer lr, float cx, float cy, float r)
+        {
+            int n = lr.positionCount;
+            for (int i = 0; i < n; i++)
+            {
+                float a = i * Mathf.PI * 2f / n;
+                lr.SetPosition(i, ToUnity(cx + Mathf.Cos(a) * r, cy + Mathf.Sin(a) * r));
+            }
+        }
+
+        void BuildMap(MatchStart m)
+        {
+            if (mapRoot != null) Destroy(mapRoot.gameObject);
+            mapRoot = new GameObject("MapLines").transform;
+            mapRoot.SetParent(transform, false);
+            if (m.map == null) return;
+
+            var border = NewLine("Border", new Color(0.35f, 0.47f, 1f, 0.8f), 0.08f, true, 4);
+            border.SetPosition(0, ToUnity(0, 0)); border.SetPosition(1, ToUnity(m.map.w, 0));
+            border.SetPosition(2, ToUnity(m.map.w, m.map.h)); border.SetPosition(3, ToUnity(0, m.map.h));
+
+            var cyan = new Color(0.13f, 0.83f, 0.93f, 1f);
+            if (m.map.obstacles != null)
+                foreach (var o in m.map.obstacles)
+                {
+                    if (o.shape == "circle")
+                    {
+                        var c = NewLine("Obstacle", cyan, 0.06f, true, 48);
+                        SetCircle(c, o.x, o.y, o.r);
+                    }
+                    else
+                    {
+                        var r = NewLine("Obstacle", cyan, 0.06f, true, 4);
+                        r.SetPosition(0, ToUnity(o.x, o.y)); r.SetPosition(1, ToUnity(o.x + o.w, o.y));
+                        r.SetPosition(2, ToUnity(o.x + o.w, o.y + o.h)); r.SetPosition(3, ToUnity(o.x, o.y + o.h));
+                    }
+                }
+
+            stormLine = NewLine("Storm", new Color(0.96f, 0.25f, 0.37f, 0.9f), 0.1f, true, 96);
+
+            pickupObjs = new GameObject[m.map.pickups != null ? m.map.pickups.Length : 0];
+            for (int i = 0; i < pickupObjs.Length; i++)
+            {
+                var pk = m.map.pickups[i];
+                Color pc = pk.kind == 1 ? new Color(0.13f, 0.83f, 0.93f) : pk.kind == 2 ? new Color(1f, 0.6f, 0.1f) : new Color(1f, 0.3f, 0.7f);
+                var outer = NewLine("Pickup", pc, 0.06f, true, 6);   // hexagon
+                SetCircle(outer, pk.x, pk.y, 18f);
+                var inner = NewLine("PickupCore", pc, 0.04f, true, pk.kind == 1 ? 3 : pk.kind == 2 ? 4 : 5);
+                SetCircle(inner, pk.x, pk.y, 8f);
+                pickupObjs[i] = outer.gameObject;
+                inner.transform.SetParent(outer.transform, true);
+            }
+        }
+
+        GameObject[] pickupObjs = new GameObject[0];
+
+        void SpawnEventFx(GameEvent e)
+        {
+            switch (e.Kind)
+            {
+                case EventKind.Hit: SpawnRing(e.X, e.Y, new Color(1f, 1f, 1f), 28f, 0.25f); break;
+                case EventKind.Kill: SpawnRing(e.X, e.Y, new Color(1f, 0.3f, 0.7f), 110f, 0.6f); SpawnRing(e.X, e.Y, new Color(0.13f, 0.83f, 0.93f), 60f, 0.45f); break;
+                case EventKind.MineExploded: SpawnRing(e.X, e.Y, new Color(1f, 0.6f, 0.1f), 90f, 0.5f); break;
+                case EventKind.Respawn: SpawnRing(e.X, e.Y, new Color(0.13f, 0.83f, 0.93f), 50f, 0.5f); break;
+                case EventKind.Dash:
+                {
+                    var net = NetClient.Instance;
+                    if (net != null && e.Pid == net.MyPid) SpawnRing(Predictor.X, Predictor.Y, new Color(0.13f, 0.83f, 0.93f), 42f, 0.3f);
+                    else if (Latest != null)
+                        foreach (var p in Latest.Players)
+                            if (p.Pid == e.Pid) { SpawnRing(p.WorldX, p.WorldY, new Color(0.13f, 0.83f, 0.93f), 42f, 0.3f); break; }
+                    break;
+                }
+                case EventKind.Pickup:
+                    if (Start != null && Start.map != null && Start.map.pickups != null && e.B < Start.map.pickups.Length)
+                        SpawnRing(Start.map.pickups[(int)e.B].x, Start.map.pickups[(int)e.B].y, new Color(0.7f, 1f, 0.3f), 45f, 0.4f);
+                    break;
+            }
+        }
+
+        /// <summary>A ring child on a ship (shield, overdrive, mine carried, spawn protection), created on first use.</summary>
+        void Badge(Transform ship, string name, bool on, Color c, float radius)
+        {
+            var t = ship.Find(name);
+            if (t == null)
+            {
+                if (!on) return;
+                if (lineMat == null) lineMat = new Material(Shader.Find("Sprites/Default"));
+                var go = new GameObject(name);
+                go.transform.SetParent(ship, false);
+                var lr = go.AddComponent<LineRenderer>();
+                lr.sharedMaterial = lineMat;
+                lr.useWorldSpace = false;
+                lr.loop = true;
+                lr.positionCount = 32;
+                lr.startWidth = lr.endWidth = 0.04f;
+                lr.startColor = lr.endColor = c;
+                lr.sortingOrder = 4;
+                for (int i = 0; i < 32; i++)
+                {
+                    float a = i * Mathf.PI * 2f / 32f;
+                    lr.SetPosition(i, new Vector3(Mathf.Cos(a) * radius, Mathf.Sin(a) * radius, 0));
+                }
+                t = go.transform;
+            }
+            t.gameObject.SetActive(on);
+        }
+
+        /// <summary>An expanding, fading ring: hit sparks, kill and mine explosions, respawns.</summary>
+        void SpawnRing(float sx, float sy, Color c, float maxRadiusServerUnits, float seconds)
+        {
+            if (lineMat == null) lineMat = new Material(Shader.Find("Sprites/Default"));
+            var go = new GameObject("Fx");
+            go.transform.SetParent(transform, false);
+            go.transform.position = ToUnity(sx, sy);
+            var lr = go.AddComponent<LineRenderer>();
+            lr.sharedMaterial = lineMat;
+            lr.useWorldSpace = false;
+            lr.loop = true;
+            lr.positionCount = 32;
+            lr.sortingOrder = 6;
+            go.AddComponent<RingFx>().Init(lr, c, maxRadiusServerUnits * worldScale, seconds);
         }
 
         void ClearWorld()
@@ -109,6 +265,7 @@ namespace NeonArena.Game
             if (!wasAlive && Predictor.Alive) Predictor.Reset(Predictor.Map, s.Self.X, s.Self.Y); // respawn: no smoothing
             Interp.Add(s);
             SyncMines(s);
+            for (int i = 0; i < pickupObjs.Length; i++) if (pickupObjs[i] != null) pickupObjs[i].SetActive((s.Pickups & (1u << i)) != 0);
             if (SnapshotReceived != null) SnapshotReceived(s);
         }
 
@@ -141,6 +298,7 @@ namespace NeonArena.Game
             foreach (var e in events)
             {
                 if (e.Kind == EventKind.Shot) SpawnBullet(e);
+                SpawnEventFx(e);
                 bool involvesMe = (e.Kind == EventKind.Hit || e.Kind == EventKind.Kill)
                     ? (e.Pid == net.MyPid || e.Target == net.MyPid) : e.Pid == net.MyPid;
                 if (AudioManager.Instance != null) AudioManager.Instance.PlayGameEvent(e, ToUnity(e.X, e.Y), involvesMe);
@@ -168,19 +326,56 @@ namespace NeonArena.Game
             SpawnBulletAt(ToUnity(e.X, e.Y), e.Ang, Mathf.Min(lag, 0.25f));
         }
 
+        /// <summary>Same test as the server's inObstacle, on a Unity-space point.</summary>
+        bool InObstacle(Vector3 p)
+        {
+            if (Start == null || Start.map == null) return false;
+            float x = p.x / worldScale + Start.map.w / 2f, y = p.y / worldScale + Start.map.h / 2f;
+            if (x < 0 || y < 0 || x > Start.map.w || y > Start.map.h) return true; // out of the arena
+            if (Start.map.obstacles == null) return false;
+            foreach (var o in Start.map.obstacles)
+            {
+                if (o.shape == "circle")
+                {
+                    float dx = x - o.x, dy = y - o.y;
+                    if (dx * dx + dy * dy < o.r * o.r) return true;
+                }
+                else if (x >= o.x && x <= o.x + o.w && y >= o.y && y <= o.y + o.h) return true;
+            }
+            return false;
+        }
+
         void SpawnBulletAt(Vector3 pos, float ang, float lagSeconds)
         {
             if (bulletPrefab == null || Start == null) return;
             var go = Instantiate(bulletPrefab, transform);
             var b = go.GetComponent<BulletView>() ?? go.AddComponent<BulletView>();
-            b.Init(pos, ang, Start.rules.bulletSpeed * worldScale, Start.rules.bulletLife, lagSeconds);
+            b.Init(pos, ang, Start.rules.bulletSpeed * worldScale, Start.rules.bulletLife, lagSeconds, InObstacle);
         }
 
         void Update()
         {
             if (!InMatch || Start == null) return;
             Predictor.Tick(Time.deltaTime);
-            if (localShip != null) localShip.position = ToUnity(Predictor.X, Predictor.Y);
+            if (localShip != null)
+            {
+                localShip.position = ToUnity(Predictor.X, Predictor.Y);
+                if (Camera.main != null)
+                {
+                    Vector3 m = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                    float a = Mathf.Atan2(m.y - localShip.position.y, m.x - localShip.position.x);
+                    localShip.rotation = Quaternion.Euler(0, 0, a * Mathf.Rad2Deg);
+                    }
+                    if (Latest != null)
+                    {
+                        byte fl = Latest.Self.Flags;
+                        localShip.gameObject.SetActive(Predictor.Alive);
+                        Badge(localShip, "Shield", (fl & Flags.Shield) != 0, new Color(0.13f, 0.83f, 0.93f), 0.55f);
+                        Badge(localShip, "Overdrive", (fl & Flags.Overdrive) != 0, new Color(1f, 0.6f, 0.1f), 0.42f);
+                        Badge(localShip, "MineHeld", (fl & Flags.Mine) != 0, new Color(1f, 0.3f, 0.7f), 0.2f);
+                        Badge(localShip, "SpawnProt", (fl & Flags.SpawnProt) != 0, Color.white, 0.65f);
+                }
+            }
 
             if (ShowGhost && ghostPrefab != null)
             {
@@ -209,11 +404,15 @@ namespace NeonArena.Game
                     if (!smp.Valid) continue;
                     t.position = ToUnity(smp.X, smp.Y);
                     t.rotation = Quaternion.Euler(0, 0, smp.Ang * Mathf.Rad2Deg);
+                    Badge(t, "Shield", (smp.Flags & Flags.Shield) != 0, new Color(0.13f, 0.83f, 0.93f), 0.55f);
+                    Badge(t, "Overdrive", (smp.Flags & Flags.Overdrive) != 0, new Color(1f, 0.6f, 0.1f), 0.42f);
+                    Badge(t, "SpawnProt", (smp.Flags & Flags.SpawnProt) != 0, Color.white, 0.65f);
                 }
             var gone = new List<byte>();
             foreach (var kv in remotes) if (!seen.Contains(kv.Key)) gone.Add(kv.Key);
             foreach (var id in gone) { if (remotes[id] != null) Destroy(remotes[id].gameObject); remotes.Remove(id); }
 
+            if (stormLine != null && Latest != null) SetCircle(stormLine, Start.rules.stormCenterX, Start.rules.stormCenterY, Latest.StormRadius);
             if (stormRing != null && Latest != null)
             {
                 stormRing.position = ToUnity(Start.rules.stormCenterX, Start.rules.stormCenterY);

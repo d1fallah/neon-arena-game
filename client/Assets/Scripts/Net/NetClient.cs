@@ -12,6 +12,7 @@ using UnityEngine;
 
 namespace NeonArena.Net
 {
+    [DefaultExecutionOrder(-1000)] // Instance must exist before any other script's OnEnable
     public class NetClient : MonoBehaviour
     {
         public static NetClient Instance { get; private set; }

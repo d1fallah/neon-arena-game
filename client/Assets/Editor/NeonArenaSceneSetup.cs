@@ -93,6 +93,7 @@ public static class NeonArenaSceneSetup
         src.playOnAwake = false; src.loop = true;
         var audio = audioGo.AddComponent<AudioManager>();
         audio.musicSource = src;
+        AssignAudioClips(audio);
 
         // ---- camera: 32 x 18 world units = the 1280x720 design frame (1 design px = 0.025 units)
         var camGo = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
@@ -146,6 +147,7 @@ public static class NeonArenaSceneSetup
         GameObject lobbyContent = BuildLobby(cv, rowPrefab, out lobby);
         GameObject matchContent = BuildMatch(cv, match);
         JoinPopup popup = BuildJoinPopup(cv);
+        BuildResults(cv);
 
         lobby.popup = popup;
         lobby.match = match;
@@ -161,9 +163,75 @@ public static class NeonArenaSceneSetup
 
         Selection.activeGameObject = netGo;
         Debug.Log("Neon Arena: Main scene built at " + ScenePath + " (sprites in " + SpriteDir + "). Still to assign by hand: " +
-                  "AudioManager > Mixer, Music Group, Sfx Group, Menu Music, Match Music, Sfx Clips (16); MainMixer exposed params MusicVolume / SFXVolume; " +
+                  "AudioManager > Mixer, Music Group, Sfx Group (the 16 SFX clips and 2 music loops are auto-assigned from Assets/Audio); MainMixer exposed params MusicVolume / SFXVolume; " +
                   "Music AudioSource output group; DOTween (optional). Fonts: " + (uiFont ? uiFont.name : "TMP default") + " / " + (monoFont ? monoFont.name : "TMP default") + ".");
         EditorUtility.DisplayDialog("Done", "Main scene built.\nSee the Console for what is left to assign by hand.", "OK");
+    }
+
+    // =========================================================================================
+    //  AUDIO: wire the generated clips (tools/audiogen -> Assets/Audio) into the AudioManager
+    static readonly string[] SfxFiles =
+    {
+        "01_shoot", "02_hit", "03_explosion", "04_pickup_shield", "05_pickup_overdrive", "06_pickup_mine", "07_dash",
+        "08_mine_armed", "09_mine_exploded", "10_storm_warning", "11_streak_double", "12_streak_triple", "13_streak_rampage",
+        "14_ui_click", "15_countdown", "16_victory",
+    };
+
+    static AudioClip ImportClip(string path, bool music)
+    {
+        if (!System.IO.File.Exists(path)) return null;
+        AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+        var imp = AssetImporter.GetAtPath(path) as AudioImporter;
+        if (imp != null)
+        {
+            var s = imp.defaultSampleSettings;
+            s.compressionFormat = AudioCompressionFormat.Vorbis;   // small download in the WebGL build
+            s.quality = music ? 0.4f : 0.5f;
+            s.loadType = music ? AudioClipLoadType.CompressedInStream : AudioClipLoadType.DecompressOnLoad;
+            imp.defaultSampleSettings = s;
+            imp.forceToMono = true;
+            imp.SaveAndReimport();
+        }
+        return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+    }
+
+    static void AssignAudioClips(AudioManager audio)
+    {
+        audio.sfxClips = new AudioClip[SfxFiles.Length];
+        int found = 0;
+        for (int i = 0; i < SfxFiles.Length; i++)
+        {
+            audio.sfxClips[i] = ImportClip("Assets/Audio/SFX/" + SfxFiles[i] + ".wav", false);
+            if (audio.sfxClips[i] != null) found++;
+        }
+        audio.menuMusic = ImportClip("Assets/Audio/Music/menu_music.wav", true);
+        audio.matchMusic = ImportClip("Assets/Audio/Music/match_music.wav", true);
+        if (found < SfxFiles.Length || audio.menuMusic == null || audio.matchMusic == null)
+            Debug.LogWarning("Neon Arena: some audio clips were not found under Assets/Audio (run tools/audiogen). Found " + found + "/16 SFX.");
+    }
+
+    // =========================================================================================
+    //  RESULTS (end of match). Always-active holder with the script; Root is the shown overlay.
+    static void BuildResults(Transform cv)
+    {
+        var holder = Stretch("ResultsPanel", cv);
+        var rp = holder.AddComponent<ResultsPanel>();
+        var root = Stretch("Root", holder.transform);
+        rp.root = root;
+        var dim = root.AddComponent<Image>();
+        dim.color = C("#05060d@0.82");                      // blocks clicks behind it
+        var card = Pic(root.transform, "Card", Spr["popup"], Color.white, "C", 0, 0, 520, 560);
+        card.raycastTarget = true;
+        GlowBehind(card.rectTransform, "glowPopup", C(Cyan + "@0.35"), 60, 0);
+        rp.titleText = T(card.transform, "Title", "VICTORY", 44, Cyan, false, true, 4, TextAlignmentOptions.Center, "popupTitle");
+        Pos(rp.titleText.gameObject, "TC", 0, 30, 480, 60);
+        rp.subtitleText = T(card.transform, "Subtitle", "", 15, TxSecondary, false, false, 0, TextAlignmentOptions.Center);
+        Pos(rp.subtitleText.gameObject, "TC", 0, 96, 480, 24);
+        rp.listText = T(card.transform, "List", "", 15, TxPrimary, true, false, 0, TextAlignmentOptions.TopLeft);
+        Pos(rp.listText.gameObject, "TL", 40, 140, 440, 300);
+        rp.listText.overflowMode = TextOverflowModes.Truncate;
+        rp.continueButton = Btn(card.transform, "ContinueButton", "startButton", "BACK TO LOBBY", 16, TxOnAccent, false, true, 2, "BC", 0, 28, 260, 52);
+        root.SetActive(false);
     }
 
     // =========================================================================================
@@ -298,6 +366,9 @@ public static class NeonArenaSceneSetup
         SetStretch(sbt.rectTransform, 14, 12, 14, 12);
         hud.scoreboardText = sbt;
         sb.gameObject.SetActive(false);
+
+        hud.powerText = T(ct, "PowerText", "", 13, Yellow, true, false, 0, TextAlignmentOptions.BottomLeft);
+        Pos(hud.powerText.gameObject, "BL", 24, 146, 420, 44);
 
         // player status, bottom-left
         var ps = Pic(ct, "PlayerStatus", Spr["panelHud"], Color.white, "BL", 24, 20, 300, 116);

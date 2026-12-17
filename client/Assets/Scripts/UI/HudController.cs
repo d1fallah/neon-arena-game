@@ -18,6 +18,7 @@ namespace NeonArena.UI
         public Image dashBar;                 // fillAmount 1 = ready
         public GameObject scoreboardPanel;    // shown while Tab is held
         public TMP_Text scoreboardText;
+        public TMP_Text powerText;            // active power-ups and the storm warning (optional)
         public Image stormEdge;               // full-screen red vignette; alpha rises when outside the storm
         public float bannerSeconds = 1.6f;
 
@@ -28,7 +29,7 @@ namespace NeonArena.UI
 
         void Start()
         {
-            foreach (var t in new TMP_Text[] { healthText, ammoText, timerText, scoreText, killFeedText, bannerText, countdownText, scoreboardText })
+            foreach (var t in new TMP_Text[] { healthText, ammoText, timerText, scoreText, killFeedText, bannerText, countdownText, scoreboardText, powerText })
                 if (t != null) t.richText = false;
             NetClient.Instance.OnPlayerList += l =>
             {
@@ -72,6 +73,21 @@ namespace NeonArena.UI
                 var c = stormEdge.color; c.a = a; stormEdge.color = c;
             }
             scores[match.Start != null ? NetClient.Instance.MyPid : 0] = s.Self.Score;
+            if (powerText != null)
+            {
+                var pt = new StringBuilder();
+                byte fl = s.Self.Flags;
+                if ((fl & Flags.Shield) != 0) pt.Append("SHIELD ").Append((s.Self.ShieldDs / 10f).ToString("0.0")).Append("s   ");
+                if ((fl & Flags.Overdrive) != 0) pt.Append("OVERDRIVE ").Append((s.Self.OverdriveDs / 10f).ToString("0.0")).Append("s   ");
+                if ((fl & Flags.Mine) != 0) pt.Append("MINE READY [E]   ");
+                if ((fl & Flags.SpawnProt) != 0) pt.Append("PROTECTED   ");
+                if (match.Start != null && match.Start.rules != null && s.Phase == Phase.Playing && (fl & Flags.Alive) != 0)
+                {
+                    float dx = s.Self.X - match.Start.rules.stormCenterX, dy = s.Self.Y - match.Start.rules.stormCenterY;
+                    if (Mathf.Sqrt(dx * dx + dy * dy) > s.StormRadius) pt.Append("\nOUTSIDE THE STORM - TAKING DAMAGE");
+                }
+                powerText.text = pt.ToString();
+            }
             foreach (var p in s.Players) scores[p.Pid] = p.Score;
         }
 
