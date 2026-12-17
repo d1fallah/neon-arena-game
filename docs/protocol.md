@@ -65,6 +65,13 @@ Limits: max inbound message 4 KiB, inbound rate cap 200 messages/s per connectio
 * `vt`: the server time (ms, uint32) the player was **rendering** when the input was made (clock-synced
   `now - interpolation delay`). The server uses it for lag compensation (section 9).
 
+`seq` stays monotonic for the lifetime of the page, **across matches and reconnects**: the server accepts any first
+`seq` after `match_start` and then drops anything that is not newer than the last one it queued (duplicates, reordering).
+Gaps are fine; the `ack` in snapshots tells the client what was applied.
+
+The server applies at most about 60 steps per second per player (a time budget with a burst of 8), so sending inputs
+faster than real time cannot speed a ship up; surplus inputs wait in a queue of 64.
+
 Each input is one fixed simulation step of **1/60 s**. The client never sends a time step or a position.
 
 ## 4. Server to client (JSON)

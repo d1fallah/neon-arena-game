@@ -27,3 +27,28 @@ Choices made while working autonomously. Each line: what, and why.
 - **Aim is not part of movement**, so trig (not reproducible across platforms) never affects prediction.
 - **`input` carries `vt`** (render time) for lag compensation and is clamped server-side to 250 ms.
 - **Mode `teams` and `koth` rejected with `mode_unsupported`**: the brief lists them, the assignment phases do not require them.
+
+## Server and game (Phases 1-3)
+- **Sessions outlive sockets.** The room holds a `Session` (implements `game.Peer`), not a socket, so a reconnect just
+  swaps the socket under the same Peer and the room never notices; `Connected()` drives "rejoining...".
+- **One outbound queue per socket, one write loop.** Control frames and events are never dropped; a snapshot replaces an
+  older unwritten snapshot (latest wins). More than 512 queued items closes the client as too slow. With injected lag the
+  queue turns into a timestamped FIFO, which is how Lag Roulette delays outbound traffic without reordering it.
+- **Inbound lag is applied as a due-time on inputs** (arrival + lag) instead of delaying the read loop, so the 60 Hz
+  stream keeps its rhythm and only its latency changes.
+- **The simulation clock is the tick counter** (`tick * 1000 / tickRate`), so powerup/storm/cooldown timing is
+  deterministic and unit-testable; wall time is used only for the input budget and for `timeMs`/lag-compensation history.
+- **Input budget:** each tick adds `elapsed * 60` steps (capped at 8). Prevents speed hacks, and a late client catches up
+  by a bounded burst instead of teleporting.
+- **Lag compensation:** a bullet remembers how many ms the shooter was in the past (`now - vt`, clamped 0..250) and is
+  tested every tick against *rewound* target positions (interpolated 1.3 s ring buffer). The bullet itself is not
+  rewound because the shooter's screen also shows the bullet "now" and the targets in the past.
+- **Bullets are tested in 8-unit sub-steps** (bullet moves 30 units per tick, hit radius is 20), so nothing tunnels.
+- **Dead players' inputs are consumed (acked) but ignored**, so the client's pending-input list never stalls.
+- **Storm and mine kills:** storm kills award nothing; mine kills credit the mine's owner. An expired mine vanishes
+  without damage. The owner is immune to their own mine's trigger but not to the blast.
+- **Bounty:** only the *sole* leader with 3+ points carries it; its value is `clamp(streak, 1, 5)`; the killer of the
+  carrier gets `1 + bounty` points.
+- **Joining a running match is refused (`in_match`)**: rejoining uses the session token. Keeps the snapshot protocol simple.
+- **`/stats` has no IPs or names** (aggregate only), so it is safe to leave on when the server is public.
+- **WebSocket compression is disabled**: per-message deflate would distort the bandwidth measurements and cost CPU.

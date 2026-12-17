@@ -87,6 +87,8 @@ type Room struct {
 	once  sync.Once
 	// onClose is called from the room goroutine just before it stops.
 	onClose func(*Room)
+	// clock returns server time in ms (replaced in tests).
+	clock func() uint32
 
 	// ---- owned by the room goroutine ----
 	players    [MaxPlayers]*Player
@@ -129,15 +131,22 @@ type (
 
 // NewRoom creates a room and starts its goroutine.
 func NewRoom(code string, cfg Config, mode string, onClose func(*Room)) *Room {
-	cfg.defaults()
-	r := &Room{
-		Code: code, cfg: cfg, mode: mode, onClose: onClose,
-		inbox: make(chan any, 4096), done: make(chan struct{}),
-		emptySince: time.Now(),
-	}
+	r := newRoom(code, cfg, mode, onClose)
 	go r.run()
 	return r
 }
+
+// newRoom builds a room without starting its goroutine (tests drive handle/tick directly).
+func newRoom(code string, cfg Config, mode string, onClose func(*Room)) *Room {
+	cfg.defaults()
+	return &Room{
+		Code: code, cfg: cfg, mode: mode, onClose: onClose, clock: NowMs,
+		inbox: make(chan any, 4096), done: make(chan struct{}),
+		emptySince: time.Now(),
+	}
+}
+
+func (r *Room) nowMs() uint32 { return r.clock() }
 
 // ValidMode reports whether the mode is playable, and the error code if not.
 func ValidMode(mode string) (ok bool, code string) {

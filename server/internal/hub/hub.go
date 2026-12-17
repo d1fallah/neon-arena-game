@@ -67,7 +67,7 @@ func New(cfg Config) *Hub {
 }
 
 // nowMs is the server clock used in protocol messages: ms since process start.
-func (h *Hub) nowMs() uint32 { return uint32(time.Since(h.start).Milliseconds()) }
+func (h *Hub) nowMs() uint32 { return game.NowMs() }
 
 // Handler returns the HTTP handler: /ws, /stats, /qr and the static client build.
 func (h *Hub) Handler() http.Handler {

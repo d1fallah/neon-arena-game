@@ -108,6 +108,11 @@ type eventsMsgJSON struct {
 	Events []eventJSON `json:"events"`
 }
 
+// EventsFrame builds a frame carrying an event batch in every format the server speaks.
+func EventsFrame(tick uint32, evs []Event) *Frame {
+	return &Frame{JSON: EventsJSON(tick, evs), Bin: EncodeEvents(tick, evs)}
+}
+
 // EventsJSON encodes an event batch as JSON.
 func EventsJSON(tick uint32, evs []Event) []byte {
 	o := eventsMsgJSON{Type: TEvent, Tick: tick, Events: make([]eventJSON, len(evs))}

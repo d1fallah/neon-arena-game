@@ -103,12 +103,12 @@ func (r *Reader) Zz() int32 {
 
 // QPos converts world units to decis (0.1 unit), clamped to uint16.
 func QPos(v float32) uint16 {
-	q := int32(math.Floor(float64(v)*10 + 0.5))
-	if q < 0 {
-		q = 0
+	q := math.Floor(float64(v)*10 + 0.5)
+	if !(q > 0) { // also catches NaN
+		return 0
 	}
 	if q > 65535 {
-		q = 65535
+		return 65535
 	}
 	return uint16(q)
 }

@@ -16,6 +16,7 @@ import (
 type tc struct {
 	t    *testing.T
 	conn *websocket.Conn
+	seen map[string]int // message types skipped or returned so far
 }
 
 func newTestServer(t *testing.T, cfg Config) (*Hub, string) {
@@ -39,7 +40,7 @@ func dial(t *testing.T, base string) *tc {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { conn.CloseNow() })
-	c := &tc{t, conn}
+	c := &tc{t, conn, map[string]int{}}
 	c.expect("welcome")
 	return c
 }
@@ -68,6 +69,9 @@ func (c *tc) expect(typ string) map[string]any {
 		var m map[string]any
 		if json.Unmarshal(data, &m) != nil {
 			continue
+		}
+		if s, ok := m["type"].(string); ok {
+			c.seen[s]++
 		}
 		if m["type"] == typ {
 			return m
@@ -139,6 +143,59 @@ func TestRoomFlow(t *testing.T) {
 	a.expectError("mode_unsupported")
 	a.send(map[string]any{"type": "start"})
 	a.expectError("not_ready") // the host itself is not ready
+}
+
+// TestPlayMatchOverWebSocket plays the real pipeline: lobby, countdown, snapshots, input ack, events.
+func TestPlayMatchOverWebSocket(t *testing.T) {
+	cfg := baseCfg()
+	cfg.Game.CountdownSec = 1
+	cfg.Game.AllowSolo = false
+	_, base := newTestServer(t, cfg)
+	a := dial(t, base)
+	a.send(map[string]any{"type": "create_room", "name": "Alice", "mode": "ffa"})
+	code := a.expect("room_created")["room"].(string)
+	b := dial(t, base)
+	b.send(map[string]any{"type": "join_room", "room": code, "name": "Bobby"})
+	b.expect("room_joined")
+	a.send(map[string]any{"type": "ready", "ready": true})
+	b.send(map[string]any{"type": "ready", "ready": true})
+	time.Sleep(100 * time.Millisecond)
+	a.send(map[string]any{"type": "start"})
+	ms := a.expect("match_start")
+	rules := ms["rules"].(map[string]any)
+	if ms["pid"].(float64) != 0 || rules["winScore"].(float64) != 20 || len(ms["map"].(map[string]any)["obstacles"].([]any)) == 0 {
+		t.Fatalf("match_start: %v", ms)
+	}
+	b.expect("match_start")
+	for { // wait until playing
+		if s := a.expect("snapshot"); s["phase"].(float64) == 2 {
+			break
+		}
+	}
+	for i := 0; i < 10; i++ {
+		a.send(map[string]any{"type": "input", "seq": 1 + i, "buttons": 8 | 16, "aim": 0, "vt": 0})
+	}
+	deadline := time.Now().Add(3 * time.Second)
+	var last map[string]any
+	for time.Now().Before(deadline) {
+		last = a.expect("snapshot")
+		if last["ack"].(float64) >= 10 {
+			break
+		}
+	}
+	if last["ack"].(float64) < 10 {
+		t.Fatalf("inputs never acknowledged: %v", last["ack"])
+	}
+	self := last["self"].(map[string]any)
+	if self["x"].(float64) <= 150 { // spawn x is 150; moved right
+		t.Errorf("ship did not move: %v", self)
+	}
+	if len(last["players"].([]any)) != 1 {
+		t.Errorf("snapshot must list the other player only: %v", last["players"])
+	}
+	if a.seen["event"] == 0 {
+		t.Error("no shot events arrived")
+	}
 }
 
 func TestJoinErrors(t *testing.T) {
