@@ -19,3 +19,6 @@ client/*.sln
 # .NET build output
 bin/
 obj/
+client/*.slnx
+client/[Mm]emoryCaptures/
+client/[Rr]ecordings/
