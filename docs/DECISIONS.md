@@ -61,3 +61,27 @@ Choices made while working autonomously. Each line: what, and why.
   bit patterns) rather than many `.bin` files: one artifact the C# conformance check can read. Regenerate with
   `UPDATE_GOLDEN=1 go test ./proto`.
 - **Event batches carry both encodings** (`proto.Frame{JSON, Bin}`) built once and shared by every recipient.
+
+## Load testing (Phase 5)
+- **Bots are a separate Go module** (`tools/bots`, `replace neonarena/server => ../../server`) that imports `server/proto`, so the
+  bots decode with the same codec the server encodes with, and every run doubles as an integration test (decode errors, ack
+  regressions and bad positions are counted and make the run fail).
+- **High-resolution clock** (`cpu.Nanotime`, QueryPerformanceCounter on Windows): the default Go clock on Windows ticks at
+  0.5-15 ms, which made tick times and RTTs read 0.
+- **Tick time is per room tick**, not per server; documented in `docs/measurements.md`.
+- **Raw bot output is committed** (`docs/measurements-raw/`) next to the summary, so each table row can be traced to a run.
+- **Bots share the machine with the server** (no second machine available); stated as a caveat.
+
+## Unity client (Phase 6)
+- **Engine-free core**: protocol DTOs, binary codec, `SharedSim`, `Predictor`, `InterpolationBuffer`, `ClockSync`, `LagSimulator`,
+  `NetStats` and `Utils` contain no `UnityEngine` references, so `tools/cscheck` can compile and test them on plain .NET.
+- **`SharedSim` is a line-by-line port of `sim.go`** with float32 casts everywhere; `server/internal/game/testdata/sim_trace.json`
+  (4000 steps as float bit patterns) is the contract between the two.
+- **Own shots are predicted, the server's echo is skipped**: a bullet spawns and sounds on the click; the `shot` event for the local
+  player is ignored. Hits are still decided by the server only.
+- **Lag simulator delays both directions and keeps order** (delivery = max(previous, now + delay + jitter)), so delta snapshots never
+  decode out of order. The slider is round-trip delay, split in half per direction.
+- **Session token in `sessionStorage`** (not `PlayerPrefs`): two tabs of one browser must be two players. The name stays in
+  `PlayerPrefs` so it is pre-filled next time.
+- **Mode names on the wire**: `ffa`, `lag_roulette`. Teams and King of the Hill are not implemented (answered `mode_unsupported`).
+- **Legacy Input Manager** is used (simplest for WASD + mouse); the setup doc says to enable it.

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Compiles the pure-C# client files (no UnityEngine) outside Unity and checks them against the Go server:
+      * BinaryCodec / SnapshotDecoder decode the Go golden frames (server/proto/testdata/golden.json)
+      * SharedSim replays the Go movement trace bit for bit (server/internal/game/testdata/sim_trace.json)
+      * Predictor, InterpolationBuffer, ClockSync, LagSimulator, NetStats, Utils behave as designed
+    The MonoBehaviour scripts (NetClient, MatchView, UI, Audio) need Unity and are NOT compiled here.
+    Run:  dotnet run --project tools/cscheck
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>9.0</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RootNamespace>CsCheck</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../client/Assets/Scripts/Net/Protocol.cs" />
+    <Compile Include="../../client/Assets/Scripts/Net/BinaryCodec.cs" />
+    <Compile Include="../../client/Assets/Scripts/Net/ClockSync.cs" />
+    <Compile Include="../../client/Assets/Scripts/Net/LagSimulator.cs" />
+    <Compile Include="../../client/Assets/Scripts/Net/NetStats.cs" />
+    <Compile Include="../../client/Assets/Scripts/Net/Utils.cs" />
+    <Compile Include="../../client/Assets/Scripts/Game/SharedSim.cs" />
+    <Compile Include="../../client/Assets/Scripts/Game/Predictor.cs" />
+    <Compile Include="../../client/Assets/Scripts/Game/InterpolationBuffer.cs" />
+  </ItemGroup>
+</Project>
