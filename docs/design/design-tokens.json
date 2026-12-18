@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "source": "Neon Arena UI concept canvas: frames Main (In-game HUD), Lobby, Join popup",
+    "colorFormat": "#rrggbb@alpha (alpha omitted = 1)",
+    "designFrame": { "w": 1280, "h": 720 },
+    "unityCanvas": { "w": 1920, "h": 1080, "scaleFromDesign": 1.5 },
+    "units": "All lengths are design px on the 1280x720 frame. For a 1920x1080 Canvas either set CanvasScaler reference 1280x720 (match 0.5) and use values 1:1, or multiply every length by 1.5.",
+    "shadowFormat": "x y blur spread color@alpha [inset]. CSS blur B ~ Gaussian sigma B/2. Use a soft glow sprite or bloom in Unity.",
+    "boxModel": "Obstacles, explosion ring: border is OUTSIDE the listed w/h (outer = w+4, h+4). Everything else listed is border-box."
+  },
+  "fonts": {
+    "ui": { "family": "Space Grotesk", "weights": [400, 500, 700], "source": "Google Fonts" },
+    "mono": { "family": "JetBrains Mono", "weights": [400, 600], "source": "Google Fonts" },
+    "defaultUiSize": 16
+  },
+  "colors": {
+    "surface": {
+      "bg": "#07080f",
+      "gridLine": "#5a78ff@0.08",
+      "gridLineLobby": "#5a78ff@0.07",
+      "gridCell": 40,
+      "gridLineWidth": 1,
+      "panelHud": "#0c0e1c@0.8",
+      "panelKillFeedOldest": "#0c0e1c@0.6",
+      "panelNetwork": "#0c0e1c@0.88",
+      "panelLobby": "#0c0e1c@0.82",
+      "popup": "#0c0e1c@0.97",
+      "dimLayer": "#04050c@0.78",
+      "rowDefault": "#ffffff@0.03",
+      "rowHost": "#22d3ee@0.08",
+      "keyCard": "#ffffff@0.04",
+      "input": "#ffffff@0.04",
+      "keycap": "#ffffff@0.06",
+      "goalBox": "#22d3ee@0.06",
+      "barTrack": "#ffffff@0.08",
+      "miniBarTrack": "#ffffff@0.12"
+    },
+    "text": {
+      "primary": "#e6e9f5",
+      "secondary": "#aab2d6",
+      "muted": "#8b93b8",
+      "onAccent": "#041014",
+      "error": "#fda4af"
+    },
+    "accent": {
+      "cyan": { "base": "#22d3ee", "light": "#67e8f9", "pale": "#a5f3fc" },
+      "pink": { "base": "#f472b6", "text": "#f9a8d4", "pale": "#fbcfe8" },
+      "orange": { "base": "#fb923c", "text": "#fdba74" },
+      "lime": { "base": "#a3e635", "text": "#bef264" },
+      "violet": { "base": "#a78bfa", "text": "#c4b5fd", "pale": "#ede9fe" },
+      "yellow": { "base": "#fde047", "text": "#fcd34d" },
+      "red": { "base": "#f43f5e", "text": "#fda4af", "pingHigh": "#fca5a5" }
+    },
+    "players": {
+      "You": { "ship": "#22d3ee", "name": "#22d3ee" },
+      "Kestrel": { "ship": "#f472b6", "name": "#f9a8d4" },
+      "Lumen": { "ship": "#a3e635", "name": "#bef264" },
+      "Vex": { "ship": "#fb923c", "name": "#fdba74" },
+      "Nyx": { "ship": "#a78bfa", "name": "#c4b5fd" },
+      "Orbit": { "ship": "#e6e9f5", "name": "#e6e9f5" }
+    },
+    "ping": { "good": "#a3e635", "mid": "#fde047", "high": "#fca5a5", "unknown": "#8b93b8" },
+    "border": {
+      "neutral": "#788cff@0.2",
+      "neutralOff": "#788cff@0.25",
+      "neutralButton": "#788cff@0.3",
+      "neutralButton2": "#788cff@0.35",
+      "keycap": "#788cff@0.5",
+      "cyanGoal": "#22d3ee@0.25",
+      "cyanHost": "#22d3ee@0.3",
+      "cyanPanel": "#22d3ee@0.35",
+      "cyanPopup": "#22d3ee@0.4",
+      "cyanInput": "#22d3ee@0.5",
+      "cyanButton": "#22d3ee@0.6",
+      "cyanActive": "#22d3ee",
+      "orangeMode": "#fb923c@0.6",
+      "orangeLagBtn": "#fb923c@0.7",
+      "redStorm": "#f43f5e@0.7",
+      "obstacle": "#a78bfa@0.6",
+      "explosionRing": "#a78bfa@0.8",
+      "shieldRing": "#22d3ee@0.7"
+    }
+  },
+  "radius": {
+    "hudPanel": 10, "killFeedRow": 8, "chip": 8, "netButton": 6, "obstacleRect": 6, "obstacleCircle": "50%",
+    "lobbyCard": 14, "row": 10, "audioButton": 10, "copyButton": 8, "modeChip": 8, "startButton": 10,
+    "popup": 18, "input": 10, "popupButton": 10, "keyCard": 10, "goalBox": 12, "keycap": 6,
+    "dot": 3, "healthBar": 4, "miniBar": 2, "bullet": 2, "trail": 2, "pickup": "50%", "statusDot": "50%"
+  },
+  "shadow": {
+    "shipGlow": "0 0 8 0 <shipColor>@1 (drop-shadow on the ship shape)",
+    "bulletGlow": "0 0 8 0 #22d3ee@1 (enemy Kestrel bullet: #f472b6@1)",
+    "obstacle": "0 0 16 0 #a78bfa@0.35 ; inset 0 0 12 0 #a78bfa@0.2 (inset only in HUD, not in Join background)",
+    "pickup": "0 0 16 0 <color>@0.6 ; inset 0 0 10 0 <color>@0.3",
+    "shieldRing": "0 0 18 0 #22d3ee@0.55 ; inset 0 0 14 0 #22d3ee@0.25",
+    "explosionRing": "0 0 24 0 #a78bfa@1",
+    "explosionCore": "0 0 18 6 #a78bfa@1",
+    "explosionSpark": "0 0 8 0 #a78bfa@1",
+    "stormVignette": "inset 0 0 110 0 #f43f5e@0.3 (full frame, ignores clicks)",
+    "healthFill": "0 0 10 0 #22d3ee@1",
+    "statusDot": "0 0 8 0 #a3e635@1",
+    "roomCard": "0 0 30 0 #22d3ee@0.08",
+    "startButton": "0 0 28 0 #22d3ee@0.55",
+    "popupPrimaryButton": "0 0 24 0 #22d3ee@0.45",
+    "popup": "0 0 60 0 #22d3ee@0.18 ; 0 30 80 0 #000000@0.6",
+    "textGlow": {
+      "timer": "0 0 14 #22d3ee@0.6",
+      "lobbyTitle": "0 0 18 #22d3ee@0.55",
+      "roomCode": "0 0 20 #22d3ee@0.6",
+      "popupTitle": "0 0 18 #22d3ee@0.4",
+      "streakTitle": "0 0 18 #fde047@0.7",
+      "bounty": "0 0 10 #fde047@0.7"
+    }
+  },
+  "type": {
+    "main.roomLabel": "mono 13/400 #8b93b8",
+    "main.roomCode": "mono 15/600 ls2 #e6e9f5",
+    "main.roomPlayers": "ui 13/400 #aab2d6",
+    "main.timer": "mono 34/600 #e6e9f5 + textGlow.timer",
+    "main.modeLabel": "ui 12/400 ls2 #8b93b8",
+    "main.killFeed": "ui 13/700 (names in player name colors; kill icon 14px)",
+    "main.leaderTitle": "ui 11/400 ls2 #8b93b8",
+    "main.leaderRow": "ui 14/400 (You 700) name color per player; score mono 14/400 #e6e9f5; text format '1  You' (two spaces)",
+    "main.shipName": "ui 13/700 name color",
+    "main.hudLabel": "ui 13/400 #8b93b8; values mono 13/400 #e6e9f5 (DASH READY #a3e635)",
+    "main.pickupLabel": "mono 10/400 centered, color = pickup text color",
+    "main.bounty": "mono 11/400 #fde047 + textGlow.bounty",
+    "main.streakTitle": "ui 28 (lh 34)/700 ls6 #fde047 + textGlow.streakTitle",
+    "main.streakSub": "mono 12/400 #fcd34d",
+    "main.powerChip": "mono 12/400 (shield #a5f3fc, storm #fda4af)",
+    "main.net": "mono: title 11 ls2 #22d3ee; side text 11 #8b93b8; meta 11 #8b93b8 (values #e6e9f5); stat label 10 #8b93b8; stat value 16 (ping #a3e635, others #e6e9f5); buttons 11",
+    "main.ghostLabel": "mono 11/400 #aab2d6",
+    "lobby.title": "ui 30/700 ls6 #e6e9f5 + textGlow.lobbyTitle",
+    "lobby.status": "mono 13/400 #aab2d6",
+    "lobby.cardLabel": "ui 12/400 ls2 #8b93b8",
+    "lobby.roomCode": "mono 56/600 ls14 #22d3ee + textGlow.roomCode",
+    "lobby.copyButton": "ui 14/500 #a5f3fc",
+    "lobby.qrButton": "ui 14/400 #aab2d6",
+    "lobby.settingRow": "ui 14/400 (label #aab2d6, value #e6e9f5)",
+    "lobby.modeChip": "ui 13/400 #aab2d6 (selected 700 #a5f3fc, Lag Roulette #fdba74)",
+    "lobby.count": "mono 13/400 #aab2d6",
+    "lobby.colHeader": "ui 11/400 ls1 #8b93b8",
+    "lobby.playerName": "ui 16/700 name color ('· host' tag ui 12/400 #8b93b8)",
+    "lobby.ip": "mono 12/400 #aab2d6",
+    "lobby.ping": "mono 13/400 ping color (rejoining… #8b93b8)",
+    "lobby.status": "ui 13 (READY 700 #a3e635; Not ready 400 #8b93b8)",
+    "lobby.emptySlot": "ui 14/400 #8b93b8",
+    "lobby.note": "ui 12 (lh 16) #8b93b8",
+    "lobby.footerText": "ui 14/400 #aab2d6 (Leave room same)",
+    "lobby.start": "ui 18/700 ls3 #041014",
+    "join.eyebrow": "mono 12/400 ls2 #22d3ee",
+    "join.title": "ui 30 (lh 38)/700 #e6e9f5 + textGlow.popupTitle",
+    "join.body": "ui 15 (lh 22)/400 #aab2d6",
+    "join.label": "ui 12/400 ls2 #8b93b8; counter mono 12/400 #8b93b8",
+    "join.input": "ui 20/700 #22d3ee",
+    "join.random": "ui 14/400 #aab2d6",
+    "join.hint": "ui 13 (lh 16) #8b93b8; error #fda4af",
+    "join.next": "ui 16/700 #041014",
+    "join.keycap": "mono 12/400 #e6e9f5",
+    "join.keyText": "ui 14 (lh 18): title 700 #e6e9f5, sub 400 #8b93b8",
+    "join.goal": "title ui 12 ls2 #22d3ee; lines ui 14 (lh 20) #e6e9f5",
+    "join.back": "ui 15/400 #aab2d6",
+    "join.joinLink": "ui 16/700 #041014"
+  },
+  "components": {
+    "main": {
+      "roomPanel": { "anchor": "TL", "x": 24, "y": 20, "padding": "10 14", "gap": 10, "radius": 10, "bg": "panelHud", "border": "1 neutral", "dividerPx": "1x16 #788cff@0.25" },
+      "audioButtons": { "anchor": "TL", "x": 24, "y": 74, "btn": "40x40", "gap": 8, "radius": 10, "icon": 20, "slash": 24, "on": { "bg": "#22d3ee@0.12", "border": "1 #22d3ee@0.6", "icon": "#22d3ee" }, "off": { "bg": "#0c0e1c@0.8", "border": "1 #788cff@0.25", "icon": "#8b93b8" } },
+      "timer": { "anchor": "TC", "centerX": 640, "y": 16, "w": 200, "gap": 2, "pctW": 15.63 },
+      "killFeed": { "anchor": "TR", "right": 24, "y": 20, "w": 280, "gap": 6, "pctW": 21.88, "row": { "padding": "6 10", "gap": 8, "radius": 8, "bg": "panelHud", "oldestRow": { "bg": "panelKillFeedOldest", "opacity": 0.7 } } },
+      "leaderboard": { "anchor": "TR", "right": 24, "y": 150, "w": 200, "pctW": 15.63, "padding": "12 14", "gap": 8, "radius": 10, "bg": "panelHud", "border": "1 neutral" },
+      "playerStatus": { "anchor": "BL", "left": 24, "bottom": 20, "w": 300, "pctW": 23.44, "padding": "14 16", "gap": 10, "radius": 10, "bg": "panelHud", "border": "1 neutral", "bar": { "h": 8, "radius": 4, "track": "barTrack", "fill": "#22d3ee 72%", "glow": "healthFill" }, "statRow": { "gap": 16 } },
+      "powerChips": { "anchor": "BC", "centerX": 640, "bottom": 20, "w": 560, "pctW": 43.75, "gap": 12, "chip": { "padding": "8 12", "radius": 8, "bg": "panelHud", "shield": { "border": "1 #22d3ee@0.6", "icon": "16 hexagon", "gap": 8 }, "storm": { "border": "1 #f43f5e@0.7" } } },
+      "networkPanel": { "anchor": "BR", "right": 24, "bottom": 20, "w": 330, "pctW": 25.78, "padding": "14 16", "gap": 10, "radius": 10, "bg": "panelNetwork", "border": "1 #22d3ee@0.35", "statGrid": "4 cols gap 8 (label/value gap 2)", "graph": "298x34", "buttons": { "gap": 6, "padding": "5 8", "radius": 6, "border": "1", "on": { "bg": "#22d3ee@0.12", "border": "#22d3ee", "text": "#a5f3fc" }, "lag": { "bg": "#fb923c@0.1", "border": "#fb923c@0.7", "text": "#fdba74" } } },
+      "streakBanner": { "anchor": "TC", "centerX": 640, "y": 92, "w": 400, "pctW": 31.25, "gap": 2 },
+      "stormVignette": { "rect": "0 0 1280 720", "shadow": "stormVignette" },
+      "world": {
+        "obstacles": [
+          { "id": "rectA", "x": 300, "y": 230, "inner": "140x40", "outer": "144x44", "border": "2 obstacle", "radius": 6 },
+          { "id": "rectB", "x": 780, "y": 430, "inner": "40x150", "outer": "44x154", "border": "2 obstacle", "radius": 6 },
+          { "id": "circle", "x": 560, "y": 150, "inner": "70x70", "outer": "74x74", "border": "2 obstacle", "radius": "50%" }
+        ],
+        "ships": [
+          { "id": "You", "x": 588, "y": 372, "size": 40, "rotDeg": 72, "label": { "x": 584, "y": 420 }, "miniBar": { "x": 582, "y": 440, "w": 52, "h": 4, "fill": "72%" } },
+          { "id": "YouGhost", "x": 600, "y": 362, "size": 40, "rotDeg": 72, "opacity": 0.55, "label": { "x": 640, "y": 350, "text": "server pos · +38 ms" } },
+          { "id": "Kestrel", "x": 880, "y": 270, "size": 38, "rotDeg": -120, "label": { "x": 872, "y": 314 } },
+          { "id": "Vex", "x": 230, "y": 520, "size": 38, "rotDeg": 40, "label": { "x": 232, "y": 564 } },
+          { "id": "Lumen", "x": 1020, "y": 400, "size": 38, "rotDeg": -60, "label": { "x": 1016, "y": 444 } }
+        ],
+        "trail": { "x": 470, "y": 404, "size": "120x4", "rotDeg": -18, "pivot": "right-center", "gradient": "#22d3ee@0 -> #22d3ee@0.7" },
+        "bullets": { "size": "16x3", "radius": 2, "yours": { "fill": "#a5f3fc", "glow": "bulletGlow", "rotDeg": -18, "at": [[670, 360], [730, 340], [792, 320]] }, "kestrel": { "fill": "#fbcfe8", "glow": "0 0 8 0 #f472b6@1", "rotDeg": 150, "at": [[860, 248]] } },
+        "pickups": [
+          { "id": "shield", "x": 900, "y": 140, "size": 36, "color": "#22d3ee", "icon": "20", "label": { "x": 888, "y": 182, "w": 60, "text": "SHIELD", "color": "#67e8f9" } },
+          { "id": "overdrive", "x": 470, "y": 520, "size": 36, "color": "#fb923c", "icon": "20", "label": { "x": 456, "y": 562, "w": 64, "text": "OVERDRIVE", "color": "#fdba74" } },
+          { "id": "mine", "x": 150, "y": 330, "size": 36, "color": "#f472b6", "icon": "20", "label": { "x": 138, "y": 372, "w": 60, "text": "MINE", "color": "#f9a8d4" } }
+        ],
+        "pickupStyle": { "border": 2, "shadow": "pickup" },
+        "shieldRing": { "x": 578, "y": 362, "size": 60, "border": "2 shieldRing", "shadow": "shieldRing" },
+        "bounty": { "x": 566, "y": 330, "text": "BOUNTY +3" },
+        "explosion": { "ringCenter": [417, 147], "ringOuter": 74, "ringBorder": "2 explosionRing", "core": { "center": [415, 145], "size": 10, "fill": "#ede9fe" }, "sparks": [[370.5, 122.5, 5], [460, 134, 4], [442.5, 188.5, 5], [374, 180, 4]], "sparkFill": "#c4b5fd" }
+      }
+    },
+    "lobby": {
+      "root": { "padding": "40 56", "gap": 28, "direction": "column" },
+      "header": { "logo": "36x36 (logo-mark.svg + drop glow 0 0 8 #22d3ee)", "logoTitleGap": 14, "right": { "gap": 24, "audioButtons": "same as main (40x40 gap 8)", "statusGap": 10, "statusDot": "8x8 #a3e635 glow statusDot" } },
+      "body": { "gap": 28, "grow": 1 },
+      "leftColumn": { "w": 380, "pctW": 29.69, "gap": 20 },
+      "roomCard": { "padding": 24, "gap": 14, "radius": 14, "bg": "panelLobby", "border": "1 #22d3ee@0.35", "shadow": "roomCard", "buttons": { "gap": 10, "copy": { "grow": 1, "padding": 12, "radius": 8, "bg": "#22d3ee@0.1", "border": "1 #22d3ee@0.6" }, "qr": { "padding": "12 16", "radius": 8, "bg": "transparent", "border": "1 #788cff@0.3" } } },
+      "settingsCard": { "padding": "20 24", "gap": 12, "radius": 14, "bg": "panelLobby", "border": "1 neutral", "rows": ["Map: Grid Core", "Win at: 20 eliminations", "Extras: Power-ups · Shrinking storm"], "modeGrid": { "cols": 2, "gap": 8, "chip": { "padding": "9 10", "radius": 8, "selected": { "bg": "#22d3ee@0.14", "border": "1 #22d3ee" }, "neutral": { "bg": "transparent", "border": "1 #788cff@0.3" }, "lagRoulette": { "bg": "#fb923c@0.08", "border": "1 #fb923c@0.6" } }, "labels": ["Free-for-all (selected)", "Teams", "King of the Hill", "Lag Roulette"] } },
+      "playersPanel": { "grow": 1, "w": 760, "pctW": 59.38, "padding": 24, "gap": 10, "radius": 14, "bg": "panelLobby", "border": "1 neutral", "columns": { "icon": 22, "name": "flex", "ip": 150, "ping": "84 right", "status": "92 right", "gap": 14, "headerPadding": "0 14" }, "row": { "padding": "9 14", "radius": 10, "bg": "rowDefault", "host": { "bg": "rowHost", "border": "1 #22d3ee@0.3" }, "shipIcon": "22x22 ship-hollow (stroke 3)" }, "emptySlot": { "padding": "10 14", "radius": 10, "border": "1 dashed #788cff@0.25" }, "players": [["You (host)", "#22d3ee", "192.168.1.41:52814", "42 ms", "READY"], ["Kestrel", "#f472b6", "192.168.1.57:49821", "38 ms", "READY"], ["Lumen", "#a3e635", "192.168.1.62:51377", "96 ms", "READY"], ["Vex", "#fb923c", "192.168.1.88:60214", "51 ms", "READY"], ["Nyx", "#a78bfa", "192.168.1.73:55102", "184 ms", "Not ready"], ["Orbit", "#e6e9f5", "192.168.1.95", "rejoining…", "Not ready"]], "masked": "192.168.•••.••• (online mode)" },
+      "footer": { "leave": { "padding": "12 4" }, "right": { "gap": 18 }, "startButton": { "padding": "16 48", "radius": 10, "bg": "#22d3ee", "shadow": "startButton", "border": "none" } }
+    },
+    "join": {
+      "background": "same arena as main (dim layer #04050c@0.78): obstacles (300,130,140x40), (900,500,40x150), circle (140,520,80x80) [outer +4]; ships Kestrel (1010,160,38,rot -120), Vex (180,330,38,rot 40), Lumen (1060,420,38,rot -60)",
+      "popup": { "anchor": "center", "w": 640, "pctW": 50, "padding": 32, "gap": 20, "radius": 18, "bg": "popup", "border": "1 #22d3ee@0.4", "shadow": "popup" },
+      "step1": { "headerGap": 8, "fieldGap": 8, "input": { "h": 52, "padding": "0 16", "radius": 10, "bg": "input", "border": "1 #22d3ee@0.5", "focusOutline": "2 #22d3ee offset 2", "maxLength": 16 }, "randomButton": { "h": 52, "padding": "0 18", "radius": 10, "border": "1 #788cff@0.35", "bg": "transparent" }, "gapInputRow": 10, "nextButton": { "h": 48, "padding": "0 28", "radius": 10, "bg": "#22d3ee", "shadow": "popupPrimaryButton", "disabledOpacity": 0.4 }, "dots": { "size": "24x6", "radius": 3, "gap": 6, "active": "#22d3ee", "inactive": "#788cff@0.3" }, "defaultName": "Pilot_4821", "minNameLength": 3 },
+      "step2": { "keyGrid": { "cols": 2, "gap": 12, "cardW": 282 }, "keyCard": { "padding": "12 14", "gap": 12, "radius": 10, "bg": "keyCard" }, "keycap": { "minSize": "28x28", "padding": "0 8", "radius": 6, "bg": "keycap", "border": "1 #788cff@0.5", "borderBottom": 3, "gap": 4 }, "keys": [["W A S D", "Move", "or arrow keys"], ["MOUSE", "Aim", "your ship follows it"], ["CLICK SPACE", "Fire", "hold for rapid fire"], ["SHIFT", "Dash", "3 s cooldown"], ["TAB", "Scoreboard", "hold for names and ping"], ["F3", "Network panel", "ping, jitter, lag sim"]], "goalBox": { "padding": "16 18", "gap": 8, "radius": 12, "bg": "goalBox", "border": "1 #22d3ee@0.25" }, "backButton": { "h": 48, "padding": "0 20", "radius": 10, "border": "1 #788cff@0.35", "bg": "transparent" }, "joinButton": { "h": 48, "padding": "0 28", "radius": 10, "bg": "#22d3ee", "shadow": "popupPrimaryButton" } }
+    }
+  },
+  "sprites": {
+    "folders": { "svg": "exact colors as in the design", "svg-white": "monochrome #ffffff base shapes, tint with Image.color / SpriteRenderer.color" },
+    "sizesInDesign": { "logo-mark": 36, "ship world": "40 (you) / 38 (others)", "ship lobby": 22, "icon-music/sfx": 20, "icon-mute-slash": 24, "icon-kill-crosshair": 14, "pickup ring": 36, "pickup icon": 20, "pickup chip icon": 16, "shield-ring": 60, "bullet": "16x3", "ship-trail": "120x4", "ping-graph": "298x34" },
+    "note": "Glows and inset shadows are not baked into the SVGs; add them using the shadow tokens."
+  }
+}

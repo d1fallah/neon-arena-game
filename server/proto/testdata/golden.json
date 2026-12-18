@@ -1,0 +1,10860 @@
+{
+ "SelfPid": 3,
+ "Snapshots": [
+  {
+   "Hex": "020fd20f9284040002b0043f002048440020e1430000006418010000000005001fd00fa01f00640100011fc817922400640100021fce1f862900640100041fe02ed83100640100051fd836d83600640100003f00a89101",
+   "Expect": {
+    "Tick": 1001,
+    "TimeMs": 33033,
+    "Ack": 0,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145577472,
+     "YBits": 1138827264,
+     "DashLeft": 0,
+     "DashCd": 0,
+     "MoveDir": 0,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 1,
+     "Score": 0,
+     "Streak": 0,
+     "ShieldDs": 0,
+     "OverdriveDs": 0
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 1000,
+      "Y": 2000,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1508,
+      "Y": 2313,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2023,
+      "Y": 2627,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 4,
+      "X": 2992,
+      "Y": 3180,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3500,
+      "Y": 3500,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 63,
+    "Mines": null,
+    "StormR": 9300
+   }
+  },
+  {
+   "Hex": "02080242000200010020484466c6e043040001193e01032d10ce0304031923b30d05030509b8040005",
+   "Expect": {
+    "Tick": 1002,
+    "TimeMs": 33066,
+    "Ack": 0,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145577472,
+     "YBits": 1138804326,
+     "DashLeft": 0,
+     "DashCd": 0,
+     "MoveDir": 0,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 1,
+     "Score": 0,
+     "Streak": 0,
+     "ShieldDs": 0,
+     "OverdriveDs": 0
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 987,
+      "Y": 2031,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1485,
+      "Y": 2321,
+      "Ang": 231,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2023,
+      "Y": 2627,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 4,
+      "X": 2979,
+      "Y": 3162,
+      "Ang": 64678,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3497,
+      "Y": 3495,
+      "Ang": 284,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 63,
+    "Mines": null,
+    "StormR": 9297
+   }
+  },
+  {
+   "Hex": "020802420002000333d3484466c6e043017704040101393002014e220401063805032e30e8080003",
+   "Expect": {
+    "Tick": 1003,
+    "TimeMs": 33099,
+    "Ack": 0,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145623347,
+     "YBits": 1138804326,
+     "DashLeft": 1,
+     "DashCd": 119,
+     "MoveDir": 4,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 1,
+     "Score": 0,
+     "Streak": 0,
+     "ShieldDs": 0,
+     "OverdriveDs": 0
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 987,
+      "Y": 2031,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1456,
+      "Y": 2345,
+      "Ang": 231,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2062,
+      "Y": 2644,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 4,
+      "X": 2982,
+      "Y": 3190,
+      "Ang": 64678,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3520,
+      "Y": 3519,
+      "Ang": 848,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 63,
+    "Mines": null,
+    "StormR": 9295
+   }
+  },
+  {
+   "Hex": "020002420402000100204844cc6ce043030001391f01011a1604032244af0a00",
+   "Expect": {
+    "Tick": 1004,
+    "TimeMs": 33132,
+    "Ack": 2,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145577472,
+     "YBits": 1138781388,
+     "DashLeft": 1,
+     "DashCd": 119,
+     "MoveDir": 4,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 1,
+     "Score": 0,
+     "Streak": 0,
+     "ShieldDs": 0,
+     "OverdriveDs": 0
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 958,
+      "Y": 2015,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1469,
+      "Y": 2356,
+      "Ang": 231,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2062,
+      "Y": 2644,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 4,
+      "X": 2999,
+      "Y": 3224,
+      "Ang": 64014,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3520,
+      "Y": 3519,
+      "Ang": 848,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 63,
+    "Mines": null,
+    "StormR": 9295
+   }
+  },
+  {
+   "Hex": "020802440402000100204844ff1fe143040002fe020106a1024f020105320505071a30010403",
+   "Expect": {
+    "Tick": 1005,
+    "TimeMs": 33166,
+    "Ack": 4,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145577472,
+     "YBits": 1138827263,
+     "DashLeft": 1,
+     "DashCd": 119,
+     "MoveDir": 4,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 1,
+     "Score": 0,
+     "Streak": 0,
+     "ShieldDs": 0,
+     "OverdriveDs": 0
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 958,
+      "Y": 2015,
+      "Ang": 191,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1469,
+      "Y": 2356,
+      "Ang": 86,
+      "Hp": 79,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2059,
+      "Y": 2669,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3516,
+      "Y": 3532,
+      "Ang": 848,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 63,
+    "Mines": null,
+    "StormR": 9293
+   }
+  },
+  {
+   "Hex": "020002420202003966a648446586e243231302391e0301010d050201412c050336128f090100",
+   "Expect": {
+    "Tick": 1006,
+    "TimeMs": 33199,
+    "Ack": 5,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145611878,
+     "YBits": 1138919013,
+     "DashLeft": 1,
+     "DashCd": 119,
+     "MoveDir": 4,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 35,
+     "Score": 19,
+     "Streak": 2,
+     "ShieldDs": 57,
+     "OverdriveDs": 30
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1462,
+      "Y": 2353,
+      "Ang": 86,
+      "Hp": 79,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2026,
+      "Y": 2691,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3543,
+      "Y": 3541,
+      "Ang": 264,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 63,
+    "Mines": null,
+    "StormR": 9293
+   }
+  },
+  {
+   "Hex": "020002420402003900004944ff1fe1435206052a2e0301011408020100500501141300",
+   "Expect": {
+    "Tick": 1007,
+    "TimeMs": 33232,
+    "Ack": 7,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145634816,
+     "YBits": 1138827263,
+     "DashLeft": 1,
+     "DashCd": 119,
+     "MoveDir": 4,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 82,
+     "Score": 6,
+     "Streak": 5,
+     "ShieldDs": 42,
+     "OverdriveDs": 46
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1472,
+      "Y": 2357,
+      "Ang": 86,
+      "Hp": 79,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2026,
+      "Y": 2731,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3553,
+      "Y": 3531,
+      "Ang": 264,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 63,
+    "Mines": null,
+    "StormR": 9293
+   }
+  },
+  {
+   "Hex": "0200024402020001cd2c4944cc2ce2430201010e230501482300",
+   "Expect": {
+    "Tick": 1008,
+    "TimeMs": 33266,
+    "Ack": 8,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145646285,
+     "YBits": 1138896076,
+     "DashLeft": 1,
+     "DashCd": 119,
+     "MoveDir": 4,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 82,
+     "Score": 6,
+     "Streak": 5,
+     "ShieldDs": 42,
+     "OverdriveDs": 46
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1479,
+      "Y": 2339,
+      "Ang": 86,
+      "Hp": 79,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2026,
+      "Y": 2731,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3589,
+      "Y": 3513,
+      "Ang": 264,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 63,
+    "Mines": null,
+    "StormR": 9293
+   }
+  },
+  {
+   "Hex": "0200024402020002058d0103020201300a05013f4500",
+   "Expect": {
+    "Tick": 1009,
+    "TimeMs": 33300,
+    "Ack": 9,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145646285,
+     "YBits": 1138896076,
+     "DashLeft": 5,
+     "DashCd": 141,
+     "MoveDir": 3,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 82,
+     "Score": 6,
+     "Streak": 5,
+     "ShieldDs": 42,
+     "OverdriveDs": 46
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1479,
+      "Y": 2339,
+      "Ang": 86,
+      "Hp": 79,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2050,
+      "Y": 2736,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3557,
+      "Y": 3478,
+      "Ang": 264,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 63,
+    "Mines": null,
+    "StormR": 9293
+   }
+  },
+  {
+   "Hex": "020002460402000133b3494432d3e1430301044802013c0505031c25dd0500",
+   "Expect": {
+    "Tick": 1010,
+    "TimeMs": 33335,
+    "Ack": 11,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145680691,
+     "YBits": 1138873138,
+     "DashLeft": 5,
+     "DashCd": 141,
+     "MoveDir": 3,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 82,
+     "Score": 6,
+     "Streak": 5,
+     "ShieldDs": 42,
+     "OverdriveDs": 46
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1479,
+      "Y": 2339,
+      "Ang": 86,
+      "Hp": 72,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2080,
+      "Y": 2733,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3571,
+      "Y": 3459,
+      "Ang": 65433,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 63,
+    "Mines": null,
+    "StormR": 9293
+   }
+  },
+  {
+   "Hex": "0204024404020001cd0c4a449879e143020101003c05011413001f",
+   "Expect": {
+    "Tick": 1011,
+    "TimeMs": 33369,
+    "Ack": 13,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145703629,
+     "YBits": 1138850200,
+     "DashLeft": 5,
+     "DashCd": 141,
+     "MoveDir": 3,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 82,
+     "Score": 6,
+     "Streak": 5,
+     "ShieldDs": 42,
+     "OverdriveDs": 46
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1479,
+      "Y": 2369,
+      "Ang": 86,
+      "Hp": 72,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2080,
+      "Y": 2733,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3581,
+      "Y": 3449,
+      "Ang": 65433,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 31,
+    "Mines": null,
+    "StormR": 9293
+   }
+  },
+  {
+   "Hex": "02000244040200019a394a449879e143020201021c05034214940100",
+   "Expect": {
+    "Tick": 1012,
+    "TimeMs": 33403,
+    "Ack": 15,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145715098,
+     "YBits": 1138850200,
+     "DashLeft": 5,
+     "DashCd": 141,
+     "MoveDir": 3,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 82,
+     "Score": 6,
+     "Streak": 5,
+     "ShieldDs": 42,
+     "OverdriveDs": 46
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1479,
+      "Y": 2369,
+      "Ang": 86,
+      "Hp": 72,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2081,
+      "Y": 2747,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3614,
+      "Y": 3459,
+      "Ang": 65507,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 31,
+    "Mines": null,
+    "StormR": 9293
+   }
+  },
+  {
+   "Hex": "020002420202000202ad010d0301191f081903020323009a0505013a4200",
+   "Expect": {
+    "Tick": 1013,
+    "TimeMs": 33436,
+    "Ack": 16,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145715098,
+     "YBits": 1138850200,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 82,
+     "Score": 6,
+     "Streak": 5,
+     "ShieldDs": 42,
+     "OverdriveDs": 46
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1463,
+      "Y": 2373,
+      "Ang": 86,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2063,
+      "Y": 2747,
+      "Ang": 333,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3643,
+      "Y": 3492,
+      "Ang": 65507,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 31,
+    "Mines": null,
+    "StormR": 9293
+   }
+  },
+  {
+   "Hex": "0208024604020001cdec4a443213e043010103162d8b0e0003",
+   "Expect": {
+    "Tick": 1014,
+    "TimeMs": 33471,
+    "Ack": 18,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145760973,
+     "YBits": 1138758450,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 82,
+     "Score": 6,
+     "Streak": 5,
+     "ShieldDs": 42,
+     "OverdriveDs": 46
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1474,
+      "Y": 2350,
+      "Ang": 64720,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2063,
+      "Y": 2747,
+      "Ang": 333,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3643,
+      "Y": 3492,
+      "Ang": 65507,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 31,
+    "Mines": null,
+    "StormR": 9291
+   }
+  },
+  {
+   "Hex": "0200024600020001cdec4a44ff5fdf430201011b3e0501191300",
+   "Expect": {
+    "Tick": 1015,
+    "TimeMs": 33506,
+    "Ack": 18,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145760973,
+     "YBits": 1138712575,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 82,
+     "Score": 6,
+     "Streak": 5,
+     "ShieldDs": 42,
+     "OverdriveDs": 46
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1460,
+      "Y": 2381,
+      "Ang": 64720,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2063,
+      "Y": 2747,
+      "Ang": 333,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3630,
+      "Y": 3482,
+      "Ang": 65507,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 31,
+    "Mines": null,
+    "StormR": 9291
+   }
+  },
+  {
+   "Hex": "020002460402000167464b443253de4302010105150501254a00",
+   "Expect": {
+    "Tick": 1016,
+    "TimeMs": 33541,
+    "Ack": 20,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145783911,
+     "YBits": 1138643762,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 82,
+     "Score": 6,
+     "Streak": 5,
+     "ShieldDs": 42,
+     "OverdriveDs": 46
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1457,
+      "Y": 2370,
+      "Ang": 64720,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2063,
+      "Y": 2747,
+      "Ang": 333,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3611,
+      "Y": 3519,
+      "Ang": 65507,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 31,
+    "Mines": null,
+    "StormR": 9291
+   }
+  },
+  {
+   "Hex": "02000244000200000301013d2d02031014ed0a05034c04c00d00",
+   "Expect": {
+    "Tick": 1017,
+    "TimeMs": 33575,
+    "Ack": 20,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145783911,
+     "YBits": 1138643762,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 82,
+     "Score": 6,
+     "Streak": 5,
+     "ShieldDs": 42,
+     "OverdriveDs": 46
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1426,
+      "Y": 2347,
+      "Ang": 64720,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2071,
+      "Y": 2757,
+      "Ang": 65174,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3649,
+      "Y": 3521,
+      "Ang": 835,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 31,
+    "Mines": null,
+    "StormR": 9291
+   }
+  },
+  {
+   "Hex": "020002440002000134734b4498b9df4303010132100201462a05011a1500",
+   "Expect": {
+    "Tick": 1018,
+    "TimeMs": 33609,
+    "Ack": 20,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145795380,
+     "YBits": 1138735512,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 82,
+     "Score": 6,
+     "Streak": 5,
+     "ShieldDs": 42,
+     "OverdriveDs": 46
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1451,
+      "Y": 2355,
+      "Ang": 64720,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2106,
+      "Y": 2778,
+      "Ang": 65174,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3662,
+      "Y": 3510,
+      "Ang": 835,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 31,
+    "Mines": null,
+    "StormR": 9291
+   }
+  },
+  {
+   "Hex": "02000246000200386e1605091a020101081d05014e4f00",
+   "Expect": {
+    "Tick": 1019,
+    "TimeMs": 33644,
+    "Ack": 20,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145795380,
+     "YBits": 1138735512,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1455,
+      "Y": 2340,
+      "Ang": 64720,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2106,
+      "Y": 2778,
+      "Ang": 65174,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3701,
+      "Y": 3470,
+      "Ang": 835,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 31,
+    "Mines": null,
+    "StormR": 9291
+   }
+  },
+  {
+   "Hex": "020c02440402000002021aed0d12050501280f001707",
+   "Expect": {
+    "Tick": 1020,
+    "TimeMs": 33678,
+    "Ack": 22,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145795380,
+     "YBits": 1138735512,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1455,
+      "Y": 2340,
+      "Ang": 64720,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2106,
+      "Y": 2778,
+      "Ang": 64287,
+      "Hp": 100,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3721,
+      "Y": 3462,
+      "Ang": 835,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9287
+   }
+  },
+  {
+   "Hex": "0200024404020000010202a30600",
+   "Expect": {
+    "Tick": 1021,
+    "TimeMs": 33712,
+    "Ack": 24,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145795380,
+     "YBits": 1138735512,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 100,
+     "Ammo": 24,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1455,
+      "Y": 2340,
+      "Ang": 64720,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2106,
+      "Y": 2778,
+      "Ang": 63885,
+      "Hp": 100,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3721,
+      "Y": 3462,
+      "Ang": 835,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9287
+   }
+  },
+  {
+   "Hex": "020002420002000501c04a44cb6ce0435b10020101394202030100e00400",
+   "Expect": {
+    "Tick": 1022,
+    "TimeMs": 33745,
+    "Ack": 24,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145749505,
+     "YBits": 1138781387,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 91,
+     "Ammo": 16,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1426,
+      "Y": 2373,
+      "Ang": 64720,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2105,
+      "Y": 2778,
+      "Ang": 64189,
+      "Hp": 100,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3721,
+      "Y": 3462,
+      "Ang": 835,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9287
+   }
+  },
+  {
+   "Hex": "020802440002000134734b449879e143020102ab0705034a44f1050007",
+   "Expect": {
+    "Tick": 1023,
+    "TimeMs": 33779,
+    "Ack": 24,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145795380,
+     "YBits": 1138850200,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 91,
+     "Ammo": 16,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1426,
+      "Y": 2373,
+      "Ang": 64250,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2105,
+      "Y": 2778,
+      "Ang": 64189,
+      "Hp": 100,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3758,
+      "Y": 3496,
+      "Ang": 458,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9283
+   }
+  },
+  {
+   "Hex": "020002420402000101a04b446586e2430105014d4500",
+   "Expect": {
+    "Tick": 1024,
+    "TimeMs": 33812,
+    "Ack": 26,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145806849,
+     "YBits": 1138919013,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 91,
+     "Ammo": 16,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1426,
+      "Y": 2373,
+      "Ang": 64250,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2105,
+      "Y": 2778,
+      "Ang": 64189,
+      "Hp": 100,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3719,
+      "Y": 3461,
+      "Ang": 458,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9283
+   }
+  },
+  {
+   "Hex": "02000244040200000301030218c70202054e503305029d0800",
+   "Expect": {
+    "Tick": 1025,
+    "TimeMs": 33846,
+    "Ack": 28,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145806849,
+     "YBits": 1138919013,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 91,
+     "Ammo": 16,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1427,
+      "Y": 2385,
+      "Ang": 64086,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2144,
+      "Y": 2818,
+      "Ang": 64189,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3719,
+      "Y": 3461,
+      "Ang": 65467,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9283
+   }
+  },
+  {
+   "Hex": "020802460002000002010107320501402b0007",
+   "Expect": {
+    "Tick": 1026,
+    "TimeMs": 33881,
+    "Ack": 28,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145806849,
+     "YBits": 1138919013,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 91,
+     "Ammo": 16,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1423,
+      "Y": 2410,
+      "Ang": 64086,
+      "Hp": 72,
+      "Flags": 25,
+      "Score": 3
+     },
+     {
+      "Pid": 2,
+      "X": 2144,
+      "Y": 2818,
+      "Ang": 64189,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3751,
+      "Y": 3439,
+      "Ang": 65467,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9279
+   }
+  },
+  {
+   "Hex": "020002460402000167464b44cbece34302011af80c3a1505012c4e00",
+   "Expect": {
+    "Tick": 1027,
+    "TimeMs": 33916,
+    "Ack": 30,
+    "Phase": 2,
+    "Clock": 280,
+    "Self": {
+     "XBits": 1145783911,
+     "YBits": 1139010763,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 91,
+     "Ammo": 16,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1423,
+      "Y": 2410,
+      "Ang": 64914,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2144,
+      "Y": 2818,
+      "Ang": 64189,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3773,
+      "Y": 3478,
+      "Ang": 65467,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9279
+   }
+  },
+  {
+   "Hex": "020002460202010134734b44fedfe2430201014e410201322b00",
+   "Expect": {
+    "Tick": 1028,
+    "TimeMs": 33951,
+    "Ack": 31,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145795380,
+     "YBits": 1138941950,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 91,
+     "Ammo": 16,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1462,
+      "Y": 2377,
+      "Ang": 64914,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2169,
+      "Y": 2796,
+      "Ang": 64189,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3773,
+      "Y": 3478,
+      "Ang": 65467,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9279
+   }
+  },
+  {
+   "Hex": "02000242040200000201030b4dc30e05031428a40500",
+   "Expect": {
+    "Tick": 1029,
+    "TimeMs": 33984,
+    "Ack": 33,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145795380,
+     "YBits": 1138941950,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 91,
+     "Ammo": 16,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1456,
+      "Y": 2338,
+      "Ang": 63984,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2169,
+      "Y": 2796,
+      "Ang": 64189,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3783,
+      "Y": 3498,
+      "Ang": 269,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9279
+   }
+  },
+  {
+   "Hex": "020002420002000101c04a446486e243010202a80800",
+   "Expect": {
+    "Tick": 1030,
+    "TimeMs": 34017,
+    "Ack": 33,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145749505,
+     "YBits": 1138919012,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 91,
+     "Ammo": 16,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1456,
+      "Y": 2338,
+      "Ang": 63984,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2169,
+      "Y": 2796,
+      "Ang": 64721,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3783,
+      "Y": 3498,
+      "Ang": 269,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9279
+   }
+  },
+  {
+   "Hex": "020002440202000134734b44ca2ce2430301011d090201163805010e4600",
+   "Expect": {
+    "Tick": 1031,
+    "TimeMs": 34051,
+    "Ack": 34,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145795380,
+     "YBits": 1138896074,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 91,
+     "Ammo": 16,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1441,
+      "Y": 2333,
+      "Ang": 63984,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2180,
+      "Y": 2824,
+      "Ang": 64721,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3790,
+      "Y": 3533,
+      "Ang": 269,
+      "Hp": 48,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9279
+   }
+  },
+  {
+   "Hex": "0208024200020000030103304eb30c02010d0e0519454a350f0007",
+   "Expect": {
+    "Tick": 1032,
+    "TimeMs": 34084,
+    "Ack": 34,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145795380,
+     "YBits": 1138896074,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 91,
+     "Ammo": 16,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1465,
+      "Y": 2372,
+      "Ang": 63190,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2173,
+      "Y": 2831,
+      "Ang": 64721,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3755,
+      "Y": 3570,
+      "Ang": 269,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9275
+   }
+  },
+  {
+   "Hex": "02000246020200042f0f010101381c00",
+   "Expect": {
+    "Tick": 1033,
+    "TimeMs": 34119,
+    "Ack": 35,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145795380,
+     "YBits": 1138896074,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1493,
+      "Y": 2386,
+      "Ang": 63190,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2173,
+      "Y": 2831,
+      "Ang": 64721,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3755,
+      "Y": 3570,
+      "Ang": 269,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9275
+   }
+  },
+  {
+   "Hex": "0208024202020001ceec4a44fddfe24302020145360501371b0001",
+   "Expect": {
+    "Tick": 1034,
+    "TimeMs": 34152,
+    "Ack": 36,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145760974,
+     "YBits": 1138941949,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1493,
+      "Y": 2386,
+      "Ang": 63190,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2138,
+      "Y": 2858,
+      "Ang": 64721,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3727,
+      "Y": 3556,
+      "Ang": 269,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9274
+   }
+  },
+  {
+   "Hex": "0200024400020000030101480602012a4c05013b0d00",
+   "Expect": {
+    "Tick": 1035,
+    "TimeMs": 34186,
+    "Ack": 36,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145760974,
+     "YBits": 1138941949,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1529,
+      "Y": 2389,
+      "Ang": 63190,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2159,
+      "Y": 2896,
+      "Ang": 64721,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3697,
+      "Y": 3549,
+      "Ang": 269,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9274
+   }
+  },
+  {
+   "Hex": "02000242000200000301031111920902010f2a05013f3d00",
+   "Expect": {
+    "Tick": 1036,
+    "TimeMs": 34219,
+    "Ack": 36,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145760974,
+     "YBits": 1138941949,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1520,
+      "Y": 2380,
+      "Ang": 63775,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2151,
+      "Y": 2917,
+      "Ang": 64721,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3665,
+      "Y": 3518,
+      "Ang": 269,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9274
+   }
+  },
+  {
+   "Hex": "020802460402000168664a44caece343030102c2060202fb040501072d0003",
+   "Expect": {
+    "Tick": 1037,
+    "TimeMs": 34254,
+    "Ack": 38,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145726568,
+     "YBits": 1139010762,
+     "DashLeft": 2,
+     "DashCd": 173,
+     "MoveDir": 13,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1520,
+      "Y": 2380,
+      "Ang": 64192,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2151,
+      "Y": 2917,
+      "Ang": 64403,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3661,
+      "Y": 3495,
+      "Ang": 269,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9272
+   }
+  },
+  {
+   "Hex": "02000244040200039b194b443053e543086908020101313902012c3900",
+   "Expect": {
+    "Tick": 1038,
+    "TimeMs": 34288,
+    "Ack": 40,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145772443,
+     "YBits": 1139102512,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1495,
+      "Y": 2351,
+      "Ang": 64192,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2173,
+      "Y": 2888,
+      "Ang": 64403,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3661,
+      "Y": 3495,
+      "Ang": 269,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9272
+   }
+  },
+  {
+   "Hex": "02000242020200000201010a360201283100",
+   "Expect": {
+    "Tick": 1039,
+    "TimeMs": 34321,
+    "Ack": 41,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145772443,
+     "YBits": 1139102512,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1500,
+      "Y": 2378,
+      "Ang": 64192,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2193,
+      "Y": 2863,
+      "Ang": 64403,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3661,
+      "Y": 3495,
+      "Ang": 269,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9272
+   }
+  },
+  {
+   "Hex": "0208024402020001ceec4a44fd5fe6430202014c100502aa090005",
+   "Expect": {
+    "Tick": 1040,
+    "TimeMs": 34355,
+    "Ack": 42,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145760974,
+     "YBits": 1139171325,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1500,
+      "Y": 2378,
+      "Ang": 64192,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2231,
+      "Y": 2871,
+      "Ang": 64403,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3661,
+      "Y": 3495,
+      "Ang": 866,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9269
+   }
+  },
+  {
+   "Hex": "020802460202000101a04b4463c6e7430102033d2bdf040007",
+   "Expect": {
+    "Tick": 1041,
+    "TimeMs": 34390,
+    "Ack": 43,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145806849,
+     "YBits": 1139263075,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1500,
+      "Y": 2378,
+      "Ang": 64192,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2200,
+      "Y": 2849,
+      "Ang": 64099,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3661,
+      "Y": 3495,
+      "Ang": 866,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9265
+   }
+  },
+  {
+   "Hex": "0208024602020001cecc4b44c96ce7430202030c4d840c05034c3e9a0c0007",
+   "Expect": {
+    "Tick": 1042,
+    "TimeMs": 34425,
+    "Ack": 44,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145818318,
+     "YBits": 1139240137,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1500,
+      "Y": 2378,
+      "Ang": 64192,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2206,
+      "Y": 2810,
+      "Ang": 64869,
+      "Hp": 51,
+      "Flags": 18,
+      "Score": 5
+     },
+     {
+      "Pid": 5,
+      "X": 3699,
+      "Y": 3526,
+      "Ang": 1647,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9261
+   }
+  },
+  {
+   "Hex": "02000244020200019bf94b442f13e7430301032806bd0d0218220905011d1600",
+   "Expect": {
+    "Tick": 1043,
+    "TimeMs": 34459,
+    "Ack": 45,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145829787,
+     "YBits": 1139217199,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 1,
+      "X": 1520,
+      "Y": 2381,
+      "Ang": 63329,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2206,
+      "Y": 2810,
+      "Ang": 64869,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3684,
+      "Y": 3537,
+      "Ang": 1647,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9261
+   }
+  },
+  {
+   "Hex": "020002420002000004001ffa07e82f0064010001014b0002013d070501333400",
+   "Expect": {
+    "Tick": 1044,
+    "TimeMs": 34492,
+    "Ack": 45,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145829787,
+     "YBits": 1139217199,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 509,
+      "Y": 3060,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1482,
+      "Y": 2381,
+      "Ang": 63329,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2175,
+      "Y": 2806,
+      "Ang": 64869,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3658,
+      "Y": 3563,
+      "Ang": 1647,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": null,
+    "StormR": 9261
+   }
+  },
+  {
+   "Hex": "0202024204020000030001493601010c07050108050003b006f3341e0c003c06e2018318007f028d37a81900",
+   "Expect": {
+    "Tick": 1045,
+    "TimeMs": 34525,
+    "Ack": 47,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145829787,
+     "YBits": 1139217199,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 472,
+      "Y": 3087,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1488,
+      "Y": 2377,
+      "Ang": 63329,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2175,
+      "Y": 2806,
+      "Ang": 64869,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3662,
+      "Y": 3560,
+      "Ang": 1647,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": [
+     {
+      "ID": 176,
+      "Pid": 6,
+      "X": 13555,
+      "Y": 3102,
+      "Armed": 0
+     },
+     {
+      "ID": 60,
+      "Pid": 6,
+      "X": 482,
+      "Y": 6275,
+      "Armed": 0
+     },
+     {
+      "ID": 127,
+      "Pid": 2,
+      "X": 14221,
+      "Y": 6568,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9261
+   }
+  },
+  {
+   "Hex": "0200024404020000040001393901024002010d0205014e1500",
+   "Expect": {
+    "Tick": 1046,
+    "TimeMs": 34559,
+    "Ack": 49,
+    "Phase": 2,
+    "Clock": 279,
+    "Self": {
+     "XBits": 1145829787,
+     "YBits": 1139217199,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 443,
+      "Y": 3058,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1488,
+      "Y": 2377,
+      "Ang": 63361,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2168,
+      "Y": 2807,
+      "Ang": 64869,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3701,
+      "Y": 3549,
+      "Ang": 1647,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": [
+     {
+      "ID": 176,
+      "Pid": 6,
+      "X": 13555,
+      "Y": 3102,
+      "Armed": 0
+     },
+     {
+      "ID": 60,
+      "Pid": 6,
+      "X": 482,
+      "Y": 6275,
+      "Armed": 0
+     },
+     {
+      "ID": 127,
+      "Pid": 2,
+      "X": 14221,
+      "Y": 6568,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9261
+   }
+  },
+  {
+   "Hex": "02000246000201019bf94b44c96ce7430400031c48c2010101002a02032e3ed70b0501174600",
+   "Expect": {
+    "Tick": 1047,
+    "TimeMs": 34594,
+    "Ack": 49,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145829787,
+     "YBits": 1139240137,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 47,
+     "Ammo": 15,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 457,
+      "Y": 3094,
+      "Ang": 97,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1488,
+      "Y": 2398,
+      "Ang": 63361,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2191,
+      "Y": 2838,
+      "Ang": 64121,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3689,
+      "Y": 3584,
+      "Ang": 1647,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": [
+     {
+      "ID": 176,
+      "Pid": 6,
+      "X": 13555,
+      "Y": 3102,
+      "Armed": 0
+     },
+     {
+      "ID": 60,
+      "Pid": 6,
+      "X": 482,
+      "Y": 6275,
+      "Armed": 0
+     },
+     {
+      "ID": 127,
+      "Pid": 2,
+      "X": 14221,
+      "Y": 6568,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9261
+   }
+  },
+  {
+   "Hex": "020002420202000535534c44fc1fe843530c030002950f010150180501021700",
+   "Expect": {
+    "Tick": 1048,
+    "TimeMs": 34627,
+    "Ack": 50,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145852725,
+     "YBits": 1139286012,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 83,
+     "Ammo": 12,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 457,
+      "Y": 3094,
+      "Ang": 64662,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1528,
+      "Y": 2410,
+      "Ang": 63361,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2191,
+      "Y": 2838,
+      "Ang": 64121,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3690,
+      "Y": 3572,
+      "Ang": 1647,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": [
+     {
+      "ID": 176,
+      "Pid": 6,
+      "X": 13555,
+      "Y": 3102,
+      "Armed": 0
+     },
+     {
+      "ID": 60,
+      "Pid": 6,
+      "X": 482,
+      "Y": 6275,
+      "Armed": 0
+     },
+     {
+      "ID": 127,
+      "Pid": 2,
+      "X": 14221,
+      "Y": 6568,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9261
+   }
+  },
+  {
+   "Hex": "02080246000200000202011d27050140280001",
+   "Expect": {
+    "Tick": 1049,
+    "TimeMs": 34662,
+    "Ack": 50,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145852725,
+     "YBits": 1139286012,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 83,
+     "Ammo": 12,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 457,
+      "Y": 3094,
+      "Ang": 64662,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1528,
+      "Y": 2410,
+      "Ang": 63361,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2176,
+      "Y": 2818,
+      "Ang": 64121,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3722,
+      "Y": 3592,
+      "Ang": 1647,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": [
+     {
+      "ID": 176,
+      "Pid": 6,
+      "X": 13555,
+      "Y": 3102,
+      "Armed": 0
+     },
+     {
+      "ID": 60,
+      "Pid": 6,
+      "X": 482,
+      "Y": 6275,
+      "Armed": 0
+     },
+     {
+      "ID": 127,
+      "Pid": 2,
+      "X": 14221,
+      "Y": 6568,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9260
+   }
+  },
+  {
+   "Hex": "02000244000200059bf94b442fd3e8432f030301028d0702014e3c05030815d60700",
+   "Expect": {
+    "Tick": 1050,
+    "TimeMs": 34696,
+    "Ack": 50,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145829787,
+     "YBits": 1139331887,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 457,
+      "Y": 3094,
+      "Ang": 64662,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1528,
+      "Y": 2410,
+      "Ang": 62906,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2215,
+      "Y": 2848,
+      "Ang": 64121,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3726,
+      "Y": 3581,
+      "Ang": 2138,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": [
+     {
+      "ID": 176,
+      "Pid": 6,
+      "X": 13555,
+      "Y": 3102,
+      "Armed": 0
+     },
+     {
+      "ID": 60,
+      "Pid": 6,
+      "X": 482,
+      "Y": 6275,
+      "Armed": 0
+     },
+     {
+      "ID": 127,
+      "Pid": 2,
+      "X": 14221,
+      "Y": 6568,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9260
+   }
+  },
+  {
+   "Hex": "02020246040200019bf94b44c92ce943040001403d010114320201360605011e0f00020d002a230f2300a4021006550600",
+   "Expect": {
+    "Tick": 1051,
+    "TimeMs": 34731,
+    "Ack": 52,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145829787,
+     "YBits": 1139354825,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 489,
+      "Y": 3063,
+      "Ang": 64662,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1538,
+      "Y": 2435,
+      "Ang": 62906,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2242,
+      "Y": 2851,
+      "Ang": 64121,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3741,
+      "Y": 3573,
+      "Ang": 2138,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9260
+   }
+  },
+  {
+   "Hex": "0208024200020000030003031fc70201010a21020118350001",
+   "Expect": {
+    "Tick": 1052,
+    "TimeMs": 34764,
+    "Ack": 52,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145829787,
+     "YBits": 1139354825,
+     "DashLeft": 8,
+     "DashCd": 105,
+     "MoveDir": 8,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 487,
+      "Y": 3047,
+      "Ang": 64498,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1543,
+      "Y": 2418,
+      "Ang": 62906,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2254,
+      "Y": 2824,
+      "Ang": 64121,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3741,
+      "Y": 3573,
+      "Ang": 2138,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9259
+   }
+  },
+  {
+   "Hex": "0200024204020002055607040001314801030e2ec3060202b30705010a1300",
+   "Expect": {
+    "Tick": 1053,
+    "TimeMs": 34797,
+    "Ack": 54,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145829787,
+     "YBits": 1139354825,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 462,
+      "Y": 3083,
+      "Ang": 64498,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1550,
+      "Y": 2441,
+      "Ang": 62488,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2254,
+      "Y": 2824,
+      "Ang": 63647,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3746,
+      "Y": 3563,
+      "Ang": 2138,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9259
+   }
+  },
+  {
+   "Hex": "020002460002000101804c44fcdfe943030001134c01034621930a0501314800",
+   "Expect": {
+    "Tick": 1054,
+    "TimeMs": 34832,
+    "Ack": 54,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145864193,
+     "YBits": 1139400700,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 110,
+     "Score": 22,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 26
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 452,
+      "Y": 3121,
+      "Ang": 64498,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1585,
+      "Y": 2424,
+      "Ang": 61838,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2254,
+      "Y": 2824,
+      "Ang": 63647,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3721,
+      "Y": 3599,
+      "Ang": 2138,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 23,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9259
+   }
+  },
+  {
+   "Hex": "02040244020200387e0701031b03000117440103231aae0f0501284e0007",
+   "Expect": {
+    "Tick": 1055,
+    "TimeMs": 34866,
+    "Ack": 55,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145864193,
+     "YBits": 1139400700,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 440,
+      "Y": 3155,
+      "Ang": 64498,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1567,
+      "Y": 2437,
+      "Ang": 62821,
+      "Hp": 72,
+      "Flags": 58,
+      "Score": 21
+     },
+     {
+      "Pid": 2,
+      "X": 2254,
+      "Y": 2824,
+      "Ang": 63647,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3741,
+      "Y": 3638,
+      "Ang": 2138,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9259
+   }
+  },
+  {
+   "Hex": "020002420402000134534c44fcdfe943020006f50a3e0119062f1e1700",
+   "Expect": {
+    "Tick": 1056,
+    "TimeMs": 34899,
+    "Ack": 57,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145852724,
+     "YBits": 1139400700,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 440,
+      "Y": 3155,
+      "Ang": 63799,
+      "Hp": 62,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1570,
+      "Y": 2413,
+      "Ang": 62821,
+      "Hp": 72,
+      "Flags": 30,
+      "Score": 23
+     },
+     {
+      "Pid": 2,
+      "X": 2254,
+      "Y": 2824,
+      "Ang": 63647,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3741,
+      "Y": 3638,
+      "Ang": 2138,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9259
+   }
+  },
+  {
+   "Hex": "02000242040200000301034939d10c02033e21ab0c05012c3c00",
+   "Expect": {
+    "Tick": 1057,
+    "TimeMs": 34932,
+    "Ack": 59,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145852724,
+     "YBits": 1139400700,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 440,
+      "Y": 3155,
+      "Ang": 63799,
+      "Hp": 62,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 1,
+      "X": 1533,
+      "Y": 2384,
+      "Ang": 62012,
+      "Hp": 72,
+      "Flags": 30,
+      "Score": 23
+     },
+     {
+      "Pid": 2,
+      "X": 2285,
+      "Y": 2807,
+      "Ang": 62857,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3763,
+      "Y": 3668,
+      "Ang": 2138,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9259
+   }
+  },
+  {
+   "Hex": "020002440402000101a04b442f93ea43030001342d02034316ad0e05010b410101",
+   "Expect": {
+    "Tick": 1058,
+    "TimeMs": 34966,
+    "Ack": 61,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145806849,
+     "YBits": 1139446575,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 466,
+      "Y": 3132,
+      "Ang": 63799,
+      "Hp": 62,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2251,
+      "Y": 2818,
+      "Ang": 61938,
+      "Hp": 51,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3757,
+      "Y": 3635,
+      "Ang": 2138,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9259
+   }
+  },
+  {
+   "Hex": "02000246020200019bf94b4495f9eb4302020536362e05012b2200",
+   "Expect": {
+    "Tick": 1059,
+    "TimeMs": 35001,
+    "Ack": 62,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145829787,
+     "YBits": 1139538325,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 466,
+      "Y": 3132,
+      "Ang": 63799,
+      "Hp": 62,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2278,
+      "Y": 2845,
+      "Ang": 61938,
+      "Hp": 46,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3735,
+      "Y": 3652,
+      "Ang": 2138,
+      "Hp": 48,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9259
+   }
+  },
+  {
+   "Hex": "0200024402020001ceac4c442f53ec430300054c2b14020137400506f9020c00",
+   "Expect": {
+    "Tick": 1060,
+    "TimeMs": 35035,
+    "Ack": 63,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145875662,
+     "YBits": 1139561263,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 504,
+      "Y": 3110,
+      "Ang": 63799,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2250,
+      "Y": 2877,
+      "Ang": 61938,
+      "Hp": 46,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3735,
+      "Y": 3652,
+      "Ang": 1949,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9259
+   }
+  },
+  {
+   "Hex": "02000244020200000100010c1e00",
+   "Expect": {
+    "Tick": 1061,
+    "TimeMs": 35069,
+    "Ack": 64,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145875662,
+     "YBits": 1139561263,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 510,
+      "Y": 3125,
+      "Ang": 63799,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2250,
+      "Y": 2877,
+      "Ang": 61938,
+      "Hp": 46,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3735,
+      "Y": 3652,
+      "Ang": 1949,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9259
+   }
+  },
+  {
+   "Hex": "0208024602020000020201392e050132010005",
+   "Expect": {
+    "Tick": 1062,
+    "TimeMs": 35104,
+    "Ack": 65,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145875662,
+     "YBits": 1139561263,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 510,
+      "Y": 3125,
+      "Ang": 63799,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2221,
+      "Y": 2900,
+      "Ang": 61938,
+      "Hp": 46,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3760,
+      "Y": 3651,
+      "Ang": 1949,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9256
+   }
+  },
+  {
+   "Hex": "020802420002000101604d442f53ec430300012a4a020136110502d3070005",
+   "Expect": {
+    "Tick": 1063,
+    "TimeMs": 35137,
+    "Ack": 65,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145921537,
+     "YBits": 1139561263,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 531,
+      "Y": 3162,
+      "Ang": 63799,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2248,
+      "Y": 2891,
+      "Ang": 61938,
+      "Hp": 46,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3760,
+      "Y": 3651,
+      "Ang": 1459,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9253
+   }
+  },
+  {
+   "Hex": "020802420402000003000108120201434a050106140005",
+   "Expect": {
+    "Tick": 1064,
+    "TimeMs": 35170,
+    "Ack": 67,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145921537,
+     "YBits": 1139561263,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 535,
+      "Y": 3171,
+      "Ang": 63799,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2214,
+      "Y": 2928,
+      "Ang": 61938,
+      "Hp": 46,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3763,
+      "Y": 3661,
+      "Ang": 1459,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9250
+   }
+  },
+  {
+   "Hex": "02000244020200000300031b06fb0902010d060502c40500",
+   "Expect": {
+    "Tick": 1065,
+    "TimeMs": 35204,
+    "Ack": 68,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145921537,
+     "YBits": 1139561263,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 521,
+      "Y": 3174,
+      "Ang": 63161,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2207,
+      "Y": 2931,
+      "Ang": 61938,
+      "Hp": 46,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3763,
+      "Y": 3661,
+      "Ang": 1813,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9250
+   }
+  },
+  {
+   "Hex": "02000242020200000300194e364c020205143b180501462400",
+   "Expect": {
+    "Tick": 1066,
+    "TimeMs": 35237,
+    "Ack": 69,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145921537,
+     "YBits": 1139561263,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 560,
+      "Y": 3201,
+      "Ang": 63161,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 2,
+      "X": 2217,
+      "Y": 2901,
+      "Ang": 61938,
+      "Hp": 24,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3798,
+      "Y": 3679,
+      "Ang": 1813,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9250
+   }
+  },
+  {
+   "Hex": "020002460002000101604d44c9ecea430300034b481102030836990b0502d20c00",
+   "Expect": {
+    "Tick": 1067,
+    "TimeMs": 35272,
+    "Ack": 69,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145921537,
+     "YBits": 1139469513,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 522,
+      "Y": 3237,
+      "Ang": 63152,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 2,
+      "X": 2221,
+      "Y": 2928,
+      "Ang": 61221,
+      "Hp": 24,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3798,
+      "Y": 3679,
+      "Ang": 2622,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9250
+   }
+  },
+  {
+   "Hex": "020002420402000167064d446346eb43030002f90a02051c4d040501063400",
+   "Expect": {
+    "Tick": 1068,
+    "TimeMs": 35305,
+    "Ack": 71,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145898599,
+     "YBits": 1139492451,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 522,
+      "Y": 3237,
+      "Ang": 62451,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 2,
+      "X": 2235,
+      "Y": 2889,
+      "Ang": 61221,
+      "Hp": 4,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3801,
+      "Y": 3705,
+      "Ang": 2622,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9250
+   }
+  },
+  {
+   "Hex": "02000242000200019ad94c449639ea430200014e1e0201371100",
+   "Expect": {
+    "Tick": 1069,
+    "TimeMs": 35338,
+    "Ack": 71,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145887130,
+     "YBits": 1139423638,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 561,
+      "Y": 3252,
+      "Ang": 62451,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 2,
+      "X": 2207,
+      "Y": 2880,
+      "Ang": 61221,
+      "Hp": 4,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3801,
+      "Y": 3705,
+      "Ang": 2622,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9250
+   }
+  },
+  {
+   "Hex": "0208024604020000030002dc0e0201391a05031649ec010007",
+   "Expect": {
+    "Tick": 1070,
+    "TimeMs": 35373,
+    "Ack": 73,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145887130,
+     "YBits": 1139423638,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 561,
+      "Y": 3252,
+      "Ang": 63393,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 2,
+      "X": 2178,
+      "Y": 2893,
+      "Ang": 61221,
+      "Hp": 4,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3812,
+      "Y": 3668,
+      "Ang": 2740,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 7,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9246
+   }
+  },
+  {
+   "Hex": "02040242000200000400013046011f9c40c60d00640100020104100501484a000f",
+   "Expect": {
+    "Tick": 1071,
+    "TimeMs": 35406,
+    "Ack": 73,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145887130,
+     "YBits": 1139423638,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 47,
+     "Ammo": 3,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 585,
+      "Y": 3287,
+      "Ang": 63393,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4110,
+      "Y": 867,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2180,
+      "Y": 2901,
+      "Ang": 61221,
+      "Hp": 4,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3848,
+      "Y": 3705,
+      "Ang": 2740,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9246
+   }
+  },
+  {
+   "Hex": "020002440202000439040300031c14f30b0102df0b02033129f80d00",
+   "Expect": {
+    "Tick": 1072,
+    "TimeMs": 35440,
+    "Ack": 74,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145887130,
+     "YBits": 1139423638,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 57,
+     "Ammo": 4,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 599,
+      "Y": 3297,
+      "Ang": 62631,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4110,
+      "Y": 867,
+      "Ang": 64784,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2155,
+      "Y": 2880,
+      "Ang": 62113,
+      "Hp": 4,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3848,
+      "Y": 3705,
+      "Ang": 2740,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9246
+   }
+  },
+  {
+   "Hex": "020802420202000167264c449639ea43040002ca05010107500203383cd50505010f350005",
+   "Expect": {
+    "Tick": 1073,
+    "TimeMs": 35473,
+    "Ack": 75,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145841255,
+     "YBits": 1139423638,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 57,
+     "Ammo": 4,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 599,
+      "Y": 3297,
+      "Ang": 62988,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4106,
+      "Y": 907,
+      "Ang": 64784,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2183,
+      "Y": 2910,
+      "Ang": 61750,
+      "Hp": 4,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3840,
+      "Y": 3678,
+      "Ang": 2740,
+      "Hp": 12,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9243
+   }
+  },
+  {
+   "Hex": "0200024400020000020201234e05043100",
+   "Expect": {
+    "Tick": 1074,
+    "TimeMs": 35507,
+    "Ack": 75,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145841255,
+     "YBits": 1139423638,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 57,
+     "Ammo": 4,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 599,
+      "Y": 3297,
+      "Ang": 62988,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4106,
+      "Y": 907,
+      "Ang": 64784,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2165,
+      "Y": 2949,
+      "Ang": 61750,
+      "Hp": 4,
+      "Flags": 34,
+      "Score": 9
+     },
+     {
+      "Pid": 5,
+      "X": 3840,
+      "Y": 3678,
+      "Ang": 2740,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9243
+   }
+  },
+  {
+   "Hex": "02000244000200019ad94c44c9ecea4304000116280101201102193f4b74120501401700",
+   "Expect": {
+    "Tick": 1075,
+    "TimeMs": 35541,
+    "Ack": 75,
+    "Phase": 2,
+    "Clock": 278,
+    "Self": {
+     "XBits": 1145887130,
+     "YBits": 1139469513,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 57,
+     "Ammo": 4,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 610,
+      "Y": 3317,
+      "Ang": 62988,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4122,
+      "Y": 898,
+      "Ang": 64784,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2133,
+      "Y": 2911,
+      "Ang": 61750,
+      "Hp": 4,
+      "Flags": 116,
+      "Score": 18
+     },
+     {
+      "Pid": 5,
+      "X": 3872,
+      "Y": 3666,
+      "Ang": 2740,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9243
+   }
+  },
+  {
+   "Hex": "020002460002010100804c446346eb430301012408020113150501182d00",
+   "Expect": {
+    "Tick": 1076,
+    "TimeMs": 35576,
+    "Ack": 75,
+    "Phase": 2,
+    "Clock": 277,
+    "Self": {
+     "XBits": 1145864192,
+     "YBits": 1139492451,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 57,
+     "Ammo": 4,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 610,
+      "Y": 3317,
+      "Ang": 62988,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4140,
+      "Y": 902,
+      "Ang": 64784,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2123,
+      "Y": 2900,
+      "Ang": 61750,
+      "Hp": 4,
+      "Flags": 116,
+      "Score": 18
+     },
+     {
+      "Pid": 5,
+      "X": 3884,
+      "Y": 3643,
+      "Ang": 2740,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9243
+   }
+  },
+  {
+   "Hex": "02080246040200000200012619050119220007",
+   "Expect": {
+    "Tick": 1077,
+    "TimeMs": 35611,
+    "Ack": 77,
+    "Phase": 2,
+    "Clock": 277,
+    "Self": {
+     "XBits": 1145864192,
+     "YBits": 1139492451,
+     "DashLeft": 5,
+     "DashCd": 86,
+     "MoveDir": 7,
+     "Hp": 57,
+     "Ammo": 4,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 629,
+      "Y": 3304,
+      "Ang": 62988,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4140,
+      "Y": 902,
+      "Ang": 64784,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2123,
+      "Y": 2900,
+      "Ang": 61750,
+      "Hp": 4,
+      "Flags": 116,
+      "Score": 18
+     },
+     {
+      "Pid": 5,
+      "X": 3871,
+      "Y": 3660,
+      "Ang": 2740,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9239
+   }
+  },
+  {
+   "Hex": "02000242040200020708050301052632430201224505010d1e00",
+   "Expect": {
+    "Tick": 1078,
+    "TimeMs": 35644,
+    "Ack": 79,
+    "Phase": 2,
+    "Clock": 277,
+    "Self": {
+     "XBits": 1145864192,
+     "YBits": 1139492451,
+     "DashLeft": 7,
+     "DashCd": 8,
+     "MoveDir": 5,
+     "Hp": 57,
+     "Ammo": 4,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 629,
+      "Y": 3304,
+      "Ang": 62988,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4159,
+      "Y": 927,
+      "Ang": 64784,
+      "Hp": 67,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2140,
+      "Y": 2865,
+      "Ang": 61750,
+      "Hp": 4,
+      "Flags": 116,
+      "Score": 18
+     },
+     {
+      "Pid": 5,
+      "X": 3864,
+      "Y": 3675,
+      "Ang": 2740,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9239
+   }
+  },
+  {
+   "Hex": "020802460002010206790d0200013f38010142200001",
+   "Expect": {
+    "Tick": 1079,
+    "TimeMs": 35679,
+    "Ack": 79,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145864192,
+     "YBits": 1139492451,
+     "DashLeft": 6,
+     "DashCd": 121,
+     "MoveDir": 13,
+     "Hp": 57,
+     "Ammo": 4,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 597,
+      "Y": 3332,
+      "Ang": 62988,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4192,
+      "Y": 943,
+      "Ang": 64784,
+      "Hp": 67,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2140,
+      "Y": 2865,
+      "Ang": 61750,
+      "Hp": 4,
+      "Flags": 116,
+      "Score": 18
+     },
+     {
+      "Pid": 5,
+      "X": 3864,
+      "Y": 3675,
+      "Ang": 2740,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9238
+   }
+  },
+  {
+   "Hex": "0200024400020001cdcc4b44c9acec430400010d4301014b180201374405010f0900",
+   "Expect": {
+    "Tick": 1080,
+    "TimeMs": 35713,
+    "Ack": 79,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145818317,
+     "YBits": 1139584201,
+     "DashLeft": 6,
+     "DashCd": 121,
+     "MoveDir": 13,
+     "Hp": 57,
+     "Ammo": 4,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 590,
+      "Y": 3298,
+      "Ang": 62988,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4154,
+      "Y": 955,
+      "Ang": 64784,
+      "Hp": 67,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2112,
+      "Y": 2899,
+      "Ang": 61750,
+      "Hp": 4,
+      "Flags": 116,
+      "Score": 18
+     },
+     {
+      "Pid": 5,
+      "X": 3856,
+      "Y": 3670,
+      "Ang": 2740,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9238
+   }
+  },
+  {
+   "Hex": "020ff210c8ae049e0102a8043f00a04b442f13ee4306790d160b7e0701031b04001fe008bc33e727144c02011faa40c60fb50b430100021f8e21f62ded46047412051fd83cc239982031350f000f020d002a230f2300a4021006550600ac9001",
+   "Expect": {
+    "Tick": 1081,
+    "TimeMs": 35748,
+    "Ack": 79,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145806848,
+     "YBits": 1139675951,
+     "DashLeft": 6,
+     "DashCd": 121,
+     "MoveDir": 13,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 560,
+      "Y": 3294,
+      "Ang": 62988,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4117,
+      "Y": 995,
+      "Ang": 64805,
+      "Hp": 67,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2119,
+      "Y": 2939,
+      "Ang": 61001,
+      "Hp": 4,
+      "Flags": 116,
+      "Score": 18
+     },
+     {
+      "Pid": 5,
+      "X": 3884,
+      "Y": 3681,
+      "Ang": 2060,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9238
+   }
+  },
+  {
+   "Hex": "020002440202000004000323239301010512431402031e05a1060501471e00",
+   "Expect": {
+    "Tick": 1082,
+    "TimeMs": 35782,
+    "Ack": 80,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145806848,
+     "YBits": 1139675951,
+     "DashLeft": 6,
+     "DashCd": 121,
+     "MoveDir": 13,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 542,
+      "Y": 3276,
+      "Ang": 62914,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4126,
+      "Y": 961,
+      "Ang": 64805,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2134,
+      "Y": 2936,
+      "Ang": 60600,
+      "Hp": 4,
+      "Flags": 116,
+      "Score": 18
+     },
+     {
+      "Pid": 5,
+      "X": 3848,
+      "Y": 3696,
+      "Ang": 2060,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9238
+   }
+  },
+  {
+   "Hex": "020002460402000133734b44fc5fed430300014b030103074f9b090501491c00",
+   "Expect": {
+    "Tick": 1083,
+    "TimeMs": 35817,
+    "Ack": 82,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145795379,
+     "YBits": 1139630076,
+     "DashLeft": 6,
+     "DashCd": 121,
+     "MoveDir": 13,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 504,
+      "Y": 3274,
+      "Ang": 62914,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4122,
+      "Y": 921,
+      "Ang": 64215,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2134,
+      "Y": 2936,
+      "Ang": 60600,
+      "Hp": 4,
+      "Flags": 116,
+      "Score": 18
+     },
+     {
+      "Pid": 5,
+      "X": 3811,
+      "Y": 3710,
+      "Ang": 2060,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9238
+   }
+  },
+  {
+   "Hex": "0200024204020002032a01040001482701032a0ac20602013c290501260b00",
+   "Expect": {
+    "Tick": 1084,
+    "TimeMs": 35850,
+    "Ack": 84,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145795379,
+     "YBits": 1139630076,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 540,
+      "Y": 3254,
+      "Ang": 62914,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4143,
+      "Y": 926,
+      "Ang": 64632,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2164,
+      "Y": 2915,
+      "Ang": 60600,
+      "Hp": 4,
+      "Flags": 116,
+      "Score": 18
+     },
+     {
+      "Pid": 5,
+      "X": 3830,
+      "Y": 3704,
+      "Ang": 2060,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9238
+   }
+  },
+  {
+   "Hex": "020002420402000100a04b4496f9eb430105022000",
+   "Expect": {
+    "Tick": 1085,
+    "TimeMs": 35883,
+    "Ack": 86,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145806848,
+     "YBits": 1139538326,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 540,
+      "Y": 3254,
+      "Ang": 62914,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4143,
+      "Y": 926,
+      "Ang": 64632,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2164,
+      "Y": 2915,
+      "Ang": 60600,
+      "Hp": 4,
+      "Flags": 116,
+      "Score": 18
+     },
+     {
+      "Pid": 5,
+      "X": 3830,
+      "Y": 3704,
+      "Ang": 2076,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9238
+   }
+  },
+  {
+   "Hex": "0200024602020000020001094f02031119cd0600",
+   "Expect": {
+    "Tick": 1086,
+    "TimeMs": 35918,
+    "Ack": 87,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145806848,
+     "YBits": 1139538326,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 535,
+      "Y": 3214,
+      "Ang": 62914,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4143,
+      "Y": 926,
+      "Ang": 64632,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 2,
+      "X": 2155,
+      "Y": 2902,
+      "Ang": 60177,
+      "Hp": 4,
+      "Flags": 116,
+      "Score": 18
+     },
+     {
+      "Pid": 5,
+      "X": 3830,
+      "Y": 3704,
+      "Ang": 2076,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9238
+   }
+  },
+  {
+   "Hex": "020802460402000133534c443093ea430300029e0e0101063405011737010203",
+   "Expect": {
+    "Tick": 1087,
+    "TimeMs": 35953,
+    "Ack": 89,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145852723,
+     "YBits": 1139446576,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 535,
+      "Y": 3214,
+      "Ang": 63825,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4146,
+      "Y": 952,
+      "Ang": 64632,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3818,
+      "Y": 3676,
+      "Ang": 2076,
+      "Hp": 49,
+      "Flags": 53,
+      "Score": 15
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9236
+   }
+  },
+  {
+   "Hex": "0200024202020000020102ff0b051b2a0f83047b0700",
+   "Expect": {
+    "Tick": 1088,
+    "TimeMs": 35986,
+    "Ack": 90,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145852723,
+     "YBits": 1139446576,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 535,
+      "Y": 3214,
+      "Ang": 63825,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4146,
+      "Y": 952,
+      "Ang": 63864,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3839,
+      "Y": 3668,
+      "Ang": 1818,
+      "Hp": 49,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9236
+   }
+  },
+  {
+   "Hex": "0200024600020000030001121201013d4205013c2f00",
+   "Expect": {
+    "Tick": 1089,
+    "TimeMs": 36021,
+    "Ack": 90,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145852723,
+     "YBits": 1139446576,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 544,
+      "Y": 3223,
+      "Ang": 63825,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 1,
+      "X": 4115,
+      "Y": 985,
+      "Ang": 63864,
+      "Hp": 20,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3869,
+      "Y": 3644,
+      "Ang": 1818,
+      "Hp": 49,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9236
+   }
+  },
+  {
+   "Hex": "0200024204020000010002ee010101",
+   "Expect": {
+    "Tick": 1090,
+    "TimeMs": 36054,
+    "Ack": 92,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145852723,
+     "YBits": 1139446576,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 544,
+      "Y": 3223,
+      "Ang": 63944,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3869,
+      "Y": 3644,
+      "Ang": 1818,
+      "Hp": 49,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9236
+   }
+  },
+  {
+   "Hex": "020802420002000100804c44ca2ce9430105012e0f0007",
+   "Expect": {
+    "Tick": 1091,
+    "TimeMs": 36087,
+    "Ack": 92,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145864192,
+     "YBits": 1139354826,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 544,
+      "Y": 3223,
+      "Ang": 63944,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3892,
+      "Y": 3636,
+      "Ang": 1818,
+      "Hp": 49,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9232
+   }
+  },
+  {
+   "Hex": "0200024404020000020003500cd70c05011a3200",
+   "Expect": {
+    "Tick": 1092,
+    "TimeMs": 36121,
+    "Ack": 94,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145864192,
+     "YBits": 1139354826,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 584,
+      "Y": 3229,
+      "Ang": 63132,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3905,
+      "Y": 3661,
+      "Ang": 1818,
+      "Hp": 49,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9232
+   }
+  },
+  {
+   "Hex": "02000246000200000200011b4e05050b3b0500",
+   "Expect": {
+    "Tick": 1093,
+    "TimeMs": 36156,
+    "Ack": 94,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145864192,
+     "YBits": 1139354826,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 570,
+      "Y": 3268,
+      "Ang": 63132,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3899,
+      "Y": 3631,
+      "Ang": 1818,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9232
+   }
+  },
+  {
+   "Hex": "020002460002000166064d443093ea43020001402a05033105df0700",
+   "Expect": {
+    "Tick": 1094,
+    "TimeMs": 36191,
+    "Ack": 94,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145898598,
+     "YBits": 1139446576,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 602,
+      "Y": 3289,
+      "Ang": 63132,
+      "Hp": 20,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3874,
+      "Y": 3628,
+      "Ang": 1322,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9232
+   }
+  },
+  {
+   "Hex": "0208024204020000020006840e4c05012c4a0005",
+   "Expect": {
+    "Tick": 1095,
+    "TimeMs": 36224,
+    "Ack": 96,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145898598,
+     "YBits": 1139446576,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 22,
+     "Ammo": 11,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 602,
+      "Y": 3289,
+      "Ang": 64030,
+      "Hp": 76,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3896,
+      "Y": 3665,
+      "Ang": 1322,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 13,
+      "Pid": 0,
+      "X": 9002,
+      "Y": 8975,
+      "Armed": 0
+     },
+     {
+      "ID": 164,
+      "Pid": 2,
+      "X": 1552,
+      "Y": 1621,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9229
+   }
+  },
+  {
+   "Hex": "02020242040200045a160000029d056a1c2f0b005704eb24f41f01",
+   "Expect": {
+    "Tick": 1096,
+    "TimeMs": 36257,
+    "Ack": 98,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145898598,
+     "YBits": 1139446576,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 90,
+     "Ammo": 22,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 602,
+      "Y": 3289,
+      "Ang": 64030,
+      "Hp": 76,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3896,
+      "Y": 3665,
+      "Ang": 1322,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 157,
+      "Pid": 5,
+      "X": 7274,
+      "Y": 2863,
+      "Armed": 0
+     },
+     {
+      "ID": 87,
+      "Pid": 4,
+      "X": 9451,
+      "Y": 8180,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9229
+   }
+  },
+  {
+   "Hex": "02000242020200046407010501381200",
+   "Expect": {
+    "Tick": 1097,
+    "TimeMs": 36290,
+    "Ack": 99,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145898598,
+     "YBits": 1139446576,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 100,
+     "Ammo": 7,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 602,
+      "Y": 3289,
+      "Ang": 64030,
+      "Hp": 76,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3924,
+      "Y": 3674,
+      "Ang": 1322,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 157,
+      "Pid": 5,
+      "X": 7274,
+      "Y": 2863,
+      "Armed": 0
+     },
+     {
+      "ID": 87,
+      "Pid": 4,
+      "X": 9451,
+      "Y": 8180,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9229
+   }
+  },
+  {
+   "Hex": "020802440402000199b94d44fddfe9430100014b500007",
+   "Expect": {
+    "Tick": 1098,
+    "TimeMs": 36324,
+    "Ack": 101,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145944473,
+     "YBits": 1139400701,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 100,
+     "Ammo": 7,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 564,
+      "Y": 3329,
+      "Ang": 64030,
+      "Hp": 76,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3924,
+      "Y": 3674,
+      "Ang": 1322,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 157,
+      "Pid": 5,
+      "X": 7274,
+      "Y": 2863,
+      "Armed": 0
+     },
+     {
+      "ID": 87,
+      "Pid": 4,
+      "X": 9451,
+      "Y": 8180,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9225
+   }
+  },
+  {
+   "Hex": "0200024600020005cc8c4d449779e84305150200068a09170501241800",
+   "Expect": {
+    "Tick": 1099,
+    "TimeMs": 36359,
+    "Ack": 101,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145933004,
+     "YBits": 1139308951,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 5,
+     "Ammo": 21,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 564,
+      "Y": 3329,
+      "Ang": 64611,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3942,
+      "Y": 3686,
+      "Ang": 1322,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 15,
+    "Mines": [
+     {
+      "ID": 157,
+      "Pid": 5,
+      "X": 7274,
+      "Y": 2863,
+      "Armed": 0
+     },
+     {
+      "ID": 87,
+      "Pid": 4,
+      "X": 9451,
+      "Y": 8180,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9225
+   }
+  },
+  {
+   "Hex": "020c02440202000532134e4464c6e74352060200013e1f050329149308000b01",
+   "Expect": {
+    "Tick": 1100,
+    "TimeMs": 36393,
+    "Ack": 102,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145967410,
+     "YBits": 1139263076,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 82,
+     "Ammo": 6,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 595,
+      "Y": 3313,
+      "Ang": 64611,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3921,
+      "Y": 3696,
+      "Ang": 800,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 157,
+      "Pid": 5,
+      "X": 7274,
+      "Y": 2863,
+      "Armed": 0
+     },
+     {
+      "ID": 87,
+      "Pid": 4,
+      "X": 9451,
+      "Y": 8180,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9224
+   }
+  },
+  {
+   "Hex": "020002440402000132134e44fe5fe6430200014e44050317460900",
+   "Expect": {
+    "Tick": 1101,
+    "TimeMs": 36427,
+    "Ack": 104,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145967410,
+     "YBits": 1139171326,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 82,
+     "Ammo": 6,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 634,
+      "Y": 3347,
+      "Ang": 64611,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3909,
+      "Y": 3731,
+      "Ang": 795,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 157,
+      "Pid": 5,
+      "X": 7274,
+      "Y": 2863,
+      "Armed": 0
+     },
+     {
+      "ID": 87,
+      "Pid": 4,
+      "X": 9451,
+      "Y": 8180,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9224
+   }
+  },
+  {
+   "Hex": "0208024202020001ff3f4e446406e6430105013d050003",
+   "Expect": {
+    "Tick": 1102,
+    "TimeMs": 36460,
+    "Ack": 105,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145978879,
+     "YBits": 1139148388,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 82,
+     "Ammo": 6,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 634,
+      "Y": 3347,
+      "Ang": 64611,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3878,
+      "Y": 3728,
+      "Ang": 795,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 157,
+      "Pid": 5,
+      "X": 7274,
+      "Y": 2863,
+      "Armed": 0
+     },
+     {
+      "ID": 87,
+      "Pid": 4,
+      "X": 9451,
+      "Y": 8180,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9222
+   }
+  },
+  {
+   "Hex": "0200024604020000010501331600",
+   "Expect": {
+    "Tick": 1103,
+    "TimeMs": 36495,
+    "Ack": 107,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145978879,
+     "YBits": 1139148388,
+     "DashLeft": 3,
+     "DashCd": 42,
+     "MoveDir": 1,
+     "Hp": 82,
+     "Ammo": 6,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 634,
+      "Y": 3347,
+      "Ang": 64611,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3852,
+      "Y": 3739,
+      "Ang": 795,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 157,
+      "Pid": 5,
+      "X": 7274,
+      "Y": 2863,
+      "Armed": 0
+     },
+     {
+      "ID": 87,
+      "Pid": 4,
+      "X": 9451,
+      "Y": 8180,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9222
+   }
+  },
+  {
+   "Hex": "0208024600020002044b0c0200030029c70c050109280005",
+   "Expect": {
+    "Tick": 1104,
+    "TimeMs": 36530,
+    "Ack": 107,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145978879,
+     "YBits": 1139148388,
+     "DashLeft": 4,
+     "DashCd": 75,
+     "MoveDir": 12,
+     "Hp": 82,
+     "Ammo": 6,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 634,
+      "Y": 3326,
+      "Ang": 63807,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3847,
+      "Y": 3759,
+      "Ang": 795,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 157,
+      "Pid": 5,
+      "X": 7274,
+      "Y": 2863,
+      "Armed": 0
+     },
+     {
+      "ID": 87,
+      "Pid": 4,
+      "X": 9451,
+      "Y": 8180,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9219
+   }
+  },
+  {
+   "Hex": "0200024604020000020003162ae40d0501422b00",
+   "Expect": {
+    "Tick": 1105,
+    "TimeMs": 36565,
+    "Ack": 109,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145978879,
+     "YBits": 1139148388,
+     "DashLeft": 4,
+     "DashCd": 75,
+     "MoveDir": 12,
+     "Hp": 82,
+     "Ammo": 6,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 645,
+      "Y": 3347,
+      "Ang": 64689,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3880,
+      "Y": 3737,
+      "Ang": 795,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 157,
+      "Pid": 5,
+      "X": 7274,
+      "Y": 2863,
+      "Armed": 0
+     },
+     {
+      "ID": 87,
+      "Pid": 4,
+      "X": 9451,
+      "Y": 8180,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9219
+   }
+  },
+  {
+   "Hex": "020a0244000200000100014e3a00036c016c27bb10002f05151b3c00001606ce283a0e0107",
+   "Expect": {
+    "Tick": 1106,
+    "TimeMs": 36599,
+    "Ack": 109,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1145978879,
+     "YBits": 1139148388,
+     "DashLeft": 4,
+     "DashCd": 75,
+     "MoveDir": 12,
+     "Hp": 82,
+     "Ammo": 6,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 684,
+      "Y": 3376,
+      "Ang": 64689,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3880,
+      "Y": 3737,
+      "Ang": 795,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 108,
+      "Pid": 1,
+      "X": 10092,
+      "Y": 4283,
+      "Armed": 0
+     },
+     {
+      "ID": 47,
+      "Pid": 5,
+      "X": 6933,
+      "Y": 60,
+      "Armed": 0
+     },
+     {
+      "ID": 22,
+      "Pid": 6,
+      "X": 10446,
+      "Y": 3642,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9215
+   }
+  },
+  {
+   "Hex": "020002440002000165c64e446406e6430200012f280501203400",
+   "Expect": {
+    "Tick": 1107,
+    "TimeMs": 36633,
+    "Ack": 109,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146013285,
+     "YBits": 1139148388,
+     "DashLeft": 4,
+     "DashCd": 75,
+     "MoveDir": 12,
+     "Hp": 82,
+     "Ammo": 6,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 660,
+      "Y": 3396,
+      "Ang": 64689,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3896,
+      "Y": 3763,
+      "Ang": 795,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 108,
+      "Pid": 1,
+      "X": 10092,
+      "Y": 4283,
+      "Armed": 0
+     },
+     {
+      "ID": 47,
+      "Pid": 5,
+      "X": 6933,
+      "Y": 60,
+      "Armed": 0
+     },
+     {
+      "ID": 22,
+      "Pid": 6,
+      "X": 10446,
+      "Y": 3642,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9215
+   }
+  },
+  {
+   "Hex": "0200024200020001ff1f4f4497f9e443010502960b00",
+   "Expect": {
+    "Tick": 1108,
+    "TimeMs": 36666,
+    "Ack": 109,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146036223,
+     "YBits": 1139079575,
+     "DashLeft": 4,
+     "DashCd": 75,
+     "MoveDir": 12,
+     "Hp": 82,
+     "Ammo": 6,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 660,
+      "Y": 3396,
+      "Ang": 64689,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3896,
+      "Y": 3763,
+      "Ang": 1510,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 108,
+      "Pid": 1,
+      "X": 10092,
+      "Y": 4283,
+      "Armed": 0
+     },
+     {
+      "ID": 47,
+      "Pid": 5,
+      "X": 6933,
+      "Y": 60,
+      "Armed": 0
+     },
+     {
+      "ID": 22,
+      "Pid": 6,
+      "X": 10446,
+      "Y": 3642,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9215
+   }
+  },
+  {
+   "Hex": "02080242040200046200020002940805013d250007",
+   "Expect": {
+    "Tick": 1109,
+    "TimeMs": 36699,
+    "Ack": 111,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146036223,
+     "YBits": 1139079575,
+     "DashLeft": 4,
+     "DashCd": 75,
+     "MoveDir": 12,
+     "Hp": 98,
+     "Ammo": 0,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 660,
+      "Y": 3396,
+      "Ang": 65211,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3865,
+      "Y": 3744,
+      "Ang": 1510,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 108,
+      "Pid": 1,
+      "X": 10092,
+      "Y": 4283,
+      "Armed": 0
+     },
+     {
+      "ID": 47,
+      "Pid": 5,
+      "X": 6933,
+      "Y": 60,
+      "Armed": 0
+     },
+     {
+      "ID": 22,
+      "Pid": 6,
+      "X": 10446,
+      "Y": 3642,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9211
+   }
+  },
+  {
+   "Hex": "0200024604020000020001164d05033e20ff0400",
+   "Expect": {
+    "Tick": 1110,
+    "TimeMs": 36734,
+    "Ack": 113,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146036223,
+     "YBits": 1139079575,
+     "DashLeft": 4,
+     "DashCd": 75,
+     "MoveDir": 12,
+     "Hp": 98,
+     "Ammo": 0,
+     "Flags": 126,
+     "Score": 7,
+     "Streak": 1,
+     "ShieldDs": 3,
+     "OverdriveDs": 27
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 671,
+      "Y": 3357,
+      "Ang": 65211,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3896,
+      "Y": 3760,
+      "Ang": 1190,
+      "Hp": 5,
+      "Flags": 123,
+      "Score": 7
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 108,
+      "Pid": 1,
+      "X": 10092,
+      "Y": 4283,
+      "Armed": 0
+     },
+     {
+      "ID": 47,
+      "Pid": 5,
+      "X": 6933,
+      "Y": 60,
+      "Armed": 0
+     },
+     {
+      "ID": 22,
+      "Pid": 6,
+      "X": 10446,
+      "Y": 3642,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9211
+   }
+  },
+  {
+   "Hex": "020002420402003a03610107000333190105192d0e6b1300",
+   "Expect": {
+    "Tick": 1111,
+    "TimeMs": 36767,
+    "Ack": 115,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146036223,
+     "YBits": 1139079575,
+     "DashLeft": 3,
+     "DashCd": 97,
+     "MoveDir": 1,
+     "Hp": 98,
+     "Ammo": 0,
+     "Flags": 7,
+     "Score": 0,
+     "Streak": 3,
+     "ShieldDs": 51,
+     "OverdriveDs": 25
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 671,
+      "Y": 3357,
+      "Ang": 65211,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3873,
+      "Y": 3767,
+      "Ang": 1190,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 108,
+      "Pid": 1,
+      "X": 10092,
+      "Y": 4283,
+      "Armed": 0
+     },
+     {
+      "ID": 47,
+      "Pid": 5,
+      "X": 6933,
+      "Y": 60,
+      "Armed": 0
+     },
+     {
+      "ID": 22,
+      "Pid": 6,
+      "X": 10446,
+      "Y": 3642,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9211
+   }
+  },
+  {
+   "Hex": "020002460202000365a64f44caace5430535070105010b0c00",
+   "Expect": {
+    "Tick": 1112,
+    "TimeMs": 36802,
+    "Ack": 116,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146070629,
+     "YBits": 1139125450,
+     "DashLeft": 5,
+     "DashCd": 53,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 0,
+     "Flags": 7,
+     "Score": 0,
+     "Streak": 3,
+     "ShieldDs": 51,
+     "OverdriveDs": 25
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 671,
+      "Y": 3357,
+      "Ang": 65211,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3867,
+      "Y": 3773,
+      "Ang": 1190,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 108,
+      "Pid": 1,
+      "X": 10092,
+      "Y": 4283,
+      "Armed": 0
+     },
+     {
+      "ID": 47,
+      "Pid": 5,
+      "X": 6933,
+      "Y": 60,
+      "Armed": 0
+     },
+     {
+      "ID": 22,
+      "Pid": 6,
+      "X": 10446,
+      "Y": 3642,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9211
+   }
+  },
+  {
+   "Hex": "0200024600020001ff1f4f4497f9e4430105035000900400",
+   "Expect": {
+    "Tick": 1113,
+    "TimeMs": 36837,
+    "Ack": 116,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146036223,
+     "YBits": 1139079575,
+     "DashLeft": 5,
+     "DashCd": 53,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 0,
+     "Flags": 7,
+     "Score": 0,
+     "Streak": 3,
+     "ShieldDs": 51,
+     "OverdriveDs": 25
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 671,
+      "Y": 3357,
+      "Ang": 65211,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3907,
+      "Y": 3773,
+      "Ang": 1454,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 108,
+      "Pid": 1,
+      "X": 10092,
+      "Y": 4283,
+      "Armed": 0
+     },
+     {
+      "ID": 47,
+      "Pid": 5,
+      "X": 6933,
+      "Y": 60,
+      "Armed": 0
+     },
+     {
+      "ID": 22,
+      "Pid": 6,
+      "X": 10446,
+      "Y": 3642,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9211
+   }
+  },
+  {
+   "Hex": "020002460002000165a64f446406e64302000310398c0405012f2c00",
+   "Expect": {
+    "Tick": 1114,
+    "TimeMs": 36872,
+    "Ack": 116,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146070629,
+     "YBits": 1139148388,
+     "DashLeft": 5,
+     "DashCd": 53,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 0,
+     "Flags": 7,
+     "Score": 0,
+     "Streak": 3,
+     "ShieldDs": 51,
+     "OverdriveDs": 25
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 679,
+      "Y": 3328,
+      "Ang": 65473,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3883,
+      "Y": 3795,
+      "Ang": 1454,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 108,
+      "Pid": 1,
+      "X": 10092,
+      "Y": 4283,
+      "Armed": 0
+     },
+     {
+      "ID": 47,
+      "Pid": 5,
+      "X": 6933,
+      "Y": 60,
+      "Armed": 0
+     },
+     {
+      "ID": 22,
+      "Pid": 6,
+      "X": 10446,
+      "Y": 3642,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9211
+   }
+  },
+  {
+   "Hex": "020a02440002000132d34f44ca6ce743010003230bf60a000005",
+   "Expect": {
+    "Tick": 1115,
+    "TimeMs": 36906,
+    "Ack": 116,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146082098,
+     "YBits": 1139240138,
+     "DashLeft": 5,
+     "DashCd": 53,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 0,
+     "Flags": 7,
+     "Score": 0,
+     "Streak": 3,
+     "ShieldDs": 51,
+     "OverdriveDs": 25
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 661,
+      "Y": 3322,
+      "Ang": 636,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3883,
+      "Y": 3795,
+      "Ang": 1454,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": null,
+    "StormR": 9208
+   }
+  },
+  {
+   "Hex": "0208024402020039ff1f4f44ca6ce7434e0603111d010501093a0005",
+   "Expect": {
+    "Tick": 1116,
+    "TimeMs": 36940,
+    "Ack": 117,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146036223,
+     "YBits": 1139240138,
+     "DashLeft": 5,
+     "DashCd": 53,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 0,
+     "Flags": 78,
+     "Score": 6,
+     "Streak": 3,
+     "ShieldDs": 17,
+     "OverdriveDs": 29
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 661,
+      "Y": 3322,
+      "Ang": 636,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3878,
+      "Y": 3824,
+      "Ang": 1454,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": null,
+    "StormR": 9205
+   }
+  },
+  {
+   "Hex": "020002420402000132f34e44fd5fe64301050349058b0200",
+   "Expect": {
+    "Tick": 1117,
+    "TimeMs": 36973,
+    "Ack": 119,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146024754,
+     "YBits": 1139171325,
+     "DashLeft": 5,
+     "DashCd": 53,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 0,
+     "Flags": 78,
+     "Score": 6,
+     "Streak": 3,
+     "ShieldDs": 17,
+     "OverdriveDs": 29
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 661,
+      "Y": 3322,
+      "Ang": 636,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3841,
+      "Y": 3821,
+      "Ang": 1320,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": null,
+    "StormR": 9205
+   }
+  },
+  {
+   "Hex": "020002440402000002000148450501220b00",
+   "Expect": {
+    "Tick": 1118,
+    "TimeMs": 37007,
+    "Ack": 121,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146024754,
+     "YBits": 1139171325,
+     "DashLeft": 5,
+     "DashCd": 53,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 0,
+     "Flags": 78,
+     "Score": 6,
+     "Streak": 3,
+     "ShieldDs": 17,
+     "OverdriveDs": 29
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 697,
+      "Y": 3287,
+      "Ang": 636,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3858,
+      "Y": 3815,
+      "Ang": 1320,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": null,
+    "StormR": 9205
+   }
+  },
+  {
+   "Hex": "0200024404020038050e050932020001053f0501134f00",
+   "Expect": {
+    "Tick": 1119,
+    "TimeMs": 37041,
+    "Ack": 123,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146024754,
+     "YBits": 1139171325,
+     "DashLeft": 5,
+     "DashCd": 53,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 0,
+     "Flags": 5,
+     "Score": 14,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 50
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 694,
+      "Y": 3255,
+      "Ang": 636,
+      "Hp": 23,
+      "Flags": 76,
+      "Score": 2
+     },
+     {
+      "Pid": 5,
+      "X": 3848,
+      "Y": 3775,
+      "Ang": 1320,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": null,
+    "StormR": 9205
+   }
+  },
+  {
+   "Hex": "020202440002000165a64f443053e5430200191f406614011f8a8c01f064006401000003bd05a210dd0601c302f02dcc0a015306f4053f0c00",
+   "Expect": {
+    "Tick": 1120,
+    "TimeMs": 37075,
+    "Ack": 123,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146070629,
+     "YBits": 1139102512,
+     "DashLeft": 5,
+     "DashCd": 53,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 0,
+     "Flags": 5,
+     "Score": 14,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 50
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 678,
+      "Y": 3287,
+      "Ang": 636,
+      "Hp": 23,
+      "Flags": 102,
+      "Score": 20
+     },
+     {
+      "Pid": 1,
+      "X": 8965,
+      "Y": 6456,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3848,
+      "Y": 3775,
+      "Ang": 1320,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 189,
+      "Pid": 5,
+      "X": 4258,
+      "Y": 1757,
+      "Armed": 1
+     },
+     {
+      "ID": 195,
+      "Pid": 2,
+      "X": 11760,
+      "Y": 2764,
+      "Armed": 1
+     },
+     {
+      "ID": 83,
+      "Pid": 6,
+      "X": 1524,
+      "Y": 3135,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9205
+   }
+  },
+  {
+   "Hex": "02080246000200000200010a150503054dd30b0005",
+   "Expect": {
+    "Tick": 1121,
+    "TimeMs": 37110,
+    "Ack": 123,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146070629,
+     "YBits": 1139102512,
+     "DashLeft": 5,
+     "DashCd": 53,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 0,
+     "Flags": 5,
+     "Score": 14,
+     "Streak": 5,
+     "ShieldDs": 9,
+     "OverdriveDs": 50
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 683,
+      "Y": 3276,
+      "Ang": 636,
+      "Hp": 23,
+      "Flags": 102,
+      "Score": 20
+     },
+     {
+      "Pid": 1,
+      "X": 8965,
+      "Y": 6456,
+      "Ang": 0,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3845,
+      "Y": 3736,
+      "Ang": 574,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 189,
+      "Pid": 5,
+      "X": 4258,
+      "Y": 1757,
+      "Armed": 1
+     },
+     {
+      "ID": 195,
+      "Pid": 2,
+      "X": 11760,
+      "Y": 2764,
+      "Armed": 1
+     },
+     {
+      "ID": 83,
+      "Pid": 6,
+      "X": 1524,
+      "Y": 3135,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9202
+   }
+  },
+  {
+   "Hex": "020002420402003c2514540303122f020005424a5e0102f00300",
+   "Expect": {
+    "Tick": 1122,
+    "TimeMs": 37143,
+    "Ack": 125,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146070629,
+     "YBits": 1139102512,
+     "DashLeft": 5,
+     "DashCd": 53,
+     "MoveDir": 7,
+     "Hp": 37,
+     "Ammo": 20,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 716,
+      "Y": 3313,
+      "Ang": 636,
+      "Hp": 94,
+      "Flags": 102,
+      "Score": 20
+     },
+     {
+      "Pid": 1,
+      "X": 8965,
+      "Y": 6456,
+      "Ang": 248,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3845,
+      "Y": 3736,
+      "Ang": 574,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 189,
+      "Pid": 5,
+      "X": 4258,
+      "Y": 1757,
+      "Armed": 1
+     },
+     {
+      "ID": 195,
+      "Pid": 2,
+      "X": 11760,
+      "Y": 2764,
+      "Armed": 1
+     },
+     {
+      "ID": 83,
+      "Pid": 6,
+      "X": 1524,
+      "Y": 3135,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9202
+   }
+  },
+  {
+   "Hex": "02000244040200000201031e2d800f0502b30600",
+   "Expect": {
+    "Tick": 1123,
+    "TimeMs": 37177,
+    "Ack": 127,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146070629,
+     "YBits": 1139102512,
+     "DashLeft": 5,
+     "DashCd": 53,
+     "MoveDir": 7,
+     "Hp": 37,
+     "Ammo": 20,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 716,
+      "Y": 3313,
+      "Ang": 636,
+      "Hp": 94,
+      "Flags": 102,
+      "Score": 20
+     },
+     {
+      "Pid": 1,
+      "X": 8980,
+      "Y": 6433,
+      "Ang": 1208,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3845,
+      "Y": 3736,
+      "Ang": 164,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 189,
+      "Pid": 5,
+      "X": 4258,
+      "Y": 1757,
+      "Armed": 1
+     },
+     {
+      "ID": 195,
+      "Pid": 2,
+      "X": 11760,
+      "Y": 2764,
+      "Armed": 1
+     },
+     {
+      "ID": 83,
+      "Pid": 6,
+      "X": 1524,
+      "Y": 3135,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9202
+   }
+  },
+  {
+   "Hex": "0200024204020007cb4c4f446346e4430726073304030002d6010102b1010501474d00",
+   "Expect": {
+    "Tick": 1124,
+    "TimeMs": 37210,
+    "Ack": 129,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146047691,
+     "YBits": 1139033699,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 51,
+     "Ammo": 4,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 716,
+      "Y": 3313,
+      "Ang": 743,
+      "Hp": 94,
+      "Flags": 102,
+      "Score": 20
+     },
+     {
+      "Pid": 1,
+      "X": 8980,
+      "Y": 6433,
+      "Ang": 1119,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3809,
+      "Y": 3697,
+      "Ang": 164,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 189,
+      "Pid": 5,
+      "X": 4258,
+      "Y": 1757,
+      "Armed": 1
+     },
+     {
+      "ID": 195,
+      "Pid": 2,
+      "X": 11760,
+      "Y": 2764,
+      "Armed": 1
+     },
+     {
+      "ID": 83,
+      "Pid": 6,
+      "X": 1524,
+      "Y": 3135,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9202
+   }
+  },
+  {
+   "Hex": "02000246000200046212010101314900",
+   "Expect": {
+    "Tick": 1125,
+    "TimeMs": 37245,
+    "Ack": 129,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146047691,
+     "YBits": 1139033699,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 18,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 716,
+      "Y": 3313,
+      "Ang": 743,
+      "Hp": 94,
+      "Flags": 102,
+      "Score": 20
+     },
+     {
+      "Pid": 1,
+      "X": 8955,
+      "Y": 6396,
+      "Ang": 1119,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3809,
+      "Y": 3697,
+      "Ang": 164,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 189,
+      "Pid": 5,
+      "X": 4258,
+      "Y": 1757,
+      "Armed": 1
+     },
+     {
+      "ID": 195,
+      "Pid": 2,
+      "X": 11760,
+      "Y": 2764,
+      "Armed": 1
+     },
+     {
+      "ID": 83,
+      "Pid": 6,
+      "X": 1524,
+      "Y": 3135,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9202
+   }
+  },
+  {
+   "Hex": "020002440202000131f34e4496f9e44302000110320502c30d00",
+   "Expect": {
+    "Tick": 1126,
+    "TimeMs": 37279,
+    "Ack": 130,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146024753,
+     "YBits": 1139079574,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 18,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 724,
+      "Y": 3338,
+      "Ang": 743,
+      "Hp": 94,
+      "Flags": 102,
+      "Score": 20
+     },
+     {
+      "Pid": 1,
+      "X": 8955,
+      "Y": 6396,
+      "Ang": 1119,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3809,
+      "Y": 3697,
+      "Ang": 64834,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 189,
+      "Pid": 5,
+      "X": 4258,
+      "Y": 1757,
+      "Armed": 1
+     },
+     {
+      "ID": 195,
+      "Pid": 2,
+      "X": 11760,
+      "Y": 2764,
+      "Armed": 1
+     },
+     {
+      "ID": 83,
+      "Pid": 6,
+      "X": 1524,
+      "Y": 3135,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9202
+   }
+  },
+  {
+   "Hex": "020802420002000003000109000101364c05022e0001",
+   "Expect": {
+    "Tick": 1127,
+    "TimeMs": 37312,
+    "Ack": 130,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146024753,
+     "YBits": 1139079574,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 18,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 719,
+      "Y": 3338,
+      "Ang": 743,
+      "Hp": 94,
+      "Flags": 102,
+      "Score": 20
+     },
+     {
+      "Pid": 1,
+      "X": 8982,
+      "Y": 6434,
+      "Ang": 1119,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3809,
+      "Y": 3697,
+      "Ang": 64857,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 189,
+      "Pid": 5,
+      "X": 4258,
+      "Y": 1757,
+      "Armed": 1
+     },
+     {
+      "ID": 195,
+      "Pid": 2,
+      "X": 11760,
+      "Y": 2764,
+      "Armed": 1
+     },
+     {
+      "ID": 83,
+      "Pid": 6,
+      "X": 1524,
+      "Y": 3135,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9201
+   }
+  },
+  {
+   "Hex": "02000242040200000300013d3d010133420501240900",
+   "Expect": {
+    "Tick": 1128,
+    "TimeMs": 37345,
+    "Ack": 132,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146024753,
+     "YBits": 1139079574,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 18,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 688,
+      "Y": 3307,
+      "Ang": 743,
+      "Hp": 94,
+      "Flags": 102,
+      "Score": 20
+     },
+     {
+      "Pid": 1,
+      "X": 8956,
+      "Y": 6467,
+      "Ang": 1119,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3827,
+      "Y": 3692,
+      "Ang": 64857,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 189,
+      "Pid": 5,
+      "X": 4258,
+      "Y": 1757,
+      "Armed": 1
+     },
+     {
+      "ID": 195,
+      "Pid": 2,
+      "X": 11760,
+      "Y": 2764,
+      "Armed": 1
+     },
+     {
+      "ID": 83,
+      "Pid": 6,
+      "X": 1524,
+      "Y": 3135,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9201
+   }
+  },
+  {
+   "Hex": "0208024602020001fe1f4f4496f9e4430300010c1f01011d420501142e0005",
+   "Expect": {
+    "Tick": 1129,
+    "TimeMs": 37380,
+    "Ack": 133,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146036222,
+     "YBits": 1139079574,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 18,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 694,
+      "Y": 3291,
+      "Ang": 743,
+      "Hp": 94,
+      "Flags": 102,
+      "Score": 20
+     },
+     {
+      "Pid": 1,
+      "X": 8941,
+      "Y": 6500,
+      "Ang": 1119,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3837,
+      "Y": 3715,
+      "Ang": 64857,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 189,
+      "Pid": 5,
+      "X": 4258,
+      "Y": 1757,
+      "Armed": 1
+     },
+     {
+      "ID": 195,
+      "Pid": 2,
+      "X": 11760,
+      "Y": 2764,
+      "Armed": 1
+     },
+     {
+      "ID": 83,
+      "Pid": 6,
+      "X": 1524,
+      "Y": 3135,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9198
+   }
+  },
+  {
+   "Hex": "020802460202000164c64e44fc5fe6430101032a4a860b0005",
+   "Expect": {
+    "Tick": 1130,
+    "TimeMs": 37415,
+    "Ack": 134,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146013284,
+     "YBits": 1139171324,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 18,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 694,
+      "Y": 3291,
+      "Ang": 743,
+      "Hp": 94,
+      "Flags": 102,
+      "Score": 20
+     },
+     {
+      "Pid": 1,
+      "X": 8962,
+      "Y": 6537,
+      "Ang": 1826,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3837,
+      "Y": 3715,
+      "Ang": 64857,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 189,
+      "Pid": 5,
+      "X": 4258,
+      "Y": 1757,
+      "Armed": 1
+     },
+     {
+      "ID": 195,
+      "Pid": 2,
+      "X": 11760,
+      "Y": 2764,
+      "Armed": 1
+     },
+     {
+      "ID": 83,
+      "Pid": 6,
+      "X": 1524,
+      "Y": 3135,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9195
+   }
+  },
+  {
+   "Hex": "02000246040200000300193950611601033a2ff00c0501364400",
+   "Expect": {
+    "Tick": 1131,
+    "TimeMs": 37450,
+    "Ack": 136,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146013284,
+     "YBits": 1139171324,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 98,
+     "Ammo": 18,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 665,
+      "Y": 3331,
+      "Ang": 743,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8991,
+      "Y": 6513,
+      "Ang": 2650,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3864,
+      "Y": 3749,
+      "Ang": 64857,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 189,
+      "Pid": 5,
+      "X": 4258,
+      "Y": 1757,
+      "Armed": 1
+     },
+     {
+      "ID": 195,
+      "Pid": 2,
+      "X": 11760,
+      "Y": 2764,
+      "Armed": 1
+     },
+     {
+      "ID": 83,
+      "Pid": 6,
+      "X": 1524,
+      "Y": 3135,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9195
+   }
+  },
+  {
+   "Hex": "02000242020200040c0a010503492be00300",
+   "Expect": {
+    "Tick": 1132,
+    "TimeMs": 37483,
+    "Ack": 137,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146013284,
+     "YBits": 1139171324,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 665,
+      "Y": 3331,
+      "Ang": 743,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8991,
+      "Y": 6513,
+      "Ang": 2650,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3827,
+      "Y": 3727,
+      "Ang": 65097,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 11,
+    "Mines": [
+     {
+      "ID": 189,
+      "Pid": 5,
+      "X": 4258,
+      "Y": 1757,
+      "Armed": 1
+     },
+     {
+      "ID": 195,
+      "Pid": 2,
+      "X": 11760,
+      "Y": 2764,
+      "Armed": 1
+     },
+     {
+      "ID": 83,
+      "Pid": 6,
+      "X": 1524,
+      "Y": 3135,
+      "Armed": 0
+     }
+    ],
+    "StormR": 9195
+   }
+  },
+  {
+   "Hex": "020602460202000197994e442f53e5430105012832001b0117036c39441201",
+   "Expect": {
+    "Tick": 1133,
+    "TimeMs": 37518,
+    "Ack": 138,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146001815,
+     "YBits": 1139102511,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 665,
+      "Y": 3331,
+      "Ang": 743,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8991,
+      "Y": 6513,
+      "Ang": 2650,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3847,
+      "Y": 3752,
+      "Ang": 65097,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9195
+   }
+  },
+  {
+   "Hex": "0208024604020000010002b80f0003",
+   "Expect": {
+    "Tick": 1134,
+    "TimeMs": 37553,
+    "Ack": 140,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146001815,
+     "YBits": 1139102511,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 665,
+      "Y": 3331,
+      "Ang": 1731,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8991,
+      "Y": 6513,
+      "Ang": 2650,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3847,
+      "Y": 3752,
+      "Ang": 65097,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9193
+   }
+  },
+  {
+   "Hex": "020002420002000131f34e446206e6430300029d0e0101384a05014d1300",
+   "Expect": {
+    "Tick": 1135,
+    "TimeMs": 37586,
+    "Ack": 140,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146024753,
+     "YBits": 1139148386,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 665,
+      "Y": 3331,
+      "Ang": 820,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 9019,
+      "Y": 6550,
+      "Ang": 2650,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3808,
+      "Y": 3742,
+      "Ang": 65097,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9193
+   }
+  },
+  {
+   "Hex": "0200024204020001cb4c4f442f13e743030001093a010102400502880100",
+   "Expect": {
+    "Tick": 1136,
+    "TimeMs": 37619,
+    "Ack": 142,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146047691,
+     "YBits": 1139217199,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 660,
+      "Y": 3360,
+      "Ang": 820,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 9020,
+      "Y": 6582,
+      "Ang": 2650,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3808,
+      "Y": 3742,
+      "Ang": 65165,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9193
+   }
+  },
+  {
+   "Hex": "02000242040200000200032c02880e01014d1c00",
+   "Expect": {
+    "Tick": 1137,
+    "TimeMs": 37652,
+    "Ack": 144,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146047691,
+     "YBits": 1139217199,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 682,
+      "Y": 3361,
+      "Ang": 1720,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8981,
+      "Y": 6596,
+      "Ang": 2650,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3808,
+      "Y": 3742,
+      "Ang": 65165,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9193
+   }
+  },
+  {
+   "Hex": "0200024600020001cb4c4f4462c6e74303000138040103224f840e05012a0500",
+   "Expect": {
+    "Tick": 1138,
+    "TimeMs": 37687,
+    "Ack": 144,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146047691,
+     "YBits": 1139263074,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 710,
+      "Y": 3363,
+      "Ang": 1720,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8998,
+      "Y": 6556,
+      "Ang": 3548,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3829,
+      "Y": 3739,
+      "Ang": 65165,
+      "Hp": 5,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9193
+   }
+  },
+  {
+   "Hex": "020002460202000131d34f4495b9e6430201030d04e609050522271100",
+   "Expect": {
+    "Tick": 1139,
+    "TimeMs": 37722,
+    "Ack": 145,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146082097,
+     "YBits": 1139194261,
+     "DashLeft": 7,
+     "DashCd": 38,
+     "MoveDir": 7,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 710,
+      "Y": 3363,
+      "Ang": 1720,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8991,
+      "Y": 6558,
+      "Ang": 4175,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3846,
+      "Y": 3719,
+      "Ang": 65165,
+      "Hp": 17,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9193
+   }
+  },
+  {
+   "Hex": "0200024204020002008a010c010101324e00",
+   "Expect": {
+    "Tick": 1140,
+    "TimeMs": 37755,
+    "Ack": 147,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146082097,
+     "YBits": 1139194261,
+     "DashLeft": 0,
+     "DashCd": 138,
+     "MoveDir": 12,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 710,
+      "Y": 3363,
+      "Ang": 1720,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 9016,
+      "Y": 6597,
+      "Ang": 4175,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3846,
+      "Y": 3719,
+      "Ang": 65165,
+      "Hp": 17,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9193
+   }
+  },
+  {
+   "Hex": "0208024604020001648650442f53e5430201010c260502a0060003",
+   "Expect": {
+    "Tick": 1141,
+    "TimeMs": 37790,
+    "Ack": 149,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146127972,
+     "YBits": 1139102511,
+     "DashLeft": 0,
+     "DashCd": 138,
+     "MoveDir": 12,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 710,
+      "Y": 3363,
+      "Ang": 1720,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 9022,
+      "Y": 6616,
+      "Ang": 4175,
+      "Hp": 100,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3846,
+      "Y": 3719,
+      "Ang": 29,
+      "Hp": 17,
+      "Flags": 107,
+      "Score": 19
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9191
+   }
+  },
+  {
+   "Hex": "0208024402020000030001240e0105211d15051840090001",
+   "Expect": {
+    "Tick": 1142,
+    "TimeMs": 37824,
+    "Ack": 150,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146127972,
+     "YBits": 1139102511,
+     "DashLeft": 0,
+     "DashCd": 138,
+     "MoveDir": 12,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 728,
+      "Y": 3370,
+      "Ang": 1720,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 9005,
+      "Y": 6601,
+      "Ang": 4175,
+      "Hp": 21,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3846,
+      "Y": 3719,
+      "Ang": 29,
+      "Hp": 17,
+      "Flags": 64,
+      "Score": 9
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9190
+   }
+  },
+  {
+   "Hex": "020002460202000003000134360102180501052900",
+   "Expect": {
+    "Tick": 1143,
+    "TimeMs": 37859,
+    "Ack": 151,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146127972,
+     "YBits": 1139102511,
+     "DashLeft": 0,
+     "DashCd": 138,
+     "MoveDir": 12,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 754,
+      "Y": 3397,
+      "Ang": 1720,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 9005,
+      "Y": 6601,
+      "Ang": 4187,
+      "Hp": 21,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3843,
+      "Y": 3698,
+      "Ang": 29,
+      "Hp": 17,
+      "Flags": 64,
+      "Score": 9
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9190
+   }
+  },
+  {
+   "Hex": "0200024400020000020001294d05073212a0055f00",
+   "Expect": {
+    "Tick": 1144,
+    "TimeMs": 37893,
+    "Ack": 151,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146127972,
+     "YBits": 1139102511,
+     "DashLeft": 0,
+     "DashCd": 138,
+     "MoveDir": 12,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 733,
+      "Y": 3358,
+      "Ang": 1720,
+      "Hp": 94,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 9005,
+      "Y": 6601,
+      "Ang": 4187,
+      "Hp": 21,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3868,
+      "Y": 3707,
+      "Ang": 365,
+      "Hp": 95,
+      "Flags": 64,
+      "Score": 9
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9190
+   }
+  },
+  {
+   "Hex": "02000246020200039759504495b9e6430080010a0200050b204f01014b0f00",
+   "Expect": {
+    "Tick": 1145,
+    "TimeMs": 37928,
+    "Ack": 152,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146116503,
+     "YBits": 1139194261,
+     "DashLeft": 0,
+     "DashCd": 128,
+     "MoveDir": 10,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 727,
+      "Y": 3374,
+      "Ang": 1720,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8967,
+      "Y": 6593,
+      "Ang": 4187,
+      "Hp": 21,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3868,
+      "Y": 3707,
+      "Ang": 365,
+      "Hp": 95,
+      "Flags": 64,
+      "Score": 9
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9190
+   }
+  },
+  {
+   "Hex": "020802420002000131d34f44fb1fe8430300013c3f01033735960405030521bc0f0007",
+   "Expect": {
+    "Tick": 1146,
+    "TimeMs": 37961,
+    "Ack": 152,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146082097,
+     "YBits": 1139286011,
+     "DashLeft": 0,
+     "DashCd": 128,
+     "MoveDir": 10,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 757,
+      "Y": 3342,
+      "Ang": 1720,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8939,
+      "Y": 6566,
+      "Ang": 4454,
+      "Hp": 21,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3865,
+      "Y": 3690,
+      "Ang": 1355,
+      "Hp": 95,
+      "Flags": 64,
+      "Score": 9
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9186
+   }
+  },
+  {
+   "Hex": "02000244020200016486504461c6e7430200010d280501404000",
+   "Expect": {
+    "Tick": 1147,
+    "TimeMs": 37995,
+    "Ack": 153,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146127972,
+     "YBits": 1139263073,
+     "DashLeft": 0,
+     "DashCd": 128,
+     "MoveDir": 10,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 750,
+      "Y": 3362,
+      "Ang": 1720,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8939,
+      "Y": 6566,
+      "Ang": 4454,
+      "Hp": 21,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3897,
+      "Y": 3722,
+      "Ang": 1355,
+      "Hp": 95,
+      "Flags": 64,
+      "Score": 9
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9186
+   }
+  },
+  {
+   "Hex": "02000244040200000300010f110101254f05013f1600",
+   "Expect": {
+    "Tick": 1148,
+    "TimeMs": 38029,
+    "Ack": 155,
+    "Phase": 2,
+    "Clock": 276,
+    "Self": {
+     "XBits": 1146127972,
+     "YBits": 1139263073,
+     "DashLeft": 0,
+     "DashCd": 128,
+     "MoveDir": 10,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 742,
+      "Y": 3353,
+      "Ang": 1720,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8920,
+      "Y": 6526,
+      "Ang": 4454,
+      "Hp": 21,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3865,
+      "Y": 3733,
+      "Ang": 1355,
+      "Hp": 95,
+      "Flags": 64,
+      "Score": 9
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9186
+   }
+  },
+  {
+   "Hex": "0200024402020101973951442ed3e843010501181e00",
+   "Expect": {
+    "Tick": 1149,
+    "TimeMs": 38063,
+    "Ack": 156,
+    "Phase": 2,
+    "Clock": 275,
+    "Self": {
+     "XBits": 1146173847,
+     "YBits": 1139331886,
+     "DashLeft": 0,
+     "DashCd": 128,
+     "MoveDir": 10,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 84,
+     "Score": 3,
+     "Streak": 3,
+     "ShieldDs": 18,
+     "OverdriveDs": 47
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 742,
+      "Y": 3353,
+      "Ang": 1720,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8920,
+      "Y": 6526,
+      "Ang": 4454,
+      "Hp": 21,
+      "Flags": 1,
+      "Score": 0
+     },
+     {
+      "Pid": 5,
+      "X": 3877,
+      "Y": 3748,
+      "Ang": 1355,
+      "Hp": 95,
+      "Flags": 64,
+      "Score": 9
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9186
+   }
+  },
+  {
+   "Hex": "0200024200020039648650446186e9433306022c32010001422f0105",
+   "Expect": {
+    "Tick": 1150,
+    "TimeMs": 38096,
+    "Ack": 156,
+    "Phase": 2,
+    "Clock": 275,
+    "Self": {
+     "XBits": 1146127972,
+     "YBits": 1139377761,
+     "DashLeft": 0,
+     "DashCd": 128,
+     "MoveDir": 10,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 51,
+     "Score": 6,
+     "Streak": 2,
+     "ShieldDs": 44,
+     "OverdriveDs": 50
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 775,
+      "Y": 3329,
+      "Ang": 1720,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8920,
+      "Y": 6526,
+      "Ang": 4454,
+      "Hp": 21,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9186
+   }
+  },
+  {
+   "Hex": "0200024204020001fedf50442ed3e8430200031744bb0c0102980300",
+   "Expect": {
+    "Tick": 1151,
+    "TimeMs": 38129,
+    "Ack": 158,
+    "Phase": 2,
+    "Clock": 275,
+    "Self": {
+     "XBits": 1146150910,
+     "YBits": 1139331886,
+     "DashLeft": 0,
+     "DashCd": 128,
+     "MoveDir": 10,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 51,
+     "Score": 6,
+     "Streak": 2,
+     "ShieldDs": 44,
+     "OverdriveDs": 50
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 763,
+      "Y": 3363,
+      "Ang": 922,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8920,
+      "Y": 6526,
+      "Ang": 4658,
+      "Hp": 21,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9186
+   }
+  },
+  {
+   "Hex": "02000246000200000101034b233a00",
+   "Expect": {
+    "Tick": 1152,
+    "TimeMs": 38164,
+    "Ack": 158,
+    "Phase": 2,
+    "Clock": 275,
+    "Self": {
+     "XBits": 1146150910,
+     "YBits": 1139331886,
+     "DashLeft": 0,
+     "DashCd": 128,
+     "MoveDir": 10,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 51,
+     "Score": 6,
+     "Streak": 2,
+     "ShieldDs": 44,
+     "OverdriveDs": 50
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 763,
+      "Y": 3363,
+      "Ang": 922,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8882,
+      "Y": 6508,
+      "Ang": 4687,
+      "Hp": 21,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9186
+   }
+  },
+  {
+   "Hex": "0200024604020001646651442ed3e84302000124000101070000",
+   "Expect": {
+    "Tick": 1153,
+    "TimeMs": 38199,
+    "Ack": 160,
+    "Phase": 2,
+    "Clock": 275,
+    "Self": {
+     "XBits": 1146185316,
+     "YBits": 1139331886,
+     "DashLeft": 0,
+     "DashCd": 128,
+     "MoveDir": 10,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 51,
+     "Score": 6,
+     "Streak": 2,
+     "ShieldDs": 44,
+     "OverdriveDs": 50
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 781,
+      "Y": 3363,
+      "Ang": 922,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8878,
+      "Y": 6508,
+      "Ang": 4687,
+      "Hp": 21,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9186
+   }
+  },
+  {
+   "Hex": "02000242040200000200011c3f01074215a40e2700",
+   "Expect": {
+    "Tick": 1154,
+    "TimeMs": 38232,
+    "Ack": 162,
+    "Phase": 2,
+    "Clock": 275,
+    "Self": {
+     "XBits": 1146185316,
+     "YBits": 1139331886,
+     "DashLeft": 0,
+     "DashCd": 128,
+     "MoveDir": 10,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 51,
+     "Score": 6,
+     "Streak": 2,
+     "ShieldDs": 44,
+     "OverdriveDs": 50
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 795,
+      "Y": 3331,
+      "Ang": 922,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8911,
+      "Y": 6497,
+      "Ang": 5601,
+      "Hp": 39,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9186
+   }
+  },
+  {
+   "Hex": "0200024202020001fedf50449479e8430200010e4301033d47ac0800",
+   "Expect": {
+    "Tick": 1155,
+    "TimeMs": 38265,
+    "Ack": 163,
+    "Phase": 2,
+    "Clock": 275,
+    "Self": {
+     "XBits": 1146150910,
+     "YBits": 1139308948,
+     "DashLeft": 0,
+     "DashCd": 128,
+     "MoveDir": 10,
+     "Hp": 12,
+     "Ammo": 10,
+     "Flags": 51,
+     "Score": 6,
+     "Streak": 2,
+     "ShieldDs": 44,
+     "OverdriveDs": 50
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 802,
+      "Y": 3297,
+      "Ang": 922,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8880,
+      "Y": 6461,
+      "Ang": 6135,
+      "Hp": 39,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9186
+   }
+  },
+  {
+   "Hex": "020802460002003e07a1010634042e00030802020003213cc80e0101240b0003",
+   "Expect": {
+    "Tick": 1156,
+    "TimeMs": 38300,
+    "Ack": 163,
+    "Phase": 2,
+    "Clock": 275,
+    "Self": {
+     "XBits": 1146150910,
+     "YBits": 1139308948,
+     "DashLeft": 7,
+     "DashCd": 161,
+     "MoveDir": 6,
+     "Hp": 52,
+     "Ammo": 4,
+     "Flags": 46,
+     "Score": 0,
+     "Streak": 3,
+     "ShieldDs": 8,
+     "OverdriveDs": 2
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 785,
+      "Y": 3327,
+      "Ang": 1854,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8898,
+      "Y": 6455,
+      "Ang": 6135,
+      "Hp": 39,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9184
+   }
+  },
+  {
+   "Hex": "0200024602020000020001084a0101290700",
+   "Expect": {
+    "Tick": 1157,
+    "TimeMs": 38335,
+    "Ack": 164,
+    "Phase": 2,
+    "Clock": 275,
+    "Self": {
+     "XBits": 1146150910,
+     "YBits": 1139308948,
+     "DashLeft": 7,
+     "DashCd": 161,
+     "MoveDir": 6,
+     "Hp": 52,
+     "Ammo": 4,
+     "Flags": 46,
+     "Score": 0,
+     "Streak": 3,
+     "ShieldDs": 8,
+     "OverdriveDs": 2
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 789,
+      "Y": 3364,
+      "Ang": 1854,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8877,
+      "Y": 6451,
+      "Ang": 6135,
+      "Hp": 39,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9184
+   }
+  },
+  {
+   "Hex": "020802420202000131935144c76ce7430200032e328307010124370003",
+   "Expect": {
+    "Tick": 1158,
+    "TimeMs": 38368,
+    "Ack": 165,
+    "Phase": 2,
+    "Clock": 275,
+    "Self": {
+     "XBits": 1146196785,
+     "YBits": 1139240135,
+     "DashLeft": 7,
+     "DashCd": 161,
+     "MoveDir": 6,
+     "Hp": 52,
+     "Ammo": 4,
+     "Flags": 46,
+     "Score": 0,
+     "Streak": 3,
+     "ShieldDs": 8,
+     "OverdriveDs": 2
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 812,
+      "Y": 3389,
+      "Ang": 1404,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8895,
+      "Y": 6423,
+      "Ang": 6135,
+      "Hp": 39,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9182
+   }
+  },
+  {
+   "Hex": "0200024200020001fedf50442dd3e8430000",
+   "Expect": {
+    "Tick": 1159,
+    "TimeMs": 38401,
+    "Ack": 165,
+    "Phase": 2,
+    "Clock": 275,
+    "Self": {
+     "XBits": 1146150910,
+     "YBits": 1139331885,
+     "DashLeft": 7,
+     "DashCd": 161,
+     "MoveDir": 6,
+     "Hp": 52,
+     "Ammo": 4,
+     "Flags": 46,
+     "Score": 0,
+     "Streak": 3,
+     "ShieldDs": 8,
+     "OverdriveDs": 2
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 812,
+      "Y": 3389,
+      "Ang": 1404,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8895,
+      "Y": 6423,
+      "Ang": 6135,
+      "Hp": 39,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9182
+   }
+  },
+  {
+   "Hex": "0200024202020000010001012900",
+   "Expect": {
+    "Tick": 1160,
+    "TimeMs": 38434,
+    "Ack": 166,
+    "Phase": 2,
+    "Clock": 275,
+    "Self": {
+     "XBits": 1146150910,
+     "YBits": 1139331885,
+     "DashLeft": 7,
+     "DashCd": 161,
+     "MoveDir": 6,
+     "Hp": 52,
+     "Ammo": 4,
+     "Flags": 46,
+     "Score": 0,
+     "Streak": 3,
+     "ShieldDs": 8,
+     "OverdriveDs": 2
+    },
+    "Players": [
+     {
+      "Pid": 0,
+      "X": 811,
+      "Y": 3368,
+      "Ang": 1404,
+      "Hp": 79,
+      "Flags": 97,
+      "Score": 22
+     },
+     {
+      "Pid": 1,
+      "X": 8895,
+      "Y": 6423,
+      "Ang": 6135,
+      "Hp": 39,
+      "Flags": 1,
+      "Score": 0
+     }
+    ],
+    "Pickups": 27,
+    "Mines": [
+     {
+      "ID": 23,
+      "Pid": 3,
+      "X": 14700,
+      "Y": 4676,
+      "Armed": 1
+     }
+    ],
+    "StormR": 9182
+   }
+  }
+ ],
+ "Events": [
+  {
+   "Hex": "038827020102ac02ed03d5071e3d0e06",
+   "Tick": 5000,
+   "Expect": [
+    {
+     "Kind": 1,
+     "Pid": 2,
+     "Target": 0,
+     "ID": 300,
+     "XQ": 1005,
+     "YQ": 2005,
+     "AngQ": 15646,
+     "A": 0,
+     "B": 0,
+     "C": 0,
+     "Ms": 0
+    },
+    {
+     "Kind": 14,
+     "Pid": 6,
+     "Target": 0,
+     "ID": 0,
+     "XQ": 0,
+     "YQ": 0,
+     "AngQ": 0,
+     "A": 0,
+     "B": 0,
+     "C": 0,
+     "Ms": 0
+    }
+   ]
+  },
+  {
+   "Hex": "03892702020203ac026400c80014010302036400c80001040c",
+   "Tick": 5001,
+   "Expect": [
+    {
+     "Kind": 2,
+     "Pid": 2,
+     "Target": 3,
+     "ID": 300,
+     "XQ": 100,
+     "YQ": 200,
+     "AngQ": 0,
+     "A": 20,
+     "B": 1,
+     "C": 0,
+     "Ms": 0
+    },
+    {
+     "Kind": 3,
+     "Pid": 2,
+     "Target": 3,
+     "ID": 0,
+     "XQ": 100,
+     "YQ": 200,
+     "AngQ": 0,
+     "A": 1,
+     "B": 4,
+     "C": 12,
+     "Ms": 0
+    }
+   ]
+  },
+  {
+   "Hex": "038a270304010305050103060103ff",
+   "Tick": 5002,
+   "Expect": [
+    {
+     "Kind": 4,
+     "Pid": 1,
+     "Target": 0,
+     "ID": 0,
+     "XQ": 0,
+     "YQ": 0,
+     "AngQ": 0,
+     "A": 3,
+     "B": 5,
+     "C": 0,
+     "Ms": 0
+    },
+    {
+     "Kind": 5,
+     "Pid": 1,
+     "Target": 0,
+     "ID": 0,
+     "XQ": 0,
+     "YQ": 0,
+     "AngQ": 0,
+     "A": 3,
+     "B": 0,
+     "C": 0,
+     "Ms": 0
+    },
+    {
+     "Kind": 6,
+     "Pid": 1,
+     "Target": 255,
+     "ID": 0,
+     "XQ": 0,
+     "YQ": 0,
+     "AngQ": 0,
+     "A": 3,
+     "B": 0,
+     "C": 0,
+     "Ms": 0
+    }
+   ]
+  },
+  {
+   "Hex": "038b270307904e087017a09c0109049600",
+   "Tick": 5003,
+   "Expect": [
+    {
+     "Kind": 7,
+     "Pid": 0,
+     "Target": 0,
+     "ID": 0,
+     "XQ": 0,
+     "YQ": 0,
+     "AngQ": 0,
+     "A": 0,
+     "B": 0,
+     "C": 0,
+     "Ms": 10000
+    },
+    {
+     "Kind": 8,
+     "Pid": 0,
+     "Target": 0,
+     "ID": 0,
+     "XQ": 0,
+     "YQ": 0,
+     "AngQ": 0,
+     "A": 6000,
+     "B": 0,
+     "C": 0,
+     "Ms": 20000
+    },
+    {
+     "Kind": 9,
+     "Pid": 4,
+     "Target": 0,
+     "ID": 0,
+     "XQ": 0,
+     "YQ": 0,
+     "AngQ": 0,
+     "A": 150,
+     "B": 0,
+     "C": 0,
+     "Ms": 0
+    }
+   ]
+  },
+  {
+   "Hex": "038c27040a070132003c000b070c0732003c000d01dc05dc05",
+   "Tick": 5004,
+   "Expect": [
+    {
+     "Kind": 10,
+     "Pid": 1,
+     "Target": 0,
+     "ID": 7,
+     "XQ": 50,
+     "YQ": 60,
+     "AngQ": 0,
+     "A": 0,
+     "B": 0,
+     "C": 0,
+     "Ms": 0
+    },
+    {
+     "Kind": 11,
+     "Pid": 0,
+     "Target": 0,
+     "ID": 7,
+     "XQ": 0,
+     "YQ": 0,
+     "AngQ": 0,
+     "A": 0,
+     "B": 0,
+     "C": 0,
+     "Ms": 0
+    },
+    {
+     "Kind": 12,
+     "Pid": 0,
+     "Target": 0,
+     "ID": 7,
+     "XQ": 50,
+     "YQ": 60,
+     "AngQ": 0,
+     "A": 0,
+     "B": 0,
+     "C": 0,
+     "Ms": 0
+    },
+    {
+     "Kind": 13,
+     "Pid": 1,
+     "Target": 0,
+     "ID": 0,
+     "XQ": 1500,
+     "YQ": 1500,
+     "AngQ": 0,
+     "A": 0,
+     "B": 0,
+     "C": 0,
+     "Ms": 0
+    }
+   ]
+  }
+ ],
+ "Inputs": [
+  {
+   "Hex": "0101c0b80201113930",
+   "Seq": 1,
+   "VT": 40000,
+   "Items": [
+    {
+     "Buttons": 17,
+     "Aim": 12345
+    }
+   ]
+  },
+  {
+   "Hex": "01f0a2048080808001030000007fffff240080",
+   "Seq": 70000,
+   "VT": 268435456,
+   "Items": [
+    {
+     "Buttons": 0,
+     "Aim": 0
+    },
+    {
+     "Buttons": 127,
+     "Aim": 65535
+    },
+    {
+     "Buttons": 36,
+     "Aim": 32768
+    }
+   ]
+  }
+ ],
+ "Ping": "04c0c407",
+ "Pong": "05c0c407cd8306"
+}
