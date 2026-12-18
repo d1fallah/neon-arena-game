@@ -150,6 +150,7 @@ public static class NeonArenaSceneSetup
         BuildResults(cv);
 
         lobby.popup = popup;
+        lobby.quitMatchButton = quitMatchBtn;
         lobby.match = match;
         lobby.lobbyPanel = lobbyContent;
         lobby.matchPanel = matchContent;
@@ -311,6 +312,7 @@ public static class NeonArenaSceneSetup
         lobby.startButton = Btn(content.transform, "StartButton", "startButton", "START", 18, TxOnAccent, false, true, 3, "BR", 56, 40, 250, 54);
         GlowBehind((RectTransform)lobby.startButton.transform, "glowStart", C(Cyan + "@0.55"), 28, 0);
         lobby.readyButton = Btn(content.transform, "ReadyButton", "qrButton10", "READY", 16, TxSecondary, false, false, 0, "BR", 324, 40, 170, 54);
+        lobby.quitLobbyButton = Btn(content.transform, "QuitButton", "buttonGhost10", "QUIT", 16, TxSecondary, false, false, 0, "BL", 56, 40, 130, 54);
         return content;
     }
 
@@ -325,6 +327,8 @@ public static class NeonArenaSceneSetup
     // =========================================================================================
     //  MATCH HUD
     // =========================================================================================
+    static Button quitMatchBtn;
+
     static GameObject BuildMatch(Transform cv, MatchView match)
     {
         var holder = Stretch("MatchPanel", cv);              // always active: carries Hud + NetworkPanel
@@ -341,6 +345,9 @@ public static class NeonArenaSceneSetup
         // audio buttons, top-left (under the room panel position)
         AudioButton(ct, "HudMusicToggle", AudioToggleButton.Kind.Music, "TL", 24, 74);
         AudioButton(ct, "HudSfxToggle", AudioToggleButton.Kind.Sfx, "TL", 72, 74);
+
+        // quit (leave the room), top-left next to the audio buttons
+        quitMatchBtn = Btn(ct, "QuitMatchButton", "buttonGhost10", "QUIT", 12, TxSecondary, false, false, 0, "TL", 120, 74, 64, 36);
 
         // timer + score, top centre
         hud.timerText = T(ct, "Timer", "5:00", 34, TxPrimary, true, true, 0, TextAlignmentOptions.Center, "timer");

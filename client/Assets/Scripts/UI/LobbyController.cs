@@ -32,6 +32,7 @@ namespace NeonArena.UI
 
         [Header("Controls")]
         public Button readyButton, startButton;
+        public Button quitLobbyButton, quitMatchButton;   // leave the room and go back to the join popup
         public TMP_Dropdown modeDropdown;      // options: ffa, teams, koth, lag_roulette (values must match the server's mode names)
 
         string[] modes = { "ffa", "teams", "koth", "lag_roulette" };
@@ -68,9 +69,30 @@ namespace NeonArena.UI
             readyButton.onClick.AddListener(() => { ready = !ready; net.SetReady(ready); Click(); });
             startButton.onClick.AddListener(() => { net.StartMatch(); Click(); });
             copyButton.onClick.AddListener(CopyInvite);
+            if (quitLobbyButton != null) quitLobbyButton.onClick.AddListener(Quit);
+            if (quitMatchButton != null) quitMatchButton.onClick.AddListener(Quit);
             if (shareButton != null) shareButton.onClick.AddListener(() => ClipboardBridge.Share("Neon Arena", "Join my room " + currentRoom, Invite()));
             modeDropdown.onValueChanged.AddListener(i => { if (isHost) net.SetMode(modes[Mathf.Clamp(i, 0, modes.Length - 1)]); });
             lobbyPanel.SetActive(true); matchPanel.SetActive(false);
+        }
+
+        /// <summary>Tell the server we leave, close the socket a moment later (so the message is flushed),
+        /// and show the join popup again. A browser tab cannot be closed from the page, so this is "quit".</summary>
+        void Quit()
+        {
+            Click();
+            if (net.IsOpen) net.LeaveRoom();
+            StartCoroutine(QuitRoutine());
+        }
+
+        IEnumerator QuitRoutine()
+        {
+            yield return new WaitForSecondsRealtime(0.15f);
+            net.Disconnect();
+            ready = false; isHost = false; currentRoom = null; pendingName = null;
+            lobbyPanel.SetActive(true); matchPanel.SetActive(false);
+            if (AudioManager.Instance != null) AudioManager.Instance.StartMenuMusic();
+            popup.Reopen();
         }
 
         void OnWelcome(Welcome w)

@@ -88,6 +88,16 @@ namespace NeonArena.UI
             if (Confirmed != null) Confirmed(RoomCode, clean);
         }
 
+        /// <summary>Back to the first step after the player quit a room.</summary>
+        public void Reopen()
+        {
+            if (errorText != null) errorText.text = "";
+            joinButton.interactable = true;
+            Validate();
+            Show(1);
+            root.SetActive(true);
+        }
+
         /// <summary>Called by the lobby when the server rejected the join (room full, not found, name invalid...).</summary>
         public void ShowError(string message)
         {
