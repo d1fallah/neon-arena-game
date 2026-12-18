@@ -43,12 +43,6 @@ namespace NeonArena.UI
         string[] modes = { "ffa", "teams", "koth", "lag_roulette" };
         bool ready;
         int modeIndex;
-        static readonly Color[] palette =
-        {
-            new Color32(0x22,0xd3,0xee,255), new Color32(0xf4,0x72,0xb6,255), new Color32(0xa3,0xe6,0x35,255),
-            new Color32(0xfb,0x92,0x3c,255), new Color32(0xa7,0x8b,0xfa,255), new Color32(0xe6,0xe9,0xf5,255),
-            new Color32(0xfa,0xcc,0x15,255), new Color32(0x2d,0xd4,0xbf,255),
-        };
         string pendingRoom, pendingName;
         string currentRoom;
         bool isHost;
@@ -108,6 +102,7 @@ namespace NeonArena.UI
         {
             yield return new WaitForSecondsRealtime(0.15f);
             net.Disconnect();
+            PlayerColors.Clear();
             ready = false; isHost = false; currentRoom = null; pendingName = null;
             lobbyPanel.SetActive(true); matchPanel.SetActive(false);
             if (AudioManager.Instance != null) AudioManager.Instance.StartMenuMusic();
@@ -163,17 +158,18 @@ namespace NeonArena.UI
             for (int i = 0; i < modes.Length; i++) if (modes[i] == l.mode) SetModeIndex(i);
 
             for (int i = listRoot.childCount - 1; i >= 0; i--) Destroy(listRoot.GetChild(i).gameObject);
-            int readyCount = 0, slot = 1;
+            PlayerColors.Register(l, net.MyPid);
+            int readyCount = 0;
             foreach (var p in l.players)
             {
                 bool me = p.pid == net.MyPid;
                 if (p.ready) readyCount++;
-                Color col = me ? palette[0] : palette[slot++ % palette.Length];
+                Color col = PlayerColors.Name(p.pid);
                 var row = Instantiate(rowPrefab, listRoot);
                 var cells = row.GetComponentsInChildren<TMP_Text>();
                 foreach (var c in cells) c.richText = false; // names are plain text, never markup
                 var icon = row.transform.Find("ShipIcon");
-                if (icon != null) icon.GetComponent<Image>().color = col;
+                if (icon != null) icon.GetComponent<Image>().color = PlayerColors.Ship(p.pid);
                 if (p.host && me && hostRowSprite != null) row.GetComponent<Image>().sprite = hostRowSprite;
                 if (cells.Length >= 4)
                 {

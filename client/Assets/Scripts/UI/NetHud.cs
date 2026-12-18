@@ -9,12 +9,14 @@ namespace NeonArena.UI
     public class NetHud : MonoBehaviour
     {
         public TMP_Text label;
+        public NetworkPanel panel;    // hide the one-line readout while the full panel is open
         float next;
 
         void Update()
         {
             if (label == null || NetClient.Instance == null || Time.unscaledTime < next) return;
             next = Time.unscaledTime + 0.5f;
+            label.enabled = panel == null || !panel.Visible;
             var s = NetClient.Instance.Stats;
             string ping = s.PingMs < 0 ? "--" : s.PingMs.ToString("0");
             label.text = "PING " + ping + "ms   JIT " + s.JitterMs.ToString("0.0") + "   LOSS " + s.LossPct.ToString("0.#") + "%   TICK " + s.TickHz.ToString("0");

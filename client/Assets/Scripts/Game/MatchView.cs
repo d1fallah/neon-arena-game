@@ -19,7 +19,10 @@ namespace NeonArena.Game
         public GameObject ghostPrefab;       // optional: shows the raw server position of the local ship
         public GameObject bulletPrefab;      // needs a BulletView component
         public GameObject minePrefab;
-        public Transform stormRing;          // optional: scaled to the storm diameter
+        public Transform stormRing;
+        [Header("World look (assigned by the scene builder)")]
+        public TMPro.TMP_FontAsset labelFont;
+        public Sprite pickupRing, pickupShield, pickupOverdrive, pickupMine;          // optional: scaled to the storm diameter
 
         [Header("World to Unity scale: 1 server unit = this many Unity units")]
         public float worldScale = 0.02f;
@@ -108,6 +111,7 @@ namespace NeonArena.Game
         void HandleMatchEnd(MatchEnd e)
         {
             InMatch = false;
+            ClearWorld();
             if (MatchEnded != null) MatchEnded(e);
         }
 
@@ -154,7 +158,7 @@ namespace NeonArena.Game
             border.SetPosition(0, ToUnity(0, 0)); border.SetPosition(1, ToUnity(m.map.w, 0));
             border.SetPosition(2, ToUnity(m.map.w, m.map.h)); border.SetPosition(3, ToUnity(0, m.map.h));
 
-            var cyan = new Color(0.13f, 0.83f, 0.93f, 1f);
+            var cyan = new Color(0.655f, 0.545f, 0.98f, 0.75f);   // design: obstacle #a78bfa@0.6 (+ glow)
             if (m.map.obstacles != null)
                 foreach (var o in m.map.obstacles)
                 {
@@ -179,8 +183,24 @@ namespace NeonArena.Game
             for (int i = 0; i < pickupObjs.Length; i++)
             {
                 var pk = m.map.pickups[i];
-                Color pc = pk.kind == 1 ? new Color(0.13f, 0.83f, 0.93f) : pk.kind == 2 ? new Color(1f, 0.6f, 0.1f) : pk.kind == 4 ? new Color(0.7f, 0.45f, 1f) : new Color(1f, 0.3f, 0.7f);
-                var outer = NewLine("Pickup", pc, 0.06f, true, 6);   // hexagon
+                Color pc = pk.kind == 1 ? new Color32(0x22, 0xd3, 0xee, 255) : pk.kind == 2 ? new Color32(0xfb, 0x92, 0x3c, 255)
+                         : pk.kind == 4 ? new Color32(0xa7, 0x8b, 0xfa, 255) : new Color32(0xf4, 0x72, 0xb6, 255);
+                Color tc = pk.kind == 1 ? new Color32(0x67, 0xe8, 0xf9, 255) : pk.kind == 2 ? new Color32(0xfd, 0xba, 0x74, 255)
+                         : pk.kind == 4 ? new Color32(0xc4, 0xb5, 0xfd, 255) : new Color32(0xf9, 0xa8, 0xd4, 255);
+                string label = pk.kind == 1 ? "SHIELD" : pk.kind == 2 ? "OVERDRIVE" : pk.kind == 4 ? "LAG BOMB" : "MINE";
+                if (pickupRing != null)
+                {
+                    var root = new GameObject("Pickup_" + label);
+                    root.transform.SetParent(mapRoot, false);
+                    root.transform.position = ToUnity(pk.x, pk.y);
+                    AddSprite(root.transform, pickupRing, pc, 0.9f, Vector3.zero, 3);                    // 36 design px
+                    Sprite icon = pk.kind == 1 ? pickupShield : pk.kind == 2 ? pickupOverdrive : pickupMine;
+                    if (icon != null) AddSprite(root.transform, icon, pc, 0.5f, Vector3.zero, 4);         // 20 design px
+                    AddLabel(root.transform, label, tc, 1.5f, new Vector3(0, -0.95f, 0), 5);
+                    pickupObjs[i] = root;
+                    continue;
+                }
+                var outer = NewLine("Pickup", pc, 0.06f, true, 6);   // fallback when no sprites are assigned
                 SetCircle(outer, pk.x, pk.y, 18f);
                 var inner = NewLine("PickupCore", pc, 0.04f, true, pk.kind == 1 ? 3 : pk.kind == 2 ? 4 : 5);
                 SetCircle(inner, pk.x, pk.y, 8f);
@@ -189,12 +209,116 @@ namespace NeonArena.Game
             }
         }
 
+        SpriteRenderer AddSprite(Transform parent, Sprite sp, Color c, float worldSize, Vector3 localPos, int order)
+        {
+            var go = new GameObject(sp.name);
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = localPos;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sp; sr.color = c; sr.sortingOrder = order;
+            float k = worldSize / Mathf.Max(0.0001f, sp.bounds.size.x);
+            go.transform.localScale = new Vector3(k, k, 1);
+            return sr;
+        }
+
+        /// <summary>World-space plain-text label (never parses markup).</summary>
+        TMPro.TextMeshPro AddLabel(Transform parent, string text, Color c, float size, Vector3 localPos, int order)
+        {
+            var go = new GameObject("Label");
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = localPos;
+            var t = go.AddComponent<TMPro.TextMeshPro>();
+            if (labelFont != null) t.font = labelFont;
+            t.richText = false;
+            t.text = text; t.color = c; t.fontSize = size;
+            t.alignment = TMPro.TextAlignmentOptions.Center;
+            t.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
+            t.rectTransform.sizeDelta = new Vector2(6f, 1f);
+            t.sortingOrder = order;
+            return t;
+        }
+
         LineRenderer hillLine;
+
+        // ---- name tags, your mini health bar, ghost label, bounty tag (world space, plain text) ----
+        readonly Dictionary<int, TMPro.TextMeshPro> nameTags = new Dictionary<int, TMPro.TextMeshPro>();
+        TMPro.TextMeshPro localTag, ghostTag, bountyTag;
+        SpriteRenderer barTrack, barFill;
+        int bountyPid = -1, bountyValue;
+        static Sprite whiteSprite;
+
+        static Sprite White()
+        {
+            if (whiteSprite == null) whiteSprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+            return whiteSprite;
+        }
+
+        void UpdateTags()
+        {
+            var net = NetClient.Instance;
+            int me = net != null ? net.MyPid : -1;
+            if (localShip != null && localShip.gameObject.activeSelf)
+            {
+                if (localTag == null)
+                {
+                    localTag = AddLabel(transform, "You", PlayerColors.Name(me), 1.6f, Vector3.zero, 12);
+                    barTrack = AddSprite(transform, White(), new Color(1, 1, 1, 0.12f), 1f, Vector3.zero, 11);
+                    barFill = AddSprite(transform, White(), PlayerColors.Ship(me), 1f, Vector3.zero, 12);
+                }
+                Vector3 p = localShip.position;
+                localTag.gameObject.SetActive(true); barTrack.gameObject.SetActive(true); barFill.gameObject.SetActive(true);
+                localTag.transform.position = p + new Vector3(0, -1.0f, 0);
+                float hp = Latest != null && Start != null && Start.rules != null ? Mathf.Clamp01(Latest.Self.Hp / (float)Start.rules.maxHp) : 1f;
+                barTrack.transform.position = p + new Vector3(0, -1.35f, 0);
+                barTrack.transform.localScale = new Vector3(1.3f, 0.1f, 1f);
+                barFill.transform.position = p + new Vector3(-0.65f + 0.65f * hp, -1.35f, 0);
+                barFill.transform.localScale = new Vector3(1.3f * hp, 0.1f, 1f);
+            }
+            else if (localTag != null) { localTag.gameObject.SetActive(false); barTrack.gameObject.SetActive(false); barFill.gameObject.SetActive(false); }
+
+            foreach (var kv in remotes)
+            {
+                TMPro.TextMeshPro tag;
+                if (!nameTags.TryGetValue(kv.Key, out tag) || tag == null)
+                {
+                    tag = AddLabel(transform, PlayerColors.RealName(kv.Key), PlayerColors.Name(kv.Key), 1.6f, Vector3.zero, 12);
+                    nameTags[kv.Key] = tag;
+                }
+                bool vis = kv.Value != null && kv.Value.gameObject.activeSelf;
+                tag.gameObject.SetActive(vis);
+                if (vis) tag.transform.position = kv.Value.position + new Vector3(0, -1.0f, 0);
+            }
+            var stale = new List<int>();
+            foreach (var kv in nameTags) if (!remotes.ContainsKey((byte)kv.Key)) stale.Add(kv.Key);
+            foreach (int id in stale) { if (nameTags[id] != null) Destroy(nameTags[id].gameObject); nameTags.Remove(id); }
+
+            // "server pos . +N ms" next to the ghost (the raw server position of your ship)
+            if (ghost != null && ghost.activeSelf)
+            {
+                if (ghostTag == null) ghostTag = AddLabel(transform, "", new Color32(0xaa, 0xb2, 0xd6, 255), 1.3f, Vector3.zero, 12);
+                ghostTag.gameObject.SetActive(true);
+                ghostTag.transform.position = ghost.transform.position + new Vector3(1.9f, 0.5f, 0);
+                ghostTag.text = "server pos  .  +" + (net != null && net.Stats.PingMs > 0 ? (net.Stats.PingMs / 2).ToString("0") : "0") + " ms";
+            }
+            else if (ghostTag != null) ghostTag.gameObject.SetActive(false);
+
+            // BOUNTY +N above the player the whole room is hunting
+            Transform target = null;
+            if (bountyPid >= 0) { if (bountyPid == me) target = localShip; else { Transform t; if (remotes.TryGetValue((byte)bountyPid, out t)) target = t; } }
+            if (target != null && target.gameObject.activeSelf)
+            {
+                if (bountyTag == null) bountyTag = AddLabel(transform, "", new Color32(0xfd, 0xe0, 0x47, 255), 1.5f, Vector3.zero, 13);
+                bountyTag.gameObject.SetActive(true);
+                bountyTag.text = "BOUNTY +" + bountyValue;
+                bountyTag.transform.position = target.position + new Vector3(0, 1.1f, 0);
+            }
+            else if (bountyTag != null) bountyTag.gameObject.SetActive(false);
+        }
 
         void TintLocalShip()
         {
             if (localShip == null) return;
-            var c = IsTeams ? TeamColor(MyTeam) : TeamColor(0);
+            var c = IsTeams ? TeamColor(MyTeam) : PlayerColors.Ship(NetClient.Instance != null ? NetClient.Instance.MyPid : 0);
             foreach (var sr in localShip.GetComponentsInChildren<SpriteRenderer>(true)) sr.color = c;
             var own = localShip.GetComponent<SpriteRenderer>();
             if (own != null) own.color = c;
@@ -231,6 +355,9 @@ namespace NeonArena.Game
         {
             switch (e.Kind)
             {
+                case EventKind.Bounty:
+                    if (e.Target == Wire.NoPlayer) { bountyPid = e.Pid; bountyValue = (int)e.A; } else if (e.Target == bountyPid) bountyPid = -1;
+                    break;
                 case EventKind.Hit: SpawnRing(e.X, e.Y, new Color(1f, 1f, 1f), 28f, 0.25f); break;
                 case EventKind.Kill: SpawnRing(e.X, e.Y, new Color(1f, 0.3f, 0.7f), 110f, 0.6f); SpawnRing(e.X, e.Y, new Color(0.13f, 0.83f, 0.93f), 60f, 0.45f); break;
                 case EventKind.MineExploded: SpawnRing(e.X, e.Y, new Color(1f, 0.6f, 0.1f), 90f, 0.5f); break;
@@ -300,6 +427,12 @@ namespace NeonArena.Game
             foreach (var t in remotes.Values) if (t != null) Destroy(t.gameObject);
             foreach (var g in mines.Values) if (g != null) Destroy(g);
             remotes.Clear(); mines.Clear();
+            foreach (var t in nameTags.Values) if (t != null) Destroy(t.gameObject);
+            nameTags.Clear();
+            bountyPid = -1;
+            if (localTag != null) { Destroy(localTag.gameObject); Destroy(barTrack.gameObject); Destroy(barFill.gameObject); localTag = null; }
+            if (ghostTag != null) { Destroy(ghostTag.gameObject); ghostTag = null; }
+            if (bountyTag != null) { Destroy(bountyTag.gameObject); bountyTag = null; }
         }
 
         void HandleSnapshot(Snapshot s)
@@ -445,7 +578,8 @@ namespace NeonArena.Game
                     {
                         t = Instantiate(remoteShipPrefab, transform).transform;
                         remotes[p.Pid] = t;
-                        if (IsTeams) foreach (var sr in t.GetComponentsInChildren<SpriteRenderer>()) sr.color = TeamColor(TeamOf(p.Pid));
+                        var shipCol = IsTeams ? TeamColor(TeamOf(p.Pid)) : PlayerColors.Ship(p.Pid);
+                        foreach (var sr in t.GetComponentsInChildren<SpriteRenderer>()) sr.color = shipCol;
                     }
                     if (t == null) continue;
                     t.gameObject.SetActive(smp.Valid && smp.Alive);
@@ -460,6 +594,7 @@ namespace NeonArena.Game
             foreach (var kv in remotes) if (!seen.Contains(kv.Key)) gone.Add(kv.Key);
             foreach (var id in gone) { if (remotes[id] != null) Destroy(remotes[id].gameObject); remotes.Remove(id); }
 
+            UpdateTags();
             UpdateHill();
             if (stormLine != null && Latest != null) SetCircle(stormLine, Start.rules.stormCenterX, Start.rules.stormCenterY, Latest.StormRadius);
             if (stormRing != null && Latest != null)

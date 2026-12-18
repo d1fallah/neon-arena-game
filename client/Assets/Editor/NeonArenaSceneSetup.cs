@@ -130,6 +130,9 @@ public static class NeonArenaSceneSetup
         match.minePrefab = minePrefab;
         match.ghostPrefab = ghostPrefab;
         match.stormRing = storm.transform;
+        match.labelFont = monoFont;
+        match.pickupRing = Spr["pickup-ring"]; match.pickupShield = Spr["pickup-shield"];
+        match.pickupOverdrive = Spr["pickup-overdrive"]; match.pickupMine = Spr["pickup-mine"];
         input.match = match;
         input.cam = cam;
 
@@ -346,6 +349,37 @@ public static class NeonArenaSceneSetup
     // =========================================================================================
     static Button quitMatchBtn;
 
+    // Panel that sizes itself around its children (padding, spacing), like the HTML flex boxes in the design.
+    static Image AutoRow(Transform parent, string name, Sprite sp, int l, int r, int t, int b, float spacing, TextAnchor align)
+    {
+        var img = Pic(parent, name, sp, Color.white, "TL", 0, 0, 10, 10);
+        var h = img.gameObject.AddComponent<HorizontalLayoutGroup>();
+        h.padding = new RectOffset(l, r, t, b); h.spacing = spacing; h.childAlignment = align;
+        h.childControlWidth = true; h.childControlHeight = true;
+        h.childForceExpandWidth = false; h.childForceExpandHeight = false;
+        var f = img.gameObject.AddComponent<ContentSizeFitter>();
+        f.horizontalFit = ContentSizeFitter.FitMode.PreferredSize; f.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        return img;
+    }
+
+    static void Fixed(GameObject go, float w, float h)
+    {
+        var le = go.AddComponent<LayoutElement>();
+        le.preferredWidth = w; le.preferredHeight = h; le.minWidth = w; le.minHeight = h;
+    }
+
+    static KillRow MakeKillRow(Transform parent, int i)
+    {
+        var row = AutoRow(parent, "KillRow" + i, Spr["killFeedRow"], 10, 10, 6, 6, 8, TextAnchor.MiddleCenter);
+        var cg = row.gameObject.AddComponent<CanvasGroup>(); cg.blocksRaycasts = false;
+        var killer = T(row.transform, "Killer", "", 13, TxPrimary, false, true, 0, TextAlignmentOptions.MidlineLeft);
+        var icon = Pic(row.transform, "Icon", Spr["icon-kill-crosshair"], C(TxSecondary), "TL", 0, 0, 14, 14);
+        Fixed(icon.gameObject, 14, 14);
+        var victim = T(row.transform, "Victim", "", 13, TxPrimary, false, true, 0, TextAlignmentOptions.MidlineLeft);
+        row.gameObject.SetActive(false);
+        return new KillRow { root = row.gameObject, bg = row, killer = killer, victim = victim, icon = icon };
+    }
+
     static GameObject BuildMatch(Transform cv, MatchView match)
     {
         var holder = Stretch("MatchPanel", cv);              // always active: carries Hud + NetworkPanel
@@ -359,82 +393,139 @@ public static class NeonArenaSceneSetup
         var edge = Pic(ct, "StormEdge", Spr["stormVignette"], C(Red + "@0"), "S", 0, 0, 0, 0);
         hud.stormEdge = edge;
 
-        // audio buttons, top-left (under the room panel position)
+        // room panel, top-left: ROOM  K7QX | 6 / 8 players
+        var room = AutoRow(ct, "RoomPanel", Spr["panelHud"], 14, 14, 10, 10, 10, TextAnchor.MiddleLeft);
+        Pos(room.gameObject, "TL", 24, 20, 10, 10);
+        T(room.transform, "RoomLabel", "ROOM", 13, TxMuted, true, false, 0, TextAlignmentOptions.MidlineLeft);
+        hud.roomCodeText = T(room.transform, "RoomCode", "----", 15, TxPrimary, true, true, 2, TextAlignmentOptions.MidlineLeft);
+        var div = Pic(room.transform, "Divider", Spr["dot"], C(Edge + "@0.25"), "TL", 0, 0, 1, 16);
+        Fixed(div.gameObject, 1, 16);
+        hud.playersText = T(room.transform, "Players", "1 / 8 players", 13, TxSecondary, false, false, 0, TextAlignmentOptions.MidlineLeft);
+
+        // audio buttons (under the room panel) + quit
         AudioButton(ct, "HudMusicToggle", AudioToggleButton.Kind.Music, "TL", 24, 74);
         AudioButton(ct, "HudSfxToggle", AudioToggleButton.Kind.Sfx, "TL", 72, 74);
+        quitMatchBtn = Btn(ct, "QuitMatchButton", "buttonGhost10", "QUIT", 12, TxSecondary, false, false, 0, "TL", 120, 74, 64, 40);
 
-        // quit (leave the room), top-left next to the audio buttons
-        quitMatchBtn = Btn(ct, "QuitMatchButton", "buttonGhost10", "QUIT", 12, TxSecondary, false, false, 0, "TL", 120, 74, 64, 36);
-
-        // timer + score, top centre
-        hud.timerText = T(ct, "Timer", "5:00", 34, TxPrimary, true, true, 0, TextAlignmentOptions.Center, "timer");
+        // timer + mode line, top centre
+        hud.timerText = T(ct, "Timer", "05:00", 34, TxPrimary, true, true, 0, TextAlignmentOptions.Center, "timer");
         Pos(hud.timerText.gameObject, "TC", 0, 16, 200, 42);
-        hud.scoreText = T(ct, "Score", "0", 14, TxSecondary, true, false, 0, TextAlignmentOptions.Center);
-        Pos(hud.scoreText.gameObject, "TC", 0, 60, 520, 20);
+        hud.modeText = T(ct, "ModeLine", "", 12, TxMuted, false, false, 2, TextAlignmentOptions.Center);
+        Pos(hud.modeText.gameObject, "TC", 0, 62, 560, 18);
 
-        // streak banner + countdown
+        // streak banner (+ sub line) and countdown
         hud.bannerText = T(ct, "Banner", "", 28, Yellow, false, true, 6, TextAlignmentOptions.Center, "streakTitle");
-        Pos(hud.bannerText.gameObject, "TC", 0, 92, 400, 40);
+        Pos(hud.bannerText.gameObject, "TC", 0, 92, 400, 36);
+        hud.bannerSubText = T(ct, "BannerSub", "", 12, YellowText, true, false, 0, TextAlignmentOptions.Center);
+        Pos(hud.bannerSubText.gameObject, "TC", 0, 130, 400, 18);
         hud.countdownText = T(ct, "Countdown", "3", 120, TxPrimary, true, true, 0, TextAlignmentOptions.Center, "timer");
         Pos(hud.countdownText.gameObject, "C", 0, 0, 400, 160);
 
-        // kill feed, top-right (single text, newest at the bottom)
-        hud.killFeedText = T(ct, "KillFeed", "", 13, TxPrimary, false, true, 0, TextAlignmentOptions.TopRight);
-        Pos(hud.killFeedText.gameObject, "TR", 24, 20, 280, 120);
+        // kill feed, top-right: one rounded row per kill, newest at the bottom, the oldest dimmer
+        var feed = Obj("KillFeed", ct);
+        Pos(feed, "TR", 24, 20, 280, 124);
+        var fv = feed.AddComponent<VerticalLayoutGroup>();
+        fv.spacing = 6; fv.childAlignment = TextAnchor.UpperRight;
+        fv.childControlWidth = false; fv.childControlHeight = false; fv.childForceExpandWidth = false; fv.childForceExpandHeight = false;
+        hud.killRows = new KillRow[4];
+        for (int i = 0; i < 4; i++) hud.killRows[i] = MakeKillRow(feed.transform, i);
+        hud.feedSprite = Spr["killFeedRow"]; hud.feedOldestSprite = Spr["killFeedRowOldest"];
 
-        // leaderboard (held with Tab)
-        var sb = Pic(ct, "Scoreboard", Spr["panelHud"], Color.white, "TR", 24, 150, 260, 280);
-        hud.scoreboardPanel = sb.gameObject;
-        var sbt = T(sb.transform, "Text", "", 14, TxPrimary, false, false, 0, TextAlignmentOptions.TopLeft);
-        Pos(sbt.gameObject, "S", 14, 12, 0, 0);
-        SetStretch(sbt.rectTransform, 14, 12, 14, 12);
-        hud.scoreboardText = sbt;
-        sb.gameObject.SetActive(false);
+        // leaderboard, top-right under the feed: rank + name (player colour) and score
+        var lb = Pic(ct, "Leaderboard", Spr["panelHud"], Color.white, "TR", 24, 150, 200, 172);
+        hud.leaderPanel = lb.gameObject;
+        var lt = T(lb.transform, "Title", "LEADERBOARD", 11, TxMuted, false, false, 2, TextAlignmentOptions.MidlineLeft);
+        Pos(lt.gameObject, "TL", 14, 12, 172, 14);
+        hud.leaderRows = new LeaderRow[5];
+        for (int i = 0; i < 5; i++)
+        {
+            var rr = Obj("Row" + i, lb.transform);
+            Pos(rr, "TL", 14, 34 + i * 26, 172, 20);
+            var nm = T(rr.transform, "Name", "", 14, TxPrimary, false, false, 0, TextAlignmentOptions.MidlineLeft);
+            Pos(nm.gameObject, "S", 0, 0, 0, 0);
+            var sc = T(rr.transform, "Score", "", 14, TxPrimary, true, false, 0, TextAlignmentOptions.MidlineRight);
+            Pos(sc.gameObject, "S", 0, 0, 0, 0);
+            hud.leaderRows[i] = new LeaderRow { root = rr, name = nm, score = sc };
+            rr.SetActive(false);
+        }
 
-        // small connection readout (ping / jitter / loss / tick), bottom-right
+        // small connection readout (ping / jitter / loss / tick), bottom-right; hidden while the full panel is open
         var netHud = holder.AddComponent<NetHud>();
         netHud.label = T(ct, "NetHud", "", 11, TxSecondary, true, false, 0, TextAlignmentOptions.BottomRight);
         netHud.label.richText = false;
         netHud.label.raycastTarget = false;
+        netHud.panel = netPanel;
         Pos(netHud.label.gameObject, "BR", 16, 10, 360, 16);
 
-        hud.powerText = T(ct, "PowerText", "", 13, Yellow, true, false, 0, TextAlignmentOptions.BottomLeft);
-        Pos(hud.powerText.gameObject, "BL", 24, 146, 420, 44);
-
-        // player status, bottom-left
-        var ps = Pic(ct, "PlayerStatus", Spr["panelHud"], Color.white, "BL", 24, 20, 300, 116);
-        var hl = T(ps.transform, "HealthLabel", "HEALTH", 13, TxMuted, false, false, 0, TextAlignmentOptions.MidlineLeft);
+        // player status, bottom-left: HULL 72 / 100, bar, PULSE 18 / 24   DASH READY
+        var ps = Pic(ct, "PlayerStatus", Spr["panelHud"], Color.white, "BL", 24, 20, 300, 90);
+        var hl = T(ps.transform, "HullLabel", "HULL", 13, TxMuted, false, false, 0, TextAlignmentOptions.MidlineLeft);
         Pos(hl.gameObject, "TL", 16, 14, 120, 16);
-        hud.healthText = T(ps.transform, "HealthText", "100", 13, TxPrimary, true, false, 0, TextAlignmentOptions.MidlineRight);
+        hud.healthText = T(ps.transform, "HullText", "100 / 100", 13, TxPrimary, true, false, 0, TextAlignmentOptions.MidlineRight);
         Pos(hud.healthText.gameObject, "TL", 164, 14, 120, 16);
-        hud.healthBar = FillSlider(ps.transform, "HealthBar", "healthTrack", "healthFill", C(Cyan), "TL", 16, 38, 268, 8, true);
-        var al = T(ps.transform, "AmmoLabel", "AMMO", 13, TxMuted, false, false, 0, TextAlignmentOptions.MidlineLeft);
-        Pos(al.gameObject, "TL", 16, 58, 120, 16);
-        hud.ammoText = T(ps.transform, "AmmoText", "24", 13, TxPrimary, true, false, 0, TextAlignmentOptions.MidlineRight);
-        Pos(hud.ammoText.gameObject, "TL", 164, 58, 120, 16);
-        var dl = T(ps.transform, "DashLabel", "DASH", 13, TxMuted, false, false, 0, TextAlignmentOptions.MidlineLeft);
-        Pos(dl.gameObject, "TL", 16, 84, 80, 16);
-        Pic(ps.transform, "DashTrack", Spr["miniTrack"], Color.white, "TL", 100, 89, 184, 6);
-        var dash = Pic(ps.transform, "DashBar", Spr["healthFill"], C(Lime), "TL", 100, 89, 184, 6);
-        dash.type = Image.Type.Filled; dash.fillMethod = Image.FillMethod.Horizontal; dash.fillAmount = 1f;
-        hud.dashBar = dash;
+        hud.healthBar = FillSlider(ps.transform, "HealthBar", "healthTrack", "healthFill", C(Cyan), "TL", 16, 40, 268, 8, true);
+        var stat = Obj("StatRow", ps.transform);
+        Pos(stat, "TL", 16, 58, 268, 18);
+        var sh = stat.AddComponent<HorizontalLayoutGroup>();
+        sh.spacing = 6; sh.childAlignment = TextAnchor.MiddleLeft;
+        sh.childControlWidth = true; sh.childControlHeight = true; sh.childForceExpandWidth = false; sh.childForceExpandHeight = false;
+        T(stat.transform, "PulseLabel", "PULSE", 13, TxMuted, false, false, 0, TextAlignmentOptions.MidlineLeft);
+        hud.ammoText = T(stat.transform, "PulseText", "24 / 24", 13, TxPrimary, true, false, 0, TextAlignmentOptions.MidlineLeft);
+        var gap = Obj("Gap", stat.transform); Fixed(gap, 10, 1);
+        T(stat.transform, "DashLabel", "DASH", 13, TxMuted, false, false, 0, TextAlignmentOptions.MidlineLeft);
+        hud.dashText = T(stat.transform, "DashText", "READY", 13, Lime, true, false, 0, TextAlignmentOptions.MidlineLeft);
+
+        // chips, bottom centre: active power-up and the storm countdown
+        var chips = Obj("Chips", ct);
+        Pos(chips, "BC", 0, 20, 560, 40);
+        var cv2 = chips.AddComponent<HorizontalLayoutGroup>();
+        cv2.spacing = 12; cv2.childAlignment = TextAnchor.LowerCenter;
+        cv2.childControlWidth = false; cv2.childControlHeight = false; cv2.childForceExpandWidth = false; cv2.childForceExpandHeight = false;
+        var pc = AutoRow(chips.transform, "PowerChip", Spr["chipShield"], 12, 12, 8, 8, 8, TextAnchor.MiddleCenter);
+        var pic = Pic(pc.transform, "Icon", Spr["pickup-shield"], C(CyanPale), "TL", 0, 0, 16, 16);
+        Fixed(pic.gameObject, 16, 16);
+        hud.powerChipText = T(pc.transform, "Text", "SHIELD", 12, CyanPale, true, false, 0, TextAlignmentOptions.MidlineLeft);
+        hud.powerChip = pc.gameObject; pc.gameObject.SetActive(false);
+        var sc2 = AutoRow(chips.transform, "StormChip", Spr["chipStorm"], 12, 12, 8, 8, 8, TextAnchor.MiddleCenter);
+        hud.stormChipText = T(sc2.transform, "Text", "STORM", 12, TxError, true, false, 0, TextAlignmentOptions.MidlineLeft);
+        hud.stormChip = sc2.gameObject; sc2.gameObject.SetActive(false);
 
         // network panel (F3)
-        var np = Pic(ct, "NetworkPanelUI", Spr["panelNetwork"], Color.white, "BR", 24, 20, 330, 296);
+        var np = Pic(ct, "NetworkPanelUI", Spr["panelNetwork"], Color.white, "BR", 24, 20, 330, 218);
         netPanel.panel = np.gameObject;
         var nt = T(np.transform, "Title", "NETWORK", 11, Cyan, true, false, 2, TextAlignmentOptions.MidlineLeft);
-        Pos(nt.gameObject, "TL", 16, 14, 200, 14);
-        netPanel.statsText = T(np.transform, "Stats", "", 11, TxMuted, true, false, 0, TextAlignmentOptions.TopLeft);
-        Pos(netPanel.statsText.gameObject, "TL", 16, 34, 298, 76);
+        Pos(nt.gameObject, "TL", 16, 14, 160, 14);
+        netPanel.sideText = T(np.transform, "Side", "ws . F3", 11, TxMuted, true, false, 0, TextAlignmentOptions.MidlineRight);
+        Pos(netPanel.sideText.gameObject, "TR", 16, 14, 120, 14);
+        netPanel.serverText = T(np.transform, "Server", "", 11, TxMuted, true, false, 0, TextAlignmentOptions.MidlineLeft);
+        Pos(netPanel.serverText.gameObject, "TL", 16, 34, 298, 14);
+        netPanel.youText = T(np.transform, "You", "", 11, TxMuted, true, false, 0, TextAlignmentOptions.MidlineLeft);
+        Pos(netPanel.youText.gameObject, "TL", 16, 50, 298, 14);
+        string[] sl = { "PING", "JITTER", "TICK", "DOWN" };
+        var sv = new TMP_Text[4];
+        for (int i = 0; i < 4; i++)
+        {
+            float x = 16 + i * 76.5f;
+            var l = T(np.transform, sl[i] + "Label", sl[i], 10, TxMuted, true, false, 0, TextAlignmentOptions.MidlineLeft);
+            Pos(l.gameObject, "TL", x, 74, 70, 12);
+            sv[i] = T(np.transform, sl[i] + "Value", "--", 16, TxPrimary, true, false, 0, TextAlignmentOptions.MidlineLeft);
+            Pos(sv[i].gameObject, "TL", x, 88, 74, 22);
+        }
+        netPanel.pingValue = sv[0]; netPanel.jitterValue = sv[1]; netPanel.tickValue = sv[2]; netPanel.downValue = sv[3];
+        netPanel.extraText = T(np.transform, "Extra", "", 10, TxMuted, true, false, 0, TextAlignmentOptions.MidlineLeft);
+        Pos(netPanel.extraText.gameObject, "TL", 16, 114, 298, 14);
         var raw = new GameObject("PingGraph", typeof(RectTransform), typeof(RawImage));
         raw.transform.SetParent(np.transform, false);
-        Pos(raw, "TL", 16, 114, 298, 34);
+        Pos(raw, "TL", 16, 132, 298, 34);
         netPanel.graph = raw.GetComponent<RawImage>();
-        netPanel.predictionToggle = NetToggle(np.transform, "PredictionToggle", "Prediction", "TL", 16, 156, 140, 24, true);
-        netPanel.ghostToggle = NetToggle(np.transform, "GhostToggle", "Server ghost", "TL", 166, 156, 148, 24, false);
-        netPanel.interpDelaySlider = NetSlider(np.transform, "Interp", 194, out netPanel.interpLabel);
-        netPanel.lagSlider = NetSlider(np.transform, "Lag", 224, out netPanel.lagLabel);
-        netPanel.jitterSlider = NetSlider(np.transform, "Jitter", 254, out netPanel.jitterLabel);
+        netPanel.predictionButton = Btn(np.transform, "PredictionButton", "netBtnOn", "Prediction ON", 11, CyanPale, true, false, 0, "TL", 16, 176, 104, 26);
+        netPanel.predictionLabel = netPanel.predictionButton.GetComponentInChildren<TMP_Text>();
+        netPanel.predictionImage = netPanel.predictionButton.GetComponent<Image>();
+        netPanel.spriteOn = Spr["netBtnOn"]; netPanel.spriteOff = Spr["netBtnOff"];
+        netPanel.interpButton = Btn(np.transform, "InterpButton", "netBtnOn", "Interp 100ms", 11, CyanPale, true, false, 0, "TL", 125, 176, 92, 26);
+        netPanel.interpLabel = netPanel.interpButton.GetComponentInChildren<TMP_Text>();
+        netPanel.lagButton = Btn(np.transform, "LagButton", "netBtnLag", "Lag sim +0ms", 11, OrangeText, true, false, 0, "TL", 222, 176, 92, 26);
+        netPanel.lagLabel = netPanel.lagButton.GetComponentInChildren<TMP_Text>();
         np.gameObject.SetActive(false);
         return content;
     }
@@ -1270,6 +1361,8 @@ public static class NeonArenaSceneSetup
         Chrome("killFeedRow", 8, Panel + "@0.8", null, 0);
         Chrome("killFeedRowOldest", 8, Panel + "@0.6", null, 0);
         Chrome("chip", 8, Panel + "@0.8", Edge + "@0.2", 1);
+        Chrome("chipShield", 8, Panel + "@0.8", Cyan + "@0.6", 1);
+        Chrome("chipStorm", 8, Panel + "@0.8", Red + "@0.7", 1);
         Chrome("netBtnOff", 6, "#000000@0", Edge + "@0.3", 1);
         Chrome("netBtnOn", 6, Cyan + "@0.12", Cyan, 1);
         Chrome("netBtnLag", 6, Orange + "@0.1", Orange + "@0.7", 1);
