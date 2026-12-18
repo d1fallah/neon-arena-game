@@ -44,6 +44,8 @@ namespace NeonArena.Audio
 
         void Apply()
         {
+            // Mute the source itself as well, so the music button works even when the mixer is not assigned.
+            if (musicSource != null) musicSource.mute = !MusicOn;
             if (mixer == null) return;
             mixer.SetFloat("MusicVolume", MusicOn ? 0f : -80f);
             mixer.SetFloat("SFXVolume", SfxOn ? 0f : -80f);
@@ -63,6 +65,7 @@ namespace NeonArena.Audio
             started = true;
             musicSource.outputAudioMixerGroup = musicGroup;
             musicSource.loop = true;
+            musicSource.mute = !MusicOn;
             musicSource.clip = clip;
             musicSource.Play();
         }

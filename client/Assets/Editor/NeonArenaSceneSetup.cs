@@ -274,17 +274,21 @@ public static class NeonArenaSceneSetup
         Pos(lobby.copyFeedback.gameObject, "TL", 24, 236, 332, 16);
 
         // settings card
-        var set = Pic(content.transform, "SettingsCard", Spr["panelLobby"], Color.white, "TL", 56, 388, 380, 176);
+        var set = Pic(content.transform, "SettingsCard", Spr["panelLobby"], Color.white, "TL", 56, 388, 380, 230);
         var sl = T(set.transform, "Label", "MATCH SETTINGS", 12, TxMuted, false, false, 2, TextAlignmentOptions.MidlineLeft);
         Pos(sl.gameObject, "TL", 24, 20, 300, 14);
-        var dd = Dropdown(set.transform, "ModeDropdown", "TL", 24, 42, 332, 36);
-        dd.ClearOptions();
-        dd.AddOptions(new List<string> { "Free-for-all", "Teams", "King of the Hill", "Lag Roulette" });
-        dd.value = 0;
-        lobby.modeDropdown = dd;
-        SettingRow(set.transform, "Map", "Grid Core", 92);
-        SettingRow(set.transform, "Win at", "20 eliminations", 114);
-        SettingRow(set.transform, "Extras", "Power-ups · Shrinking storm", 136);
+        SettingRow(set.transform, "Map", "Grid Core", 42);
+        SettingRow(set.transform, "Win at", "20 eliminations", 64);
+        SettingRow(set.transform, "Extras", "Power-ups \u00b7 Shrinking storm", 86);
+        string[] chipNames = { "Free-for-all", "Teams", "King of the Hill", "Lag Roulette" };
+        lobby.modeChips = new Button[4];
+        for (int i = 0; i < 4; i++)
+        {
+            lobby.modeChips[i] = Btn(set.transform, "Mode" + i, i == 3 ? "modeChipLag" : "modeChip", chipNames[i], 13, TxSecondary, false, false, 0,
+                                     "TL", 24 + (i % 2) * 174, 124 + (i / 2) * 44, 158, 36);
+        }
+        lobby.chipNormal = Spr["modeChip"]; lobby.chipSelected = Spr["modeChipSelected"]; lobby.chipLag = Spr["modeChipLag"];
+        lobby.hostRowSprite = Spr["rowHost"];
 
         // players panel
         var pl = Pic(content.transform, "PlayersPanel", Spr["panelLobby"], Color.white, "TL", 464, 104, 760, 494);
@@ -304,15 +308,28 @@ public static class NeonArenaSceneSetup
         vlg.spacing = 10; vlg.childAlignment = TextAnchor.UpperLeft;
         lobby.listRoot = list.transform;
         lobby.rowPrefab = rowPrefab;
+        lobby.countText = T(pl.transform, "Count", "0 / 8", 13, TxSecondary, true, false, 0, TextAlignmentOptions.MidlineRight);
+        Pos(lobby.countText.gameObject, "TR", 24, 22, 240, 16);
+        var empty = Pic(pl.transform, "EmptySlot", Spr["modeChip"], new Color(1, 1, 1, 0.6f), "TL", 24, 428, 712, 38);
+        lobby.emptySlotRow = empty.gameObject;
+        lobby.emptySlotText = T(empty.transform, "Text", "Waiting for players", 13, TxMuted, false, false, 0, TextAlignmentOptions.MidlineLeft);
+        Pos(lobby.emptySlotText.gameObject, "S", 0, 0, 0, 0);
+        SetStretch(lobby.emptySlotText.rectTransform, 14, 0, 14, 0);
+        var note = T(pl.transform, "IpNote", "The server reads each IP when the WebSocket opens. On a LAN they show in full; online they are masked.", 11, TxMuted, false, false, 0, TextAlignmentOptions.MidlineLeft);
+        Pos(note.gameObject, "TL", 24, 468, 712, 16);
+        lobby.connText = T(content.transform, "ConnText", "", 13, TxSecondary, true, false, 0, TextAlignmentOptions.MidlineRight);
+        Pos(lobby.connText.gameObject, "TR", 160, 48, 640, 20);
 
         // footer
         lobby.statusText = T(content.transform, "Status", "", 13, TxSecondary, true, false, 0, TextAlignmentOptions.MidlineLeft);
         lobby.statusText.textWrappingMode = TextWrappingModes.Normal;
-        Pos(lobby.statusText.gameObject, "BL", 56, 54, 620, 22);
+        Pos(lobby.statusText.gameObject, "BL", 220, 44, 200, 44);
+        lobby.hintText = T(content.transform, "Hint", "Match starts when everyone is ready", 14, TxSecondary, false, false, 0, TextAlignmentOptions.MidlineRight);
+        Pos(lobby.hintText.gameObject, "BR", 520, 54, 330, 22);
         lobby.startButton = Btn(content.transform, "StartButton", "startButton", "START", 18, TxOnAccent, false, true, 3, "BR", 56, 40, 250, 54);
         GlowBehind((RectTransform)lobby.startButton.transform, "glowStart", C(Cyan + "@0.55"), 28, 0);
         lobby.readyButton = Btn(content.transform, "ReadyButton", "qrButton10", "READY", 16, TxSecondary, false, false, 0, "BR", 324, 40, 170, 54);
-        lobby.quitLobbyButton = Btn(content.transform, "QuitButton", "buttonGhost10", "QUIT", 16, TxSecondary, false, false, 0, "BL", 56, 40, 130, 54);
+        lobby.quitLobbyButton = Btn(content.transform, "QuitButton", "buttonGhost10", "Leave room", 15, TxSecondary, false, false, 0, "BL", 56, 40, 150, 54);
         return content;
     }
 

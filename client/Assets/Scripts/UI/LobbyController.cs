@@ -33,10 +33,22 @@ namespace NeonArena.UI
         [Header("Controls")]
         public Button readyButton, startButton;
         public Button quitLobbyButton, quitMatchButton;   // leave the room and go back to the join popup
-        public TMP_Dropdown modeDropdown;      // options: ffa, teams, koth, lag_roulette (values must match the server's mode names)
+        public Button[] modeChips;             // 4 buttons in the order of 'modes' (ffa, teams, koth, lag_roulette)
+        public Sprite chipNormal, chipSelected, chipLag;
+        public TMP_Text connText, countText, hintText;   // header connection line, "6 / 8 . 4 ready", footer hint
+        public GameObject emptySlotRow;        // "Waiting for players" row (optional)
+        public TMP_Text emptySlotText;
+        public Button leaveButton;
 
         string[] modes = { "ffa", "teams", "koth", "lag_roulette" };
         bool ready;
+        int modeIndex;
+        static readonly Color[] palette =
+        {
+            new Color32(0x22,0xd3,0xee,255), new Color32(0xf4,0x72,0xb6,255), new Color32(0xa3,0xe6,0x35,255),
+            new Color32(0xfb,0x92,0x3c,255), new Color32(0xa7,0x8b,0xfa,255), new Color32(0xe6,0xe9,0xf5,255),
+            new Color32(0xfa,0xcc,0x15,255), new Color32(0x2d,0xd4,0xbf,255),
+        };
         string pendingRoom, pendingName;
         string currentRoom;
         bool isHost;
@@ -72,7 +84,14 @@ namespace NeonArena.UI
             if (quitLobbyButton != null) quitLobbyButton.onClick.AddListener(Quit);
             if (quitMatchButton != null) quitMatchButton.onClick.AddListener(Quit);
             if (shareButton != null) shareButton.onClick.AddListener(() => ClipboardBridge.Share("Neon Arena", "Join my room " + currentRoom, Invite()));
-            modeDropdown.onValueChanged.AddListener(i => { if (isHost) net.SetMode(modes[Mathf.Clamp(i, 0, modes.Length - 1)]); });
+            for (int i = 0; modeChips != null && i < modeChips.Length; i++)
+            {
+                int idx = i;
+                modeChips[i].onClick.AddListener(() => { Click(); if (isHost) { SetModeIndex(idx); net.SetMode(modes[idx]); } });
+            }
+            if (leaveButton != null) leaveButton.onClick.AddListener(Quit);
+            foreach (var t in new TMP_Text[] { connText, countText, hintText, emptySlotText }) if (t != null) t.richText = false;
+            SetModeIndex(0);
             lobbyPanel.SetActive(true); matchPanel.SetActive(false);
         }
 
@@ -100,7 +119,7 @@ namespace NeonArena.UI
             // After a reconnect the server rebinds our slot; nothing to send. First connection: create or join.
             if (!string.IsNullOrEmpty(pendingName))
             {
-                if (pendingRoom == null) net.CreateRoom(pendingName, modes[modeDropdown.value]);
+                if (pendingRoom == null) net.CreateRoom(pendingName, modes[modeIndex]);
                 else net.JoinRoom(pendingRoom, pendingName);
                 pendingName = null;
             }
@@ -140,23 +159,77 @@ namespace NeonArena.UI
             isHost = false;
             foreach (var p in l.players) if (p.pid == net.MyPid && p.host) isHost = true;
             startButton.gameObject.SetActive(isHost);
-            modeDropdown.interactable = isHost;
-            for (int i = 0; i < modes.Length; i++) if (modes[i] == l.mode && modeDropdown.value != i) modeDropdown.SetValueWithoutNotify(i);
+            for (int i = 0; modeChips != null && i < modeChips.Length; i++) modeChips[i].interactable = isHost;
+            for (int i = 0; i < modes.Length; i++) if (modes[i] == l.mode) SetModeIndex(i);
 
             for (int i = listRoot.childCount - 1; i >= 0; i--) Destroy(listRoot.GetChild(i).gameObject);
+            int readyCount = 0, slot = 1;
             foreach (var p in l.players)
             {
+                bool me = p.pid == net.MyPid;
+                if (p.ready) readyCount++;
+                Color col = me ? palette[0] : palette[slot++ % palette.Length];
                 var row = Instantiate(rowPrefab, listRoot);
                 var cells = row.GetComponentsInChildren<TMP_Text>();
                 foreach (var c in cells) c.richText = false; // names are plain text, never markup
+                var icon = row.transform.Find("ShipIcon");
+                if (icon != null) icon.GetComponent<Image>().color = col;
+                if (p.host && me && hostRowSprite != null) row.GetComponent<Image>().sprite = hostRowSprite;
                 if (cells.Length >= 4)
                 {
-                    cells[0].text = (p.host ? "* " : "") + p.name + (p.pid == net.MyPid ? " (you)" : "");
+                    cells[0].text = p.name + (p.host ? "  - host" : "") + (me ? "  (you)" : "");
+                    cells[0].color = col;
                     cells[1].text = p.ip;                       // the server already masks it online
-                    cells[2].text = p.connected ? p.ping + " ms" : "rejoining...";
-                    cells[3].text = p.ready ? "READY" : "...";
+                    if (!p.connected) { cells[2].text = "rejoining..."; cells[2].color = muted; }
+                    else
+                    {
+                        cells[2].text = p.ping + " ms";
+                        cells[2].color = p.ping < 80 ? lime : p.ping < 150 ? amber : rose;
+                    }
+                    cells[3].text = p.ready ? "READY" : "Not ready";
+                    cells[3].color = p.ready ? lime : muted;
+                    cells[3].fontStyle = p.ready ? FontStyles.Bold : FontStyles.Normal;
                 }
             }
+            int max = 8;
+            if (countText != null) countText.text = l.players.Length + " / " + max + "  .  " + readyCount + " ready";
+            if (emptySlotRow != null)
+            {
+                emptySlotRow.SetActive(l.players.Length < max);
+                emptySlotRow.transform.SetAsLastSibling();
+                if (emptySlotText != null) emptySlotText.text = "Waiting for players  .  " + (max - l.players.Length) + " open slots";
+            }
+            if (hintText != null) hintText.text = isHost ? "Match starts when everyone is ready" : "Waiting for the host to start";
+        }
+
+        public Sprite hostRowSprite;
+        static readonly Color lime = new Color32(0xa3,0xe6,0x35,255), amber = new Color32(0xfa,0xcc,0x15,255),
+                              rose = new Color32(0xfb,0x71,0x85,255), muted = new Color32(0x8b,0x93,0xb8,255);
+
+        void SetModeIndex(int i)
+        {
+            modeIndex = Mathf.Clamp(i, 0, modes.Length - 1);
+            for (int k = 0; modeChips != null && k < modeChips.Length; k++)
+            {
+                bool sel = k == modeIndex, lag = k == 3;
+                var img = modeChips[k].GetComponent<Image>();
+                var label = modeChips[k].GetComponentInChildren<TMP_Text>();
+                if (img != null) img.sprite = lag ? chipLag : sel ? chipSelected : chipNormal;
+                if (label != null)
+                {
+                    label.fontStyle = sel ? FontStyles.Bold : FontStyles.Normal;
+                    label.color = lag ? new Color32(0xfd,0xba,0x74,255) : sel ? new Color32(0xa5,0xf3,0xfc,255) : new Color32(0xaa,0xb2,0xd6,255);
+                }
+            }
+        }
+
+        void Update()
+        {
+            if (connText == null || net == null || !lobbyPanel.activeInHierarchy) return;
+            var st = net.Stats;
+            connText.text = net.IsOpen
+                ? "Connected  .  " + net.ServerWsUrl + "  .  " + (st.PingMs < 0 ? "--" : st.PingMs.ToString("0")) + " ms  .  " + st.TickHz.ToString("0") + " Hz"
+                : "Not connected";
         }
 
         void OnError(ErrorMsg e)

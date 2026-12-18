@@ -41,6 +41,7 @@ namespace NeonArena.Net
         public readonly LagSimulator LagIn = new LagSimulator();
 
         public string PageUrl { get; private set; }
+        public string ServerWsUrl { get; private set; }
         public string Token { get; private set; }
         public string MyId { get; private set; }
         public string MyIp { get; private set; }
@@ -94,6 +95,7 @@ namespace NeonArena.Net
         {
             string q = "proto=" + (binaryProtocol ? "binary" : "json") + "&delta=" + (deltaSnapshots ? "1" : "0");
             string url = UrlUtil.WsUrlFromPage(PageUrl, "/ws", q);
+            ServerWsUrl = url == null ? "" : (q != null && url.Contains("?") ? url.Substring(0, url.IndexOf('?')) : url);
             if (url == null) { Fail("bad_url", "Cannot build a WebSocket URL from '" + PageUrl + "'"); return; }
             decoder.Reset();
             LagIn.Clear(); LagOut.Clear();
