@@ -32,9 +32,9 @@ namespace NeonArena.UI
 
         [Header("Controls")]
         public Button readyButton, startButton;
-        public TMP_Dropdown modeDropdown;      // options: "ffa", "lag_roulette" (values must match the server's mode names)
+        public TMP_Dropdown modeDropdown;      // options: ffa, teams, koth, lag_roulette (values must match the server's mode names)
 
-        string[] modes = { "ffa", "lag_roulette" };
+        string[] modes = { "ffa", "teams", "koth", "lag_roulette" };
         bool ready;
         string pendingRoom, pendingName;
         string currentRoom;

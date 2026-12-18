@@ -101,7 +101,7 @@ namespace NeonArena.Audio
                 case EventKind.Hit: Play(Sfx.Hit, pos, !mine); break;
                 case EventKind.Kill: Play(Sfx.Explosion, pos, true); break;
                 case EventKind.Pickup:
-                    Play(e.A == 1 ? Sfx.PickupShield : e.A == 2 ? Sfx.PickupOverdrive : Sfx.PickupMine, pos, !mine);
+                    Play(e.A == 1 ? Sfx.PickupShield : e.A == 2 ? Sfx.PickupOverdrive : e.A == 4 ? Sfx.MineArmed : Sfx.PickupMine, pos, !mine);
                     break;
                 case EventKind.Streak: Play(e.A >= 4 ? Sfx.Rampage : e.A == 3 ? Sfx.Triple : Sfx.Double, Vector3.zero, false); break;
                 case EventKind.StormWarning: Play(Sfx.StormWarning, Vector3.zero, false); break;

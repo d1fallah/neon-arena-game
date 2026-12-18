@@ -48,6 +48,11 @@ const (
 	maxQueued    = 64
 	bountyMinSc  = 3
 	maxBudget    = 8
+	lagBombMs    = 4000   // Lag Bomb: how long the victim is delayed
+	lagBombDelay = 200    // ms added each way
+	kothWin      = 60     // King of the Hill: points (seconds alone on the hill) to win
+	hillPeriodS  = 40     // seconds before the hill moves
+	lagBombFlag  = 0x8000 // set in the roulette event's A field when the lag comes from a Lag Bomb
 )
 
 var (
@@ -146,6 +151,11 @@ type match struct {
 	rouletteAt  int64
 	rouletteOff int64
 
+	team      [MaxPlayers]int // Teams mode: 0 or 1 per player slot
+	teamScore [2]int
+	hillAcc   [MaxPlayers]float64
+	bombOff   [MaxPlayers]int64 // Lag Bomb: when the victim's extra lag ends (0 = none)
+
 	events []proto.Event
 }
 
@@ -169,6 +179,7 @@ func (r *Room) beginCountdown(now time.Time) {
 		if p == nil {
 			continue
 		}
+		m.team[p.Pid] = i % 2 // alternate by slot order
 		sp := m.mp.Spawns[i%len(m.mp.Spawns)]
 		i++
 		p.sh = &ship{Body: Body{X: sp.X, Y: sp.Y}, alive: true, hp: maxHp, ammo: maxAmmo}
@@ -202,13 +213,18 @@ func (r *Room) endMatch(abort bool) {
 
 func (m *match) rules() proto.Rules {
 	r := m.r
+	win := r.cfg.WinScore
+	if r.mode == proto.ModeKoTH {
+		win = kothWin
+	}
 	return proto.Rules{
 		TickRate: r.cfg.TickRate, StepsPerSecond: StepsPerSec, ShipRadius: ShipR, MoveStep: MoveStep,
 		DashStep: DashStep, DashSteps: DashSteps, DashCooldownSteps: DashCdSteps,
 		BulletSpeed: bulletSpeed, BulletLife: bulletLife, BulletRadius: bulletR,
-		MaxHp: maxHp, MaxAmmo: maxAmmo, Damage: bulletDamage, WinScore: r.cfg.WinScore,
+		MaxHp: maxHp, MaxAmmo: maxAmmo, Damage: bulletDamage, WinScore: win,
 		TimeLimit: r.cfg.TimeLimitSec, RespawnMs: respawnMs,
 		StormCenterX: stormCx, StormCenterY: stormCy, StormStart: stormStartR, StormMin: stormMinR, InterpMs: 100,
+		HillPeriod: hillPeriodS,
 	}
 }
 
@@ -219,8 +235,8 @@ func (m *match) startFrame(p *Player) *proto.Frame {
 	}
 	return proto.JSONFrame(&proto.MatchStart{
 		Type: proto.TMatchStart, Mode: m.r.mode, Countdown: left, Pid: p.Pid,
-		Map:   proto.MapDef{W: m.mp.W, H: m.mp.H, Obstacles: m.mp.Obstacles, Spawns: m.mp.Spawns, Pickups: m.mp.Pickups},
-		Rules: m.rules(),
+		Map:   proto.MapDef{W: m.mp.W, H: m.mp.H, Obstacles: m.mp.Obstacles, Spawns: m.mp.Spawns, Pickups: m.mp.Pickups, Hills: m.mp.Hills},
+		Rules: m.rules(), Team: m.team[p.Pid], Teams: m.teamList(),
 	})
 }
 
@@ -390,12 +406,14 @@ func (m *match) play(now time.Time) {
 	m.stepPickups()
 	m.stepStorm()
 	m.stepRoulette()
+	m.stepLagBombs()
+	m.stepHill()
 	m.record()
 	if m.r.phase != proto.PhasePlaying {
 		return
 	}
 	if m.ms-m.playStart >= int64(m.r.cfg.TimeLimitSec)*1000 {
-		m.finish(m.bestPlayer(), "time")
+		m.finish(m.timeoutWinner(), "time")
 	}
 }
 
@@ -531,7 +549,7 @@ func (m *match) advanceBullet(b *bullet, dt float32, now uint32) bool {
 		}
 		for _, p := range m.ships() {
 			s := p.sh
-			if uint8(p.Pid) == b.owner || !s.alive {
+			if uint8(p.Pid) == b.owner || !s.alive || m.sameTeam(int(b.owner), p.Pid) {
 				continue
 			}
 			x, y, alive := s.X, s.Y, true
@@ -617,14 +635,24 @@ func (m *match) kill(victim *Player, killerPid int, cause uint32, x, y float32) 
 			gain += lostBounty
 			m.emit(proto.Event{Kind: proto.EvBounty, Pid: uint8(victim.Pid), A: uint32(lostBounty), Target: uint8(killer.Pid)})
 		}
+		if m.isKoTH() {
+			gain = 0 // King of the Hill: only the hill scores
+		}
 		k.score = min(255, k.score+gain)
+		if m.isTeams() {
+			m.teamScore[m.team[killer.Pid]]++
+		}
 		ev.Pid, ev.B, ev.C = uint8(killer.Pid), uint32(k.streak), uint32(k.score)
 		m.emit(ev)
 		if k.streak >= 2 {
 			m.emit(proto.Event{Kind: proto.EvStreak, Pid: uint8(killer.Pid), A: uint32(k.streak)})
 		}
 		m.updateBounty()
-		if k.score >= m.r.cfg.WinScore {
+		if m.isTeams() {
+			if m.teamScore[m.team[killer.Pid]] >= m.r.cfg.WinScore {
+				m.finish(killer.Pid, "score")
+			}
+		} else if !m.isKoTH() && k.score >= m.r.cfg.WinScore {
 			m.finish(killer.Pid, "score")
 		}
 		return
@@ -635,6 +663,9 @@ func (m *match) kill(victim *Player, killerPid int, cause uint32, x, y float32) 
 
 // updateBounty puts the bounty on the sole leader once they have bountyMinSc points.
 func (m *match) updateBounty() {
+	if m.isTeams() || m.isKoTH() {
+		return // no bounty in team or hill play
+	}
 	best, second, bp := -1, -1, -1
 	for _, p := range m.ships() {
 		sc := p.sh.score
@@ -694,7 +725,7 @@ func (m *match) stepMines() {
 		trig := m.ms >= mn.expireAt
 		if mn.armed && !trig {
 			for _, p := range m.ships() {
-				if p.sh.alive && uint8(p.Pid) != mn.owner && dist2(p.sh.X, p.sh.Y, mn.x, mn.y) < mineTrigR*mineTrigR {
+				if p.sh.alive && uint8(p.Pid) != mn.owner && !m.sameTeam(int(mn.owner), p.Pid) && dist2(p.sh.X, p.sh.Y, mn.x, mn.y) < mineTrigR*mineTrigR {
 					trig = true
 					break
 				}
@@ -719,7 +750,8 @@ func (m *match) blast(mn *mine) {
 	}
 	for _, p := range m.ships() {
 		s := p.sh
-		if !s.alive || m.ms < s.spawnUntil || dist2(s.X, s.Y, mn.x, mn.y) > mineBlastR*mineBlastR {
+		if !s.alive || m.ms < s.spawnUntil || dist2(s.X, s.Y, mn.x, mn.y) > mineBlastR*mineBlastR ||
+			(uint8(p.Pid) != mn.owner && m.sameTeam(int(mn.owner), p.Pid)) {
 			continue
 		}
 		dmg := mineDamage
@@ -756,6 +788,12 @@ func (m *match) stepPickups() {
 				s.shieldHp, s.shieldUntil = shieldHP, m.ms+shieldMs
 			case PickOverdrive:
 				s.overUntil = m.ms + overdriveMs
+			case PickLagBomb:
+				t := m.nearestEnemy(p)
+				if t == nil {
+					continue // nobody to hit: keep the pickup
+				}
+				m.lagBomb(t)
 			case PickMine:
 				if s.hasMine {
 					continue
@@ -771,6 +809,9 @@ func (m *match) stepPickups() {
 }
 
 func (m *match) stepStorm() {
+	if m.isKoTH() {
+		return // the hill is the pressure in this mode
+	}
 	t := m.ms - m.playStart
 	if m.stormWarn < len(stormStarts) && t >= stormStarts[m.stormWarn]-stormWarnMs {
 		m.emit(proto.Event{Kind: proto.EvStormWarning, Ms: stormWarnMs})
@@ -840,6 +881,25 @@ func (m *match) stepRoulette() {
 
 // ---- end of match ------------------------------------------------------------
 
+// timeoutWinner picks the winner when the clock runs out: best player, or in Teams mode the top scorer of the leading team.
+func (m *match) timeoutWinner() int {
+	if !m.isTeams() {
+		return m.bestPlayer()
+	}
+	lt := m.leadingTeam()
+	if lt < 0 {
+		return -1
+	}
+	best := -1
+	var bs *ship
+	for _, p := range m.ships() {
+		if m.team[p.Pid] == lt && (bs == nil || p.sh.score > bs.score) {
+			best, bs = p.Pid, p.sh
+		}
+	}
+	return best
+}
+
 func (m *match) bestPlayer() int {
 	best := -1
 	var bs *ship
@@ -867,7 +927,7 @@ func (m *match) finish(winner int, reason string) {
 	var scores []proto.ScoreEntry
 	for _, p := range m.ships() {
 		s := p.sh
-		scores = append(scores, proto.ScoreEntry{Pid: p.Pid, Name: p.Name, Kills: s.kills, Deaths: s.deaths, Score: s.score})
+		scores = append(scores, proto.ScoreEntry{Pid: p.Pid, Name: p.Name, Kills: s.kills, Deaths: s.deaths, Score: s.score, Team: m.team[p.Pid]})
 	}
 	sort.SliceStable(scores, func(i, j int) bool {
 		if scores[i].Score != scores[j].Score {
@@ -881,7 +941,15 @@ func (m *match) finish(winner int, reason string) {
 	if scores == nil {
 		scores = []proto.ScoreEntry{}
 	}
-	r.broadcast(proto.JSONFrame(&proto.MatchEnd{Type: proto.TMatchEnd, Winner: winner, Reason: reason, Scores: scores}))
+	winnerTeam := -1
+	var teamScores []int
+	if m.isTeams() {
+		teamScores = []int{m.teamScore[0], m.teamScore[1]}
+		if winner != proto.NoPlayer {
+			winnerTeam = m.team[winner]
+		}
+	}
+	r.broadcast(proto.JSONFrame(&proto.MatchEnd{Type: proto.TMatchEnd, Winner: winner, WinnerTeam: winnerTeam, TeamScores: teamScores, Reason: reason, Scores: scores}))
 	r.broadcastList()
 }
 
@@ -971,4 +1039,109 @@ func (m *match) sendSnapshots() {
 		r.broadcast(proto.EventsFrame(m.tick, m.events))
 		m.events = m.events[:0]
 	}
+}
+
+// ---- modes: teams, king of the hill, lag bomb ---------------------------------
+
+func (m *match) isTeams() bool { return m.r.mode == proto.ModeTeams }
+func (m *match) isKoTH() bool  { return m.r.mode == proto.ModeKoTH }
+
+// sameTeam is true for two different-or-same players on one team in Teams mode (friendly fire is off).
+func (m *match) sameTeam(a, b int) bool {
+	return m.isTeams() && a >= 0 && b >= 0 && a < MaxPlayers && b < MaxPlayers && m.team[a] == m.team[b]
+}
+
+func (m *match) teamList() []proto.TeamEntry {
+	if !m.isTeams() {
+		return nil
+	}
+	var out []proto.TeamEntry
+	for _, p := range m.r.players {
+		if p != nil {
+			out = append(out, proto.TeamEntry{Pid: p.Pid, Team: m.team[p.Pid]})
+		}
+	}
+	return out
+}
+
+// activeHill is the hill in play now: the zone moves every hillPeriodS seconds. The client derives the same
+// index from the match clock (elapsed whole seconds / period), so no extra message is needed.
+func (m *match) activeHill() proto.Hill {
+	idx := int((m.ms-m.playStart)/1000/hillPeriodS) % len(m.mp.Hills)
+	return m.mp.Hills[idx]
+}
+
+// stepHill: the only living ship inside the zone earns 1 point per second; two or more contest it.
+func (m *match) stepHill() {
+	if !m.isKoTH() || len(m.mp.Hills) == 0 || m.r.phase != proto.PhasePlaying {
+		return
+	}
+	h := m.activeHill()
+	var who *Player
+	n := 0
+	for _, p := range m.ships() {
+		if p.sh.alive && dist2(p.sh.X, p.sh.Y, h.X, h.Y) <= h.R*h.R {
+			n++
+			who = p
+		}
+	}
+	if n != 1 {
+		return
+	}
+	m.hillAcc[who.Pid] += 1 / float64(m.r.cfg.TickRate)
+	if m.hillAcc[who.Pid] >= 1 {
+		m.hillAcc[who.Pid]--
+		who.sh.score++
+		m.updateBounty()
+		if who.sh.score >= kothWin {
+			m.finish(who.Pid, "score")
+		}
+	}
+}
+
+// nearestEnemy is the living, non-teammate ship closest to p that has no extra lag already.
+func (m *match) nearestEnemy(p *Player) *Player {
+	var best *Player
+	bd := float32(1e18)
+	for _, q := range m.ships() {
+		if q == p || !q.sh.alive || m.sameTeam(p.Pid, q.Pid) || q.Pid == m.roulettePid || m.bombOff[q.Pid] != 0 {
+			continue
+		}
+		if d := dist2(p.sh.X, p.sh.Y, q.sh.X, q.sh.Y); d < bd {
+			best, bd = q, d
+		}
+	}
+	return best
+}
+
+func (m *match) lagBomb(t *Player) {
+	t.Peer.SetLag(lagBombDelay * time.Millisecond)
+	m.bombOff[t.Pid] = m.ms + lagBombMs
+	m.emit(proto.Event{Kind: proto.EvRoulette, Pid: uint8(t.Pid), A: uint32(lagBombDelay | lagBombFlag)})
+}
+
+func (m *match) stepLagBombs() {
+	for pid := range m.bombOff {
+		if m.bombOff[pid] == 0 || m.ms < m.bombOff[pid] {
+			continue
+		}
+		m.bombOff[pid] = 0
+		if p := m.r.players[pid]; p != nil {
+			if pid != m.roulettePid {
+				p.Peer.SetLag(0)
+			}
+			m.emit(proto.Event{Kind: proto.EvRoulette, Pid: uint8(pid), A: lagBombFlag})
+		}
+	}
+}
+
+// bestTeamPlayer is the timeout winner in Teams mode: the top scorer of the leading team, -1 on a tie.
+func (m *match) leadingTeam() int {
+	switch {
+	case m.teamScore[0] > m.teamScore[1]:
+		return 0
+	case m.teamScore[1] > m.teamScore[0]:
+		return 1
+	}
+	return -1
 }

@@ -277,9 +277,14 @@ func runRoom(ctx context.Context, cfg *config, ri int, rb []*bot, sem chan struc
 	}
 }
 
-// every 4th room plays Lag Roulette so the mode is exercised under load
+// rooms rotate through all four modes so every mode is exercised under load
 func modeFor(ri int) string {
-	if ri%4 == 3 {
+	switch ri % 4 {
+	case 1:
+		return proto.ModeTeams
+	case 2:
+		return proto.ModeKoTH
+	case 3:
 		return proto.ModeLagRoulette
 	}
 	return proto.ModeFFA

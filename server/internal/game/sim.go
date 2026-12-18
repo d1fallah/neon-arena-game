@@ -39,6 +39,7 @@ type Map struct {
 	Obstacles []proto.Obstacle
 	Spawns    []proto.Spawn
 	Pickups   []proto.PickupDef
+	Hills     []proto.Hill
 }
 
 func dirOf(n uint8) (dx, dy float32) {
@@ -200,7 +201,9 @@ func GridCore() *Map {
 			{X: 450, Y: 450, Kind: PickShield},
 			{X: 1250, Y: 300, Kind: PickOverdrive},
 			{X: 800, Y: 250, Kind: PickMine},
+			{X: 1300, Y: 800, Kind: PickLagBomb},
 		},
+		Hills: []proto.Hill{{X: 1000, Y: 620, R: 100}, {X: 600, Y: 500, R: 100}, {X: 1150, Y: 250, R: 100}},
 	}
 }
 
@@ -209,4 +212,5 @@ const (
 	PickShield    = 1
 	PickOverdrive = 2
 	PickMine      = 3
+	PickLagBomb   = 4
 )

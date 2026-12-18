@@ -22,12 +22,20 @@ type PickupDef struct {
 	Kind int     `json:"kind"`
 }
 
+// Hill is a capture zone (King of the Hill).
+type Hill struct {
+	X float32 `json:"x"`
+	Y float32 `json:"y"`
+	R float32 `json:"r"`
+}
+
 type MapDef struct {
 	W         float32     `json:"w"`
 	H         float32     `json:"h"`
 	Obstacles []Obstacle  `json:"obstacles"`
 	Spawns    []Spawn     `json:"spawns"`
 	Pickups   []PickupDef `json:"pickups"`
+	Hills     []Hill      `json:"hills"` // King of the Hill zones; the active one rotates every Rules.HillPeriod s
 }
 
 // Rules are the numbers the client needs for prediction and rendering.
@@ -53,15 +61,23 @@ type Rules struct {
 	StormStart        float32 `json:"stormStart"`
 	StormMin          float32 `json:"stormMin"`
 	InterpMs          int     `json:"interpMs"`
+	HillPeriod        int     `json:"hillPeriod"` // seconds each hill stays active; active index = (elapsed s / period) % len(hills)
 }
 
 type MatchStart struct {
-	Type      string `json:"type"`
-	Mode      string `json:"mode"`
-	Countdown int    `json:"countdown"`
-	Pid       int    `json:"pid"`
-	Map       MapDef `json:"map"`
-	Rules     Rules  `json:"rules"`
+	Type      string      `json:"type"`
+	Mode      string      `json:"mode"`
+	Countdown int         `json:"countdown"`
+	Pid       int         `json:"pid"`
+	Map       MapDef      `json:"map"`
+	Rules     Rules       `json:"rules"`
+	Team      int         `json:"team"`  // this player's team in Teams mode (0 or 1), else 0
+	Teams     []TeamEntry `json:"teams"` // team of every player (Teams mode only)
+}
+
+type TeamEntry struct {
+	Pid  int `json:"pid"`
+	Team int `json:"team"`
 }
 
 type ScoreEntry struct {
@@ -70,11 +86,14 @@ type ScoreEntry struct {
 	Kills  int    `json:"kills"`
 	Deaths int    `json:"deaths"`
 	Score  int    `json:"score"`
+	Team   int    `json:"team"`
 }
 
 type MatchEnd struct {
-	Type   string       `json:"type"`
-	Winner int          `json:"winner"`
-	Reason string       `json:"reason"`
-	Scores []ScoreEntry `json:"scores"`
+	Type       string       `json:"type"`
+	Winner     int          `json:"winner"`
+	WinnerTeam int          `json:"winnerTeam"` // Teams mode: winning team, -1 for a draw or other modes
+	TeamScores []int        `json:"teamScores"`
+	Reason     string       `json:"reason"`
+	Scores     []ScoreEntry `json:"scores"`
 }

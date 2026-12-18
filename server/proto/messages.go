@@ -58,6 +58,8 @@ const (
 const (
 	ModeFFA         = "ffa"
 	ModeLagRoulette = "lag_roulette"
+	ModeTeams       = "teams"
+	ModeKoTH        = "koth"
 )
 
 // Room phases.

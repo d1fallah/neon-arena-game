@@ -151,10 +151,8 @@ func (r *Room) nowMs() uint32 { return r.clock() }
 // ValidMode reports whether the mode is playable, and the error code if not.
 func ValidMode(mode string) (ok bool, code string) {
 	switch mode {
-	case proto.ModeFFA, proto.ModeLagRoulette:
+	case proto.ModeFFA, proto.ModeLagRoulette, proto.ModeTeams, proto.ModeKoTH:
 		return true, ""
-	case "teams", "koth":
-		return false, proto.ErrModeUnsupported
 	}
 	return false, proto.ErrBadMessage
 }

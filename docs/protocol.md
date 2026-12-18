@@ -349,3 +349,29 @@ not the current server time.
 In mode `lag_roulette` every 20 s the server picks one random connected player and delays everything it sends to
 and accepts from them by `150 +- 30 ms` for 15 s, preserving order. An `event roulette` announces it. This is
 independent of the client's own lag simulator, which is purely local and applied by the client to both directions.
+
+## 11. Game modes, hills and the Lag Bomb
+
+`create_room` / `settings` accept `mode` = `ffa`, `teams`, `koth` or `lag_roulette`. Anything else is `bad_message`.
+All of this rides on JSON messages (`match_start`, `match_end`) and on the existing binary events; the binary
+snapshot layout did not change.
+
+| Mode | Rules |
+| ---- | ----- |
+| `ffa` | Every ship for itself. First to `rules.winScore` points; kills give 1 point plus the bounty. |
+| `teams` | Two teams (cyan = 0, pink = 1), assigned alternately by slot order. Friendly fire is off for bullets and mines (a player still hurts themself with their own mine). A kill scores 1 for the killer's team; first team to `winScore` kills wins, the clock decides otherwise. No bounty. |
+| `koth` | Standing alone inside the active hill earns 1 point per second; two or more ships contest it and nobody scores. Kills give no points. First to `rules.winScore` (60) wins. The storm is off. |
+| `lag_roulette` | As `ffa`, plus the server-side lag of section 10. |
+
+**match_start additions.** `map.hills`: `[{x,y,r}]`. `rules.hillPeriod`: seconds each hill stays active.
+`team`: this player's team and `teams`: `[{pid, team}]` for everyone (Teams mode only, otherwise `0` / empty).
+The active hill is never sent: both sides compute `index = (elapsedSeconds / hillPeriod) % len(hills)` with
+`elapsedSeconds = rules.timeLimit - snapshot.clock` (the server uses `(ms - playStart) / 1000`, the same whole seconds).
+
+**match_end additions.** `winnerTeam` (`-1` unless Teams mode; `-1` also means a draw), `teamScores` (`[team0, team1]`
+in Teams mode) and `team` on every score entry.
+
+**Lag Bomb.** A fourth pickup (`kind` 4, purple) on the map. Picking it up delays the nearest living enemy (never a
+teammate, never someone already delayed) by 200 ms each way for 4 s, in order, like Lag Roulette. The server reuses
+the `roulette` event: `a` carries the delay in ms with bit 15 (`0x8000`) set for a Lag Bomb; `a & 0x7fff == 0` means
+the lag ended. If nobody can be hit the pickup stays on the map.

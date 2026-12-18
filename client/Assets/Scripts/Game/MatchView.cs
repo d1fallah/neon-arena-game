@@ -30,6 +30,12 @@ namespace NeonArena.Game
         public Snapshot Latest { get; private set; }
         public bool InMatch { get; private set; }
         public bool ShowGhost;               // network panel toggle
+        public bool IsTeams { get { return Start != null && Start.mode == "teams"; } }
+        public bool IsKoTH { get { return Start != null && Start.mode == "koth"; } }
+        public int MyTeam { get { return Start != null ? Start.team : 0; } }
+        readonly Dictionary<int, int> teamOf = new Dictionary<int, int>();
+        public static Color TeamColor(int team) { return team == 0 ? new Color(0.13f, 0.83f, 0.93f) : new Color(1f, 0.3f, 0.7f); }
+        public int TeamOf(int pid) { int t; return IsTeams && teamOf.TryGetValue(pid, out t) ? t : -1; }
 
         public event Action<GameEvent> EventReceived;
         public event Action<Snapshot> SnapshotReceived;
@@ -87,6 +93,9 @@ namespace NeonArena.Game
         void HandleMatchStart(MatchStart m)
         {
             Start = m;
+            teamOf.Clear();
+            if (m.teams != null) foreach (var te in m.teams) teamOf[te.pid] = te.team;
+            TintLocalShip();
             Interp.Clear();
             Predictor.Map = SimMap.From(m);
             placed = false;
@@ -162,13 +171,15 @@ namespace NeonArena.Game
                     }
                 }
 
-            stormLine = NewLine("Storm", new Color(0.96f, 0.25f, 0.37f, 0.9f), 0.1f, true, 96);
+            if (!IsKoTH) stormLine = NewLine("Storm", new Color(0.96f, 0.25f, 0.37f, 0.9f), 0.1f, true, 96);
+            else stormLine = null;
+            hillLine = (IsKoTH && m.map.hills != null && m.map.hills.Length > 0) ? NewLine("Hill", Color.white, 0.12f, true, 96) : null;
 
             pickupObjs = new GameObject[m.map.pickups != null ? m.map.pickups.Length : 0];
             for (int i = 0; i < pickupObjs.Length; i++)
             {
                 var pk = m.map.pickups[i];
-                Color pc = pk.kind == 1 ? new Color(0.13f, 0.83f, 0.93f) : pk.kind == 2 ? new Color(1f, 0.6f, 0.1f) : new Color(1f, 0.3f, 0.7f);
+                Color pc = pk.kind == 1 ? new Color(0.13f, 0.83f, 0.93f) : pk.kind == 2 ? new Color(1f, 0.6f, 0.1f) : pk.kind == 4 ? new Color(0.7f, 0.45f, 1f) : new Color(1f, 0.3f, 0.7f);
                 var outer = NewLine("Pickup", pc, 0.06f, true, 6);   // hexagon
                 SetCircle(outer, pk.x, pk.y, 18f);
                 var inner = NewLine("PickupCore", pc, 0.04f, true, pk.kind == 1 ? 3 : pk.kind == 2 ? 4 : 5);
@@ -176,6 +187,42 @@ namespace NeonArena.Game
                 pickupObjs[i] = outer.gameObject;
                 inner.transform.SetParent(outer.transform, true);
             }
+        }
+
+        LineRenderer hillLine;
+
+        void TintLocalShip()
+        {
+            if (localShip == null) return;
+            var c = IsTeams ? TeamColor(MyTeam) : TeamColor(0);
+            foreach (var sr in localShip.GetComponentsInChildren<SpriteRenderer>(true)) sr.color = c;
+            var own = localShip.GetComponent<SpriteRenderer>();
+            if (own != null) own.color = c;
+        }
+
+        /// <summary>The hill in play is derived from the match clock, exactly like the server does (no message needed).</summary>
+        void UpdateHill()
+        {
+            if (hillLine == null || Latest == null || Start.map.hills == null || Start.map.hills.Length == 0) return;
+            int idx = 0;
+            if (Latest.Phase == Phase.Playing)
+            {
+                int elapsed = Mathf.Max(0, Start.rules.timeLimit - Latest.Clock);
+                idx = (elapsed / Mathf.Max(1, Start.rules.hillPeriod)) % Start.map.hills.Length;
+            }
+            var h = Start.map.hills[idx];
+            SetCircle(hillLine, h.x, h.y, h.r);
+            // who is inside? white = empty, cyan = me alone, pink = another player alone, red = contested
+            int inside = 0; bool me = false;
+            if (Predictor.Alive) { float dx = Predictor.X - h.x, dy = Predictor.Y - h.y; if (dx * dx + dy * dy <= h.r * h.r) { inside++; me = true; } }
+            foreach (var p in Latest.Players)
+            {
+                if ((p.Flags & Flags.Alive) == 0) continue;
+                float dx = p.WorldX - h.x, dy = p.WorldY - h.y;
+                if (dx * dx + dy * dy <= h.r * h.r) inside++;
+            }
+            Color c = inside == 0 ? new Color(1, 1, 1, 0.55f) : inside > 1 ? new Color(0.96f, 0.25f, 0.37f) : me ? new Color(0.13f, 0.83f, 0.93f) : new Color(1f, 0.3f, 0.7f);
+            hillLine.startColor = hillLine.endColor = c;
         }
 
         GameObject[] pickupObjs = new GameObject[0];
@@ -398,6 +445,7 @@ namespace NeonArena.Game
                     {
                         t = Instantiate(remoteShipPrefab, transform).transform;
                         remotes[p.Pid] = t;
+                        if (IsTeams) foreach (var sr in t.GetComponentsInChildren<SpriteRenderer>()) sr.color = TeamColor(TeamOf(p.Pid));
                     }
                     if (t == null) continue;
                     t.gameObject.SetActive(smp.Valid && smp.Alive);
@@ -412,6 +460,7 @@ namespace NeonArena.Game
             foreach (var kv in remotes) if (!seen.Contains(kv.Key)) gone.Add(kv.Key);
             foreach (var id in gone) { if (remotes[id] != null) Destroy(remotes[id].gameObject); remotes.Remove(id); }
 
+            UpdateHill();
             if (stormLine != null && Latest != null) SetCircle(stormLine, Start.rules.stormCenterX, Start.rules.stormCenterY, Latest.StormRadius);
             if (stormRing != null && Latest != null)
             {

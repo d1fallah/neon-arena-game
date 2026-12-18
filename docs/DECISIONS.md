@@ -85,3 +85,13 @@ Choices made while working autonomously. Each line: what, and why.
   `PlayerPrefs` so it is pre-filled next time.
 - **Mode names on the wire**: `ffa`, `lag_roulette`. Teams and King of the Hill are not implemented (answered `mode_unsupported`).
 - **Legacy Input Manager** is used (simplest for WASD + mouse); the setup doc says to enable it.
+
+## Modes added after the first release
+
+* **Teams / King of the Hill / Lag Bomb are pure JSON + existing events.** The binary snapshot has no team field: the
+  client gets the team table once in `match_start` and derives team totals from the per-player scores it already receives.
+  Reason: no change to the wire format, golden files or C# decoder, and the delta savings stay as measured.
+* **Active hill derived from the match clock** instead of an event, so a reconnecting client is always right.
+* **Team score = kills, not points,** so bounties (which exist to catch a runaway leader in FFA) are off in Teams and KotH.
+* **Lag Bomb reuses the `roulette` event** with bit 15 as the "bomb" marker, to avoid a new binary event type.
+* **KotH win score 60** (seconds alone on the hill) rather than the FFA 20, which one player could reach in 20 s.

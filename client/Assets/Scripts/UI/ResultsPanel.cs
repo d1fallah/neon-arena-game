@@ -48,6 +48,29 @@ namespace NeonArena.UI
         {
             if (root == null) return;
             int me = NetClient.Instance != null ? NetClient.Instance.MyPid : -1;
+            bool teamsMode = e.teamScores != null && e.teamScores.Length == 2;
+            int myTeam = -1;
+            if (teamsMode && e.scores != null) foreach (var s in e.scores) if (s.pid == me) myTeam = s.team;
+            if (teamsMode)
+            {
+                bool draw = e.winnerTeam < 0;
+                bool won = !draw && e.winnerTeam == myTeam;
+                string tn = e.winnerTeam == 0 ? "CYAN" : "PINK";
+                if (titleText != null) titleText.text = draw ? "DRAW" : won ? "VICTORY" : "DEFEAT";
+                if (subtitleText != null) subtitleText.text = (draw ? "Teams tied" : tn + " team wins") + "  " + e.teamScores[0] + " : " + e.teamScores[1];
+                var tb = new StringBuilder();
+                if (e.scores != null)
+                    for (int i = 0; i < e.scores.Length; i++)
+                    {
+                        var s = e.scores[i];
+                        tb.Append(s.team == 0 ? "[CYAN]  " : "[PINK]  ").Append(s.name).Append(s.pid == me ? "  (you)" : "")
+                          .Append("\n      ").Append(s.kills).Append(" K / ").Append(s.deaths).Append(" D\n");
+                    }
+                if (listText != null) listText.text = tb.ToString();
+                root.SetActive(true);
+                closeAt = Time.unscaledTime + autoCloseSeconds;
+                return;
+            }
             string winnerName = null;
             var sb = new StringBuilder();
             if (e.scores != null)

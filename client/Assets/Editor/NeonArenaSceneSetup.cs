@@ -187,7 +187,7 @@ public static class NeonArenaSceneSetup
             var s = imp.defaultSampleSettings;
             s.compressionFormat = AudioCompressionFormat.Vorbis;   // small download in the WebGL build
             s.quality = music ? 0.4f : 0.5f;
-            s.loadType = music ? AudioClipLoadType.CompressedInStream : AudioClipLoadType.DecompressOnLoad;
+            s.loadType = music ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
             imp.defaultSampleSettings = s;
             imp.forceToMono = true;
             imp.SaveAndReimport();
@@ -278,7 +278,7 @@ public static class NeonArenaSceneSetup
         Pos(sl.gameObject, "TL", 24, 20, 300, 14);
         var dd = Dropdown(set.transform, "ModeDropdown", "TL", 24, 42, 332, 36);
         dd.ClearOptions();
-        dd.AddOptions(new List<string> { "Free-for-all", "Lag Roulette" });
+        dd.AddOptions(new List<string> { "Free-for-all", "Teams", "King of the Hill", "Lag Roulette" });
         dd.value = 0;
         lobby.modeDropdown = dd;
         SettingRow(set.transform, "Map", "Grid Core", 92);
@@ -346,7 +346,7 @@ public static class NeonArenaSceneSetup
         hud.timerText = T(ct, "Timer", "5:00", 34, TxPrimary, true, true, 0, TextAlignmentOptions.Center, "timer");
         Pos(hud.timerText.gameObject, "TC", 0, 16, 200, 42);
         hud.scoreText = T(ct, "Score", "0", 14, TxSecondary, true, false, 0, TextAlignmentOptions.Center);
-        Pos(hud.scoreText.gameObject, "TC", 0, 60, 200, 20);
+        Pos(hud.scoreText.gameObject, "TC", 0, 60, 520, 20);
 
         // streak banner + countdown
         hud.bannerText = T(ct, "Banner", "", 28, Yellow, false, true, 6, TextAlignmentOptions.Center, "streakTitle");

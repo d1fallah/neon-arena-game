@@ -57,7 +57,6 @@ namespace NeonArena.UI
                 dashBar.fillAmount = 1f - Mathf.Clamp01(s.Self.DashCd / (float)cdMax);
             }
             if (timerText != null) timerText.text = (s.Clock / 60) + ":" + (s.Clock % 60).ToString("00");
-            if (scoreText != null) scoreText.text = s.Self.Score.ToString();
             if (countdownText != null)
             {
                 bool cd = s.Phase == Phase.Countdown;
@@ -89,6 +88,21 @@ namespace NeonArena.UI
                 powerText.text = pt.ToString();
             }
             foreach (var p in s.Players) scores[p.Pid] = p.Score;
+            if (scoreText != null) scoreText.text = ScoreLine(s);
+        }
+
+        // Mode-aware score line under the timer.
+        string ScoreLine(Snapshot s)
+        {
+            int target = match.Start != null && match.Start.rules != null ? match.Start.rules.winScore : 20;
+            if (match.IsTeams)
+            {
+                int a = 0, b = 0;
+                foreach (var kv in scores) { int t = match.TeamOf(kv.Key); if (t == 0) a += kv.Value; else if (t == 1) b += kv.Value; }
+                return "CYAN " + a + "  -  " + b + " PINK   (first to " + target + ")";
+            }
+            if (match.IsKoTH) return "HILL  " + s.Self.Score + " / " + target + "   (hold the ring alone)";
+            return s.Self.Score + " / " + target;
         }
 
         void OnEvent(GameEvent e)
@@ -109,7 +123,14 @@ namespace NeonArena.UI
                     if (e.Target == Wire.NoPlayer) Banner("Bounty on " + Name(e.Pid) + ": " + e.A);
                     break;
                 case EventKind.StormWarning: Banner("Storm closing in " + (e.Ms / 1000) + " s"); break;
-                case EventKind.Roulette: Banner("LAG ROULETTE: " + Name(e.Pid) + " +" + e.A + " ms"); break;
+                case EventKind.Roulette:
+                {
+                    bool bomb = (e.A & 0x8000) != 0;      // Lag Bomb sets bit 15; Lag Roulette does not
+                    uint ms = e.A & 0x7FFF;
+                    if (ms == 0) break;                    // the lag ended: nothing to announce
+                    Banner((bomb ? "LAG BOMB: " : "LAG ROULETTE: ") + Name(e.Pid) + " +" + ms + " ms");
+                    break;
+                }
             }
         }
 

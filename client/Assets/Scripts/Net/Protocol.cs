@@ -156,6 +156,8 @@ namespace NeonArena.Net
 
     [Serializable] public class Obstacle { public string shape; public float x, y, w, h, r; }
     [Serializable] public class SpawnPoint { public float x, y; }
+    [Serializable] public class Hill { public float x, y, r; }
+    [Serializable] public class TeamEntry { public int pid, team; }
     [Serializable] public class PickupDef { public float x, y; public int kind; }
 
     [Serializable] public class MapDef
@@ -164,6 +166,7 @@ namespace NeonArena.Net
         public Obstacle[] obstacles;
         public SpawnPoint[] spawns;
         public PickupDef[] pickups;
+        public Hill[] hills;                        // King of the Hill zones (index = (elapsed s / hillPeriod) % count)
     }
 
     [Serializable] public class Rules
@@ -172,6 +175,7 @@ namespace NeonArena.Net
         public int maxHp = 100, maxAmmo = 24, damage = 20, winScore = 20, timeLimit = 300, respawnMs = 2000, interpMs = 100;
         public float shipRadius = 16, moveStep = 4, dashStep = 14, bulletSpeed = 900, bulletLife = 1.2f, bulletRadius = 4;
         public float stormCenterX = 800, stormCenterY = 450, stormStart = 930, stormMin = 160;
+        public int hillPeriod = 40;                 // King of the Hill: seconds the hill stays before it moves
     }
 
     [Serializable] public class MatchStart
@@ -179,15 +183,18 @@ namespace NeonArena.Net
         public string type, mode;
         public int countdown, pid;
         public MapDef map;
+        public int team;                            // my team (Teams mode)
+        public TeamEntry[] teams;                   // everyone's team (Teams mode only)
         public Rules rules;
     }
 
-    [Serializable] public class ScoreEntry { public int pid, kills, deaths, score; public string name; }
+    [Serializable] public class ScoreEntry { public int pid, kills, deaths, score, team; public string name; }
 
     [Serializable] public class MatchEnd
     {
         public string type, reason;
-        public int winner;
+        public int winner, winnerTeam;              // winnerTeam: -1 unless Teams mode
+        public int[] teamScores;                    // Teams mode: kills per team
         public ScoreEntry[] scores;
     }
 

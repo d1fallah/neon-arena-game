@@ -148,8 +148,8 @@ func TestRoomFlow(t *testing.T) {
 	b.expectError("not_host")
 	b.send(map[string]any{"type": "settings", "mode": "lag_roulette"})
 	b.expectError("not_host")
-	a.send(map[string]any{"type": "settings", "mode": "teams"})
-	a.expectError("mode_unsupported")
+	a.send(map[string]any{"type": "settings", "mode": "capture_the_flag"})
+	a.expectError("bad_message")
 	a.send(map[string]any{"type": "start"})
 	a.expectError("not_ready") // the host itself is not ready
 }
@@ -218,8 +218,8 @@ func TestJoinErrors(t *testing.T) {
 	a.expectError("name_invalid")
 	a.send(map[string]any{"type": "create_room", "name": "Alice", "mode": "nope"})
 	a.expectError("bad_message")
-	a.send(map[string]any{"type": "create_room", "name": "Alice", "mode": "koth"})
-	a.expectError("mode_unsupported")
+	a.send(map[string]any{"type": "create_room", "name": "Alice", "mode": "capture_the_flag"})
+	a.expectError("bad_message")
 	a.send(map[string]any{"type": "bogus"})
 	a.expectError("bad_message")
 	a.send(map[string]any{"type": "reconnect", "token": "deadbeef"})
