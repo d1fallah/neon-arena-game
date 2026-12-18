@@ -367,6 +367,13 @@ public static class NeonArenaSceneSetup
         hud.scoreboardText = sbt;
         sb.gameObject.SetActive(false);
 
+        // small connection readout (ping / jitter / loss / tick), bottom-right
+        var netHud = holder.AddComponent<NetHud>();
+        netHud.label = T(ct, "NetHud", "", 11, TxSecondary, true, false, 0, TextAlignmentOptions.BottomRight);
+        netHud.label.richText = false;
+        netHud.label.raycastTarget = false;
+        Pos(netHud.label.gameObject, "BR", 16, 10, 360, 16);
+
         hud.powerText = T(ct, "PowerText", "", 13, Yellow, true, false, 0, TextAlignmentOptions.BottomLeft);
         Pos(hud.powerText.gameObject, "BL", 24, 146, 420, 44);
 

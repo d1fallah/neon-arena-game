@@ -228,6 +228,7 @@ namespace NeonArena.Net
         void DeliverSnapshot(Snapshot s)
         {
             Stats.OnSnapshot();
+            Stats.OnSnapshotTick(s.Tick);
             if (OnSnapshot != null) OnSnapshot(s);
         }
 
